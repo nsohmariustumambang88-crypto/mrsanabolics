@@ -122,16 +122,19 @@ export function WeeklyDeals({ products }: { products: ProductSummary[] }) {
             <p className="measure-tight mt-3 text-sm leading-relaxed text-field-foreground/80 sm:text-base">
               {saved > 0 ? (
                 <>
-                  {products.length} compounds marked down until Sunday midnight — a combined{' '}
-                  <span className="tabular">{formatPrice(saved)}</span> off list.
+                  {products.length} compounds marked down — a combined{' '}
+                  <span className="tabular">{formatPrice(saved)}</span> off their previous prices.
                 </>
               ) : (
                 <>{products.length} compounds picked for this week.</>
               )}
             </p>
           </div>
-          {/* A countdown with no markdown behind it is urgency about nothing. */}
-          {saved > 0 && <Countdown />}
+          {/*
+            No countdown (29 November 2026). The markdown is the $5 price cut, which has no end
+            date, so a clock to "Sunday midnight" that restarts every week would claim a deadline
+            that does not exist. Bring <Countdown /> back only for a sale that really ends then.
+          */}
         </div>
       </div>
 

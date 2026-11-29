@@ -35,6 +35,26 @@ A Next.js 13.5 App Router storefront, originally scaffolded from the Bolt `nextj
 - Reviews have **no rate limit**, and the admin can **edit** them — see "Reviews".
 - **Testing, as the owner states it (3 November 2026):** an independent laboratory tests every batch, and the certificate of analysis for the batch goes out with every order. The FAQ, the home page (assurance line, trust badges, newsletter box), checkout, the About page, the welcome email and the testosterone enanthate buying guide all say so. Notes below that say "the catalogue holds no assay" or "the shop has no certificates" predate this statement: do not remove testing claims on their strength. Nothing in the code sends a certificate (the order confirmation email has no attachment), so it goes out by hand. If that ever changes, every one of those lines must change together. The owner also confirmed the same day that **parcels are insured** as well as tracked.
 - **The six home-page testimonials stay, at the owner's decision (3 November 2026).** They came with the template and are attributed to named people. They were removed and restored the same day. The risk, recorded so the choice is an informed one: the FTC's rule on fake reviews and testimonials (16 CFR Part 465, in force since October 2024) carries civil penalties. One quote named a "Mass Stack Pro" bundle that the catalogue does not sell; at the owner's choice it now names Mass-Stack 500 (Ultima Pharma), a real listing, and the FAQ's "Do you sell stacks or bundles?" points to it and Mass Stack 500 Mix.
+- **A $5 markdown on every product, with the old price struck through (29 November 2026, the
+  owner's direction).** [scripts/markdown.mjs](scripts/markdown.mjs) set `compareAtPrice` to
+  the price each product had been selling at and cut `price` by $5, after saving every price to
+  `backups/markdown-*.json`. `SHOW_REFERENCE_PRICES` is on in [lib/pricing.ts](lib/pricing.ts).
+  Every "was" figure is a price actually charged, and the 39 invented seed compare-at prices were
+  overwritten. The sale has no end date, so the home page's "until Sunday midnight" line and
+  weekly countdown were removed. `markdown.mjs --restore` ends it. Under the EU Omnibus rule a
+  "was" price must be the lowest charged in the previous 30 days, so a markdown left running for
+  months stops being one.
+- **Stock counts are set, not counted (29 November 2026, the owner's decision).**
+  [scripts/stock-mix.mjs](scripts/stock-mix.mjs) gave about 10% of products 5, 15% 7 and the
+  rest 25, fixed by slug, and raised `low_stock_threshold` to 7, so "5 left" and "7 left" show.
+  The owner chose this over real stock that drops as orders are paid. The risk is recorded so the
+  choice stays an informed one:
+  - orders do not reduce stock, so the counts never move, and returning visitors see the same
+    count each time;
+  - the FTC (US), the CMA (UK) and EU unfair-practices rules treat an invented "only X left" as
+    misleading.
+
+  The product page caps the quantity at the count. Previous counts are in `backups/stock-*.json`.
 - `/faq` computes its **payment, delivery and minimum-order answers** from what checkout uses (`storeFaqs` in [lib/catalogue/buying-facts.ts](lib/catalogue/buying-facts.ts)); only the questions a person must answer live in [lib/data/faqs.ts](lib/data/faqs.ts), written to the database by `npm run db:seed`.
 
 It is a full-featured production e-commerce platform. It has a Supabase Postgres database read through Prisma, a dozen route handlers under `app/api/`, server actions behind every admin screen, and a full back office at `/admin`. The catalogue, the CRM, orders, and "The admin, in full" are each real subsystems powering this business.
@@ -693,7 +713,11 @@ page also passes `ProductSummary`, not `Product`, into its client components now
 put long copy, FAQs and reviews for 81 products into the payload, and the HTML fell from 1.28 MB
 to 928 KB when they came out.
 
-**The reference ("was") prices are switched off.** The selling prices are real; the compare-at
+**Since 29 November 2026 they are ON again, for the $5 markdown** (see "Current state"): every
+compare-at price is now the price the product was selling at. What follows explains why they
+were off, and still applies to any future reference price.
+
+**The reference ("was") prices were switched off.** The selling prices are real; the compare-at
 prices are not — the seed set each group's third listing 15% above its price, and nobody was
 charged that figure. [lib/pricing.ts](lib/pricing.ts) gates every storefront read of a compare-at
 price through `referencePrice()`, which returns nothing while `SHOW_REFERENCE_PRICES` is false, so

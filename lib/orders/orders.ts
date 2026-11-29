@@ -20,6 +20,7 @@ import {
   type CodeQuote,
 } from '@/lib/offers/friday';
 import { weeklyOfferActiveAt } from '@/lib/offers/weekly-offer';
+import { asBoolean, getSetting } from '@/lib/settings';
 
 /* The order event that records the review request, so it is sent at most once per order. */
 const REVIEW_REQUEST_EVENT = 'Review request emailed.';
@@ -497,8 +498,12 @@ export async function setOrderStatus(
     Delivered: one email that says it arrived AND asks for a review of each product, instead of a
     bare status notice — at most once per order, recorded as an order event, because moving an
     order back and forward again must not ask twice.
+
+    Only while the site accepts reviews (the `reviews_open` setting). With the form switched off,
+    the email's "Write a review" buttons would land on a product page with no form, so the
+    customer gets the plain "Delivered" notice below instead.
   */
-  if (status === 'DELIVERED') {
+  if (status === 'DELIVERED' && asBoolean(await getSetting('reviews_open'))) {
     await sendReviewRequestOnce(orderId, order.reference, order.contact.email).catch(() => {
       /* Status change is already recorded; email failure doesn't affect it */
     });
@@ -524,7 +529,9 @@ export async function setOrderStatus(
       ? 'Your order is on its way! You can expect delivery within the estimated timeframe.'
       : status === 'CANCELLED'
         ? 'Your order has been cancelled. If you have questions, please contact support.'
-        : undefined
+        : status === 'DELIVERED'
+          ? 'Your order has been delivered. If anything is not right, reply to this email.'
+          : undefined
   ).catch(() => {
     /* Status change is already recorded; email failure doesn't affect it */
   });
