@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/admin/admin-link';
 import { AlertCircle } from 'lucide-react';
 import { BullMark } from '@/components/brand/bull-mark';
 import '../wp-admin.css';

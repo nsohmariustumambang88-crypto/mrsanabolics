@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/admin/admin-link';
 import { redirect } from 'next/navigation';
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';

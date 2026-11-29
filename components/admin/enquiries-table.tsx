@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import Link from 'next/link';
+import Link from '@/components/admin/admin-link';
 import { useRouter } from 'next/navigation';
 import type { EnquiryStatus } from '@prisma/client';
 import { bulkDeleteEnquiries, deleteEnquiry } from '@/app/admin/crm-actions';

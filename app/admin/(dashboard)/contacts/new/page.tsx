@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/admin/admin-link';
 import { requireAdmin } from '@/lib/auth';
 import { WpScreenMeta } from '@/components/admin/wp-notice';
 import { ContactCreateForm } from '@/components/admin/contact-create-form';

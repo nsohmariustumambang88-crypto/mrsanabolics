@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/admin/admin-link';
 import Image from 'next/image';
 import { prisma } from '@/lib/prisma';
 import { requireAdmin } from '@/lib/auth';

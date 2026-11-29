@@ -1,5 +1,5 @@
 import * as React from 'react';
-import Link from 'next/link';
+import Link from '@/components/admin/admin-link';
 import { notFound } from 'next/navigation';
 import { addressLines } from '@/lib/orders/address';
 import { prisma } from '@/lib/prisma';

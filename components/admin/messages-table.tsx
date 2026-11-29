@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import Link from 'next/link';
+import Link from '@/components/admin/admin-link';
 import { useRouter } from 'next/navigation';
 import { deleteMessage } from '@/app/admin/message-actions';
 import { runAction } from '@/components/admin/run-action';

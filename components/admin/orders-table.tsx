@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import Link from 'next/link';
+import Link from '@/components/admin/admin-link';
 import { useRouter } from 'next/navigation';
 import type { OrderStatus } from '@prisma/client';
 import { bulkOrderAction, deleteOrder, type OrderBulkAction } from '@/app/admin/order-actions';

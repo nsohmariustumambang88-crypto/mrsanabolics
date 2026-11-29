@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import Link from 'next/link';
+import Link from '@/components/admin/admin-link';
 import { runAction } from '@/components/admin/run-action';
 import { replyToChatAction, setChatStatusAction } from '@/app/admin/chat-actions';
 import type { ChatFilter, ChatListRow, ChatThread, StaffMessageDto } from '@/lib/chat';

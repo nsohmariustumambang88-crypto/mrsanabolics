@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import Link from 'next/link';
+import Link from '@/components/admin/admin-link';
 import { useRouter } from 'next/navigation';
 import { Star } from 'lucide-react';
 import type { ReviewStatus } from '@prisma/client';

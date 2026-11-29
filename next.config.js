@@ -14,11 +14,31 @@ const nextConfig = {
     cannot disagree.
   */
   async redirects() {
-    return retiredJournal.map(({ slug, to }) => ({
-      source: `/blog/${slug}`,
-      destination: to,
-      permanent: true,
-    }));
+    return [
+      /*
+        Vercel also serves the production build at the project's own vercel.app address, and
+        crawlers found it: on 28-29 November 2026 it took 1,977 of 13,423 requests (15%), a full
+        second copy of the shop read against the free allowance. Pages there now move to the
+        real domain. This runs in Vercel's routing layer, so it calls no function. /api (and
+        everything under it), /_next and /_vercel are never redirected, so a cron, a webhook or a
+        page already open keeps working whatever host it arrives on. The host test is anchored
+        (Next wraps it in ^...$), so preview deployments and every other hostname are untouched.
+        The destination is SITE.url from lib/site.ts, written out because this file cannot
+        import TypeScript. If the project moves to another Vercel account the alias changes, and
+        this rule simply stops matching.
+      */
+      {
+        source: '/:path((?!api(?:/|$)|_next/|_vercel/).*)',
+        has: [{ type: 'host', value: 'mranabolics-eta\\.vercel\\.app' }],
+        destination: 'https://www.mrsanabolics.com/:path',
+        permanent: true,
+      },
+      ...retiredJournal.map(({ slug, to }) => ({
+        source: `/blog/${slug}`,
+        destination: to,
+        permanent: true,
+      })),
+    ];
   },
   images: {
     /*
