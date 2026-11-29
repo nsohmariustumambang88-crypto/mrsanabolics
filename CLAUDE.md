@@ -111,6 +111,16 @@ changed, and what to keep:
 - **Every deploy empties the page cache**, so the next bot pass rebuilds everything. Batch
   changes into fewer pushes, and do not run live e2e suites more than needed. `hero-offer-e2e.mjs`
   assumes the old 60-second cache and needs rewriting before it is run again.
+- **Pushed on 29 November 2026:**
+  - Admin links do not prefetch: they go through
+    [components/admin/admin-link.tsx](components/admin/admin-link.tsx), which defaults to
+    `prefetch={false}`.
+  - The vercel.app copy of the site 308s to `www`, except `/api`, `/_next` and `/_vercel`
+    (next.config.js), so crons, webhooks and open pages keep working.
+  - A Vercel Firewall rule blocks Meta's AI crawlers `meta-webindexer` and
+    `meta-externalagent`, at the owner's decision (29 November 2026). `facebookexternalhit`,
+    which builds link previews, is still allowed.
+  - DNS is now only on Hostinger's nameservers; the Vercel pair was removed on 29 November 2026.
 
 ## Architecture
 

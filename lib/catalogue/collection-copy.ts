@@ -81,8 +81,8 @@ export const CATEGORY_COPY: Record<string, CategoryCopy> = {
   peptides: {
     heading: 'Peptides, SARMs and growth hormone',
     intro: [
-      'Research peptides, selective androgen receptor modulators (SARMs) and somatropin, the recombinant form of human growth hormone.',
-      'No SARM is an approved medicine in any country, and most research peptides are not either. Our guide to the legal status of SARMs sets out where each regulator stands.',
+      'Peptides, selective androgen receptor modulators (SARMs) and somatropin, the recombinant form of human growth hormone.',
+      'No SARM is an approved medicine in any country, and most of the peptides listed here are not either. Our guide to the legal status of SARMs sets out where each regulator stands.',
     ],
     articles: ['are-sarms-legal-fda-wada-tga', 'hplc-mass-spectrometry-lab-testing-explained', 'how-to-read-a-certificate-of-analysis'],
   },
@@ -186,7 +186,7 @@ export const GROUP_COPY: Record<string, string> = {
   'post-cycle/hcg': 'Human chorionic gonadotropin (hCG), a hormone medicine supplied as a powder to be made up for injection.',
   'post-cycle/finasteride-and-dutasteride': 'Finasteride and dutasteride, 5-alpha-reductase inhibitors prescribed for hair loss and an enlarged prostate.',
 
-  'peptides/peptides': 'Research peptides such as BPC-157, TB-500 and growth-hormone secretagogues. Most are not approved medicines anywhere.',
+  'peptides/peptides': 'Peptides such as BPC-157, TB-500 and growth-hormone secretagogues. Most are not approved medicines anywhere.',
   'peptides/sarms': 'Selective androgen receptor modulators such as ostarine, ligandrol and RAD-140. No SARM is an approved medicine in any country.',
   'peptides/growth-hormone': 'Somatropin, the recombinant form of human growth hormone, supplied as a powder or in pens for injection.',
 

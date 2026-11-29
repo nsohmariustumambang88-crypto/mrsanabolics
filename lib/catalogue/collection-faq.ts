@@ -37,10 +37,10 @@ function makers(n: number): string {
 /** Steroids and hormone medicines get the counterfeit guide; everything else, the certificate one. */
 function genuineAnswer(label: string, categorySlug: string, groupSlug?: string): FaqItem {
   const steroid = categorySlug === 'injectables' || categorySlug === 'orals';
-  const research = groupSlug === 'peptides' || groupSlug === 'sarms';
+  const peptideOrSarm = groupSlug === 'peptides' || groupSlug === 'sarms';
   return {
     question: `How can I check that ${article(label)} ${label} product is genuine?`,
-    answer: research
+    answer: peptideOrSarm
       ? 'Ask for the certificate of analysis for the exact batch, check that the laboratory that issued it is accredited for that test, and match the batch number on the certificate to the one on the vial.'
       : 'Match the batch number on the pack to the manufacturer’s certificate, use the manufacturer’s own verification code or website where it offers one, and compare the packaging with the photograph on the listing.',
     link: steroid
@@ -61,7 +61,7 @@ function legalAnswer(
       answer:
         groupSlug === 'sarms'
           ? 'No SARM is an approved medicine in any country, and regulators treat them differently: the FDA regards them as unapproved drugs, WADA prohibits them in sport, and in Australia they are prescription-only.'
-          : 'Most research peptides are not approved medicines, and their legal position differs by country and by peptide.',
+          : 'Most of the peptides listed here are not approved medicines, and their legal position differs by country and by peptide.',
       link: { href: SARMS, label: 'Our guide sets out where each regulator stands.' },
       folded: true,
     };

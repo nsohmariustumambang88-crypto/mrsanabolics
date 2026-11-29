@@ -63,7 +63,7 @@ const PRODUCT_NOTES: Record<string, ProductNoteSource> = {
     packMg: 40,
     packIu: 120,
     paragraphs: [
-      'Deustropin 4/12 is somatropin from Deus Medical, and the carton in our photograph spells out the arithmetic: ten vials of 4 mg (12 IU) each, “10 vials 40mg (120IU)” in the box. The vials hold freeze-dried powder, and each label reads “Recombinant Human Growth Hormone [rDNA origin]”, “For laboratory research” and “Keep refrigerated”.',
+      'Deustropin 4/12 is somatropin from Deus Medical, and the carton in our photograph spells out the arithmetic: ten vials of 4 mg (12 IU) each, “10 vials 40mg (120IU)” in the box. The vials hold freeze-dried powder, and each label reads “Recombinant Human Growth Hormone [rDNA origin]” and “Keep refrigerated”.',
       'At {price} for the box, that is {perIu} per IU, or {perMg} per milligram, worked out from the label’s own totals.',
       'When it arrives, read the batch number and expiry date on the carton, then on each of the ten vials: they should match. Our {link} explains how IU and milligrams convert, and how kits, vials and pens differ.',
     ],
@@ -236,7 +236,7 @@ const PRODUCT_NOTES: Record<string, ProductNoteSource> = {
   'peg-mgf-deus-medical': {
     packMg: 2,
     paragraphs: [
-      'PEG MGF from Deus Medical is a single vial of freeze-dried powder. The carton spells it out: “Pegylated Mechano Growth Factor”, “Content: 1 vial of Sterile Lyophilized Powder”, 2 mg per vial. It is marked “For laboratory research only”, and its storage panel reads “Keep refrigerated (2°–8°C). Do not freeze. Protect from light.”',
+      'PEG MGF from Deus Medical is a single vial of freeze-dried powder. The carton spells it out: “Pegylated Mechano Growth Factor”, “Content: 1 vial of Sterile Lyophilized Powder”, 2 mg per vial. Its storage panel reads “Keep refrigerated (2°–8°C). Do not freeze. Protect from light.”',
       'One 2 mg vial at {price} is {perMg} per milligram, computed from the label.',
       'The carton’s warning says “Do not use after the exp date”, so an expiry date should be printed on it; check that it and the batch number match the vial. Our {link} explains what a test certificate for a batch should state.',
     ],
