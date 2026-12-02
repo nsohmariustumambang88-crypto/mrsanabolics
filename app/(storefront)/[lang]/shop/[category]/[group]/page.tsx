@@ -18,6 +18,7 @@ import {
   type TranslatedGroup,
 } from '@/lib/i18n/collections';
 import { intlGroupFaq } from '@/lib/i18n/collection-faq';
+import { weeklyOfferSwitchOn } from '@/lib/offers/weekly-offer';
 import { isIntlLocale, withLocale } from '@/lib/i18n/locales';
 import { TRANSLATED_GROUPS, localizedHref } from '@/lib/i18n/routes';
 import { homeDelivery, intlMetadata } from '@/lib/i18n/page';
@@ -109,7 +110,12 @@ export default async function TranslatedGroupPage({ params }: Params) {
   const t = dictionary(locale).collection;
   const words = { heading: categoryCopy.heading, label: categoryCopy.label };
 
-  const [posts, allCategories, delivery] = await Promise.all([getBlogPosts(), getCategoryCollections(), homeDelivery(locale)]);
+  const [posts, allCategories, delivery, fridayOffer] = await Promise.all([
+    getBlogPosts(),
+    getCategoryCollections(),
+    homeDelivery(locale),
+    weeklyOfferSwitchOn(),
+  ]);
   const articles = groupArticles(category.slug, group.slug)
     .map((slug) => posts.find((p) => p.slug === slug))
     .filter((p): p is NonNullable<typeof p> => !!p)
@@ -138,6 +144,7 @@ export default async function TranslatedGroupPage({ params }: Params) {
     byStrength,
     alternate,
     delivery,
+    fridayOffer,
   });
   const siblings = category.groups.filter((g) => g.slug !== group.slug);
   const path = withLocale(locale, group.path);

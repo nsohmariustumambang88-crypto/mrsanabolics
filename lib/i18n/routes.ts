@@ -23,10 +23,17 @@ export const TRANSLATED_GROUPS = [
   'injectables/nandrolone',
   'injectables/trenbolone',
   'injectables/winstrol-stanozolol',
+  /* Added 2 December 2026: Search Console showed searches in German, Spanish, Italian or French
+     for each, and the translated pages rank better than the English ones. */
+  'injectables/testosterone-propionate',
+  'injectables/trestolone-acetate-ment',
   'orals/winstrol-stanozolol',
   'orals/anavar-oxandrolone',
   'orals/dianabol-methandienone',
   'orals/turinabol',
+  'orals/anadrol-oxymetholone',
+  'orals/primobolan-methenolone-acetate',
+  'orals/methyltestosterone',
 ] as const;
 
 export const TRANSLATED_PATHS: string[] = [

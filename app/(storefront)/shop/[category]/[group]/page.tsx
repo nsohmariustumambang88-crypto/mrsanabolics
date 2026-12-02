@@ -11,6 +11,7 @@ import { commonStrengths, fitDescription, getUsDelivery, shortRange, titleFor, u
 import { CATEGORY_COPY, GROUP_COPY, GROUP_NOTES, groupArticles, type CategoryCopy } from '@/lib/catalogue/collection-copy';
 import { LinkedText } from '@/components/shop/linked-text';
 import { groupFaq } from '@/lib/catalogue/collection-faq';
+import { weeklyOfferSwitchOn } from '@/lib/offers/weekly-offer';
 import { formatPriceShort } from '@/lib/format';
 import { SITE } from '@/lib/site';
 import { alternatesFor } from '@/lib/i18n/routes';
@@ -97,10 +98,11 @@ export default async function GroupPage({ params }: Params) {
   const note = GROUP_NOTES[`${category.slug}/${group.slug}`];
   const heading = titleFor(group.name, category.slug);
 
-  const [posts, allCategories, usDelivery] = await Promise.all([
+  const [posts, allCategories, usDelivery, fridayOffer] = await Promise.all([
     getBlogPosts(),
     getCategoryCollections(),
     getUsDelivery(),
+    weeklyOfferSwitchOn(),
   ]);
   const articles = groupArticles(category.slug, group.slug)
     .map((slug) => posts.find((p) => p.slug === slug))
@@ -115,7 +117,7 @@ export default async function GroupPage({ params }: Params) {
       .map(({ c, g }) => ({ title: titleFor(g.name, c.slug), path: g.path, listings: g.facts.listings }))[0] ?? null;
 
   const byStrength = pricesByStrength(group.products);
-  const faq = groupFaq(group, copy, { title: heading, byStrength, alternate, usDelivery });
+  const faq = groupFaq(group, copy, { title: heading, byStrength, alternate, usDelivery, fridayOffer });
   const siblings = category.groups.filter((g) => g.slug !== group.slug);
   const url = `${SITE.url}${group.path}`;
   const range = priceRange(group.facts);

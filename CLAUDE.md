@@ -247,6 +247,11 @@ anyway, so the site was asking to be indexed at URLs whose pages disowned themse
   sentence here**: "prescription-only medicine" is false for trenbolone, boldenone and MENT, which
   are not licensed human medicines anywhere, so the steroid answer states each country's control
   status instead.
+- Every compound page (English and translated) asks **"Is there a … coupon or discount code?"**
+  (2 December 2026, from Search Console coupon searches). It states Friday 5% only while
+  `friday_offer_enabled` is on, and the checkout newsletter box's "up to 15% off your next order".
+  It never prints the WELCOME15 code. If the Friday rules or the subscriber offer change, change
+  this answer in both files (lib/catalogue/collection-faq.ts, lib/i18n/collection-faq.ts).
 - The group page says listings are **"filed under"** the compound, not that each one is it. Some
   folders hold neighbours — the Enanthate folder carries blends and a trestolone ester — and until
   they are refiled in the admin the page must not claim more than the catalogue knows.
@@ -1197,7 +1202,9 @@ CDN's country header; it was stopped to save server calls).
 **Languages: English at bare paths, Spanish/French/German/Italian under `/es` `/fr` `/de` `/it`**
 ([lib/i18n/](lib/i18n/), pages in `app/(storefront)/[lang]/`). Only the paths listed in
 [lib/i18n/routes.ts](lib/i18n/routes.ts) are translated — home, `/shop`, the injectables and
-orals categories and ten compound pages; `dynamicParams = false` makes anything else under a
+orals categories and fifteen compound pages (five added on 2 December 2026: testosterone
+propionate, trestolone, Anadrol, oral Primobolan and methyltestosterone, each searched for in
+those languages); `dynamicParams = false` makes anything else under a
 prefix a 404, so English text is never served at a language URL. Choosing a country switches
 language only where a translation exists. Each translated page declares its own canonical plus
 hreflang for all five and `x-default`; `<html lang>` comes from the path via

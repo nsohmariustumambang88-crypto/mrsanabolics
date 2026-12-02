@@ -167,6 +167,36 @@ export const INTL_GROUP: Record<IntlLocale, Record<TranslatedGroup, IntlGroupCop
       title: 'Dianabol (metandienona) oral',
       identity: 'Metandienona, también llamada metandrostenolona, en comprimidos vendidos con el nombre Dianabol.',
     },
+    'injectables/testosterone-propionate': {
+      name: 'Propionato de testosterona',
+      title: 'Propionato de testosterona inyectable',
+      identity:
+        'Testosterona unida al éster propionato, más corto, presentada como solución oleosa inyectable.',
+    },
+    'injectables/trestolone-acetate-ment': {
+      name: 'Trestolona (MENT)',
+      title: 'Trestolona (MENT) inyectable',
+      identity:
+        'Trestolona, también llamada MENT, como éster acetato o enantato: un andrógeno sintético estudiado como anticonceptivo masculino y nunca aprobado como medicamento.',
+    },
+    'orals/anadrol-oxymetholone': {
+      name: 'Anadrol (oximetolona)',
+      title: 'Anadrol (oximetolona) oral',
+      identity:
+        'Comprimidos de oximetolona, vendidos como Anadrol.',
+    },
+    'orals/primobolan-methenolone-acetate': {
+      name: 'Primobolan (acetato de metenolona)',
+      title: 'Primobolan (acetato de metenolona) oral',
+      identity:
+        'Comprimidos de acetato de metenolona, la forma oral de Primobolan.',
+    },
+    'orals/methyltestosterone': {
+      name: 'Metiltestosterona',
+      title: 'Metiltestosterona oral',
+      identity:
+        'Metiltestosterona en comprimidos y cápsulas.',
+    },
     'orals/turinabol': {
       name: 'Turinabol',
       title: 'Turinabol oral',
@@ -225,6 +255,36 @@ export const INTL_GROUP: Record<IntlLocale, Record<TranslatedGroup, IntlGroupCop
       name: 'Dianabol (méthandiénone)',
       title: 'Dianabol (méthandiénone) oral',
       identity: 'Méthandiénone, aussi appelée méthandrosténolone, en comprimés vendus sous le nom de Dianabol.',
+    },
+    'injectables/testosterone-propionate': {
+      name: 'Propionate de testostérone',
+      title: 'Propionate de testostérone injectable',
+      identity:
+        'Testostérone liée à l’ester propionate, plus court, fournie sous forme de solution huileuse injectable.',
+    },
+    'injectables/trestolone-acetate-ment': {
+      name: 'Trestolone (MENT)',
+      title: 'Trestolone (MENT) injectable',
+      identity:
+        'Trestolone, aussi appelée MENT, sous forme d’ester acétate ou énanthate : un androgène de synthèse étudié comme contraceptif masculin et jamais autorisé comme médicament.',
+    },
+    'orals/anadrol-oxymetholone': {
+      name: 'Anadrol (oxymétholone)',
+      title: 'Anadrol (oxymétholone) oral',
+      identity:
+        'Comprimés d’oxymétholone, vendus sous le nom d’Anadrol.',
+    },
+    'orals/primobolan-methenolone-acetate': {
+      name: 'Primobolan (acétate de méténolone)',
+      title: 'Primobolan (acétate de méténolone) oral',
+      identity:
+        'Comprimés d’acétate de méténolone, la forme orale du Primobolan.',
+    },
+    'orals/methyltestosterone': {
+      name: 'Méthyltestostérone',
+      title: 'Méthyltestostérone orale',
+      identity:
+        'Méthyltestostérone en comprimés et gélules.',
     },
     'orals/turinabol': {
       name: 'Turinabol',
@@ -285,6 +345,36 @@ export const INTL_GROUP: Record<IntlLocale, Record<TranslatedGroup, IntlGroupCop
       title: 'Dianabol (Metandienon) Tabletten',
       identity: 'Metandienon, auch Methandrostenolon genannt, in Tabletten unter dem Namen Dianabol.',
     },
+    'injectables/testosterone-propionate': {
+      name: 'Testosteron-Propionat',
+      title: 'Testosteron-Propionat (Injektion)',
+      identity:
+        'Testosteron mit dem kürzeren Propionat-Ester, als ölige Injektionslösung.',
+    },
+    'injectables/trestolone-acetate-ment': {
+      name: 'Trestolon (MENT)',
+      title: 'Trestolon (MENT) Injektion',
+      identity:
+        'Trestolon, auch MENT genannt, als Acetat- oder Enantat-Ester: ein synthetisches Androgen, das als männliches Verhütungsmittel untersucht und nie als Arzneimittel zugelassen wurde.',
+    },
+    'orals/anadrol-oxymetholone': {
+      name: 'Anadrol (Oxymetholon)',
+      title: 'Anadrol (Oxymetholon) Tabletten',
+      identity:
+        'Oxymetholon-Tabletten, verkauft als Anadrol.',
+    },
+    'orals/primobolan-methenolone-acetate': {
+      name: 'Primobolan (Metenolonacetat)',
+      title: 'Primobolan (Metenolonacetat) Tabletten',
+      identity:
+        'Metenolonacetat-Tabletten, die orale Form von Primobolan.',
+    },
+    'orals/methyltestosterone': {
+      name: 'Methyltestosteron',
+      title: 'Methyltestosteron Tabletten',
+      identity:
+        'Methyltestosteron in Tabletten und Kapseln.',
+    },
     'orals/turinabol': {
       name: 'Turinabol',
       title: 'Turinabol Tabletten',
@@ -343,6 +433,36 @@ export const INTL_GROUP: Record<IntlLocale, Record<TranslatedGroup, IntlGroupCop
       name: 'Dianabol (metandienone)',
       title: 'Dianabol (metandienone) orale',
       identity: 'Metandienone, detto anche metandrostenolone, in compresse vendute con il nome Dianabol.',
+    },
+    'injectables/testosterone-propionate': {
+      name: 'Testosterone propionato',
+      title: 'Testosterone propionato iniettabile',
+      identity:
+        'Testosterone legato all’estere propionato, più corto, fornito come soluzione oleosa iniettabile.',
+    },
+    'injectables/trestolone-acetate-ment': {
+      name: 'Trestolone (MENT)',
+      title: 'Trestolone (MENT) iniettabile',
+      identity:
+        'Trestolone, detto anche MENT, come estere acetato o enantato: un androgeno sintetico studiato come contraccettivo maschile e mai approvato come farmaco.',
+    },
+    'orals/anadrol-oxymetholone': {
+      name: 'Anadrol (ossimetolone)',
+      title: 'Anadrol (ossimetolone) orale',
+      identity:
+        'Compresse di ossimetolone, vendute come Anadrol.',
+    },
+    'orals/primobolan-methenolone-acetate': {
+      name: 'Primobolan (metenolone acetato)',
+      title: 'Primobolan (metenolone acetato) orale',
+      identity:
+        'Compresse di metenolone acetato, la forma orale del Primobolan.',
+    },
+    'orals/methyltestosterone': {
+      name: 'Metiltestosterone',
+      title: 'Metiltestosterone orale',
+      identity:
+        'Metiltestosterone in compresse e capsule.',
     },
     'orals/turinabol': {
       name: 'Turinabol',

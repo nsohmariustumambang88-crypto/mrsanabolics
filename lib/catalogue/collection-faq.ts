@@ -1,4 +1,6 @@
-import { formatPrice } from '@/lib/format';
+import { formatPrice, formatPriceShort } from '@/lib/format';
+import { FRIDAY_NAME, FRIDAY_PERCENT } from '@/lib/offers/friday';
+import { MINIMUM_ORDER } from '@/lib/orders/minimum';
 import type { CategoryCollection, GroupCollection, StrengthPrice } from '@/lib/db/collections';
 import type { CategoryCopy } from '@/lib/catalogue/collection-copy';
 import type { FaqItem } from '@/components/shop/collection-sections';
@@ -99,7 +101,24 @@ export type GroupFaqContext = {
   alternate?: { title: string; path: string; listings: number } | null;
   /** Active delivery options for the US, or null when no zone covers it (or it could not be read). */
   usDelivery?: UsDeliveryOption[] | null;
+  /** Friday 5% is switched on (the `friday_offer_enabled` setting). */
+  fridayOffer?: boolean;
 };
+
+/*
+  "Is there a coupon?" — Search Console shows people searching for one (2 December 2026). The
+  answer states only what the till does. The welcome code itself is never printed on a page:
+  it reaches a subscriber by email (see lib/marketing/consent.ts).
+*/
+function discountAnswer(label: string, fridayOffer: boolean): FaqItem {
+  const friday = fridayOffer
+    ? `Every Friday, from midnight New York time until midnight Los Angeles time, ${FRIDAY_NAME} takes ${FRIDAY_PERCENT}% off your products (not delivery) automatically at checkout, with no code to type, if your total after it, delivery included, is still ${formatPriceShort(MINIMUM_ORDER)} or more. `
+    : '';
+  return {
+    question: `Is there a ${label} coupon or discount code?`,
+    answer: `${friday}Tick the box at checkout to get our emails and you can get up to 15% off your next order; the code is sent to you by email. One discount per order${fridayOffer ? ', the larger of the two' : ''}.`,
+  };
+}
 
 function range(from: number, to: number): string {
   return from === to ? formatPrice(from) : `${formatPrice(from)} to ${formatPrice(to)}`;
@@ -166,6 +185,7 @@ export function groupFaq(group: GroupCollection, copy: CategoryCopy, ctx: GroupF
     });
   }
 
+  items.push(discountAnswer(label, Boolean(ctx.fridayOffer)));
   items.push(whereToBuy(ctx.title, f.inStock, f.listings));
   if (ctx.usDelivery && ctx.usDelivery.length > 0) items.push(usShippingAnswer(label, ctx.usDelivery));
 

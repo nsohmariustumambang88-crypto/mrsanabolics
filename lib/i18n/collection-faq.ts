@@ -1,4 +1,6 @@
-import { formatPrice } from '@/lib/format';
+import { formatPrice, formatPriceShort } from '@/lib/format';
+import { FRIDAY_PERCENT } from '@/lib/offers/friday';
+import { MINIMUM_ORDER } from '@/lib/orders/minimum';
 import type { CategoryCollection, GroupCollection, StrengthPrice } from '@/lib/db/collections';
 import type { FaqItem } from '@/components/shop/collection-sections';
 import type { IntlLocale } from '@/lib/i18n/locales';
@@ -66,6 +68,9 @@ type Strings = {
   categoryPricesQ: (label: string) => string;
   categoryPricesA: (from: string, to: string, examples: string) => string;
   example: (name: string, price: string) => string;
+  /* The coupon question, as lib/catalogue/collection-faq.ts asks it in English. */
+  discountQ: (label: string) => string;
+  discountA: (friday: boolean, percent: number, minimum: string) => string;
 };
 
 const STRINGS: Record<IntlLocale, Strings> = {
@@ -110,6 +115,9 @@ const STRINGS: Record<IntlLocale, Strings> = {
     categoryPricesA: (a, b, ex) =>
       `Los precios van de ${a} a ${b}, según el compuesto, el fabricante, la concentración y el envase.${ex ? ` Por ejemplo: ${ex}. Cada página de compuesto desglosa sus precios por concentración.` : ''}`,
     example: (n, p) => `${n} desde ${p}`,
+    discountQ: (l) => `¿Hay un cupón o código de descuento para ${l}?`,
+    discountA: (fri, pct, min) =>
+      `${fri ? `Cada viernes, desde la medianoche de Nueva York hasta la medianoche de Los Ángeles, se descuenta automáticamente un ${pct}% de sus productos (no del envío) al pagar, sin introducir ningún código, si el total después del descuento, envío incluido, sigue siendo de ${min} o más. ` : ''}Si marca la casilla al finalizar la compra para recibir nuestros correos, puede obtener hasta un 15% de descuento en su próximo pedido; el código se le envía por correo electrónico. Un descuento por pedido${fri ? ', el mayor de los dos' : ''}.`,
   },
   fr: {
     listing: (n) => (n === 1 ? 'produit' : 'produits'),
@@ -152,6 +160,9 @@ const STRINGS: Record<IntlLocale, Strings> = {
     categoryPricesA: (a, b, ex) =>
       `Les prix vont de ${a} à ${b}, selon le composé, le fabricant, le dosage et le conditionnement.${ex ? ` Par exemple : ${ex}. Chaque page de composé détaille ses prix par dosage.` : ''}`,
     example: (n, p) => `${n} dès ${p}`,
+    discountQ: (l) => `${cap(l)} : existe-t-il un code promo ?`,
+    discountA: (fri, pct, min) =>
+      `${fri ? `Chaque vendredi, de minuit heure de New York à minuit heure de Los Angeles, ${pct} % sont déduits automatiquement de vos produits (hors livraison) au paiement, sans code à saisir, si votre total après remise, livraison comprise, reste d’au moins ${min}. ` : ''}Cochez la case lors de la commande pour recevoir nos e-mails et vous pourrez obtenir jusqu’à 15 % de réduction sur votre prochaine commande ; le code vous est envoyé par e-mail. Une seule remise par commande${fri ? ', la plus avantageuse des deux' : ''}.`,
   },
   de: {
     listing: (n) => (n === 1 ? 'Angebot' : 'Angebote'),
@@ -194,6 +205,9 @@ const STRINGS: Record<IntlLocale, Strings> = {
     categoryPricesA: (a, b, ex) =>
       `Die Preise reichen von ${a} bis ${b}, je nach Wirkstoff, Hersteller, Stärke und Packung.${ex ? ` Zum Beispiel: ${ex}. Jede Wirkstoffseite schlüsselt ihre Preise nach Stärke auf.` : ''}`,
     example: (n, p) => `${n} ab ${p}`,
+    discountQ: (l) => `${cap(l)}: Gibt es einen Gutschein oder Rabattcode?`,
+    discountA: (fri, pct, min) =>
+      `${fri ? `Jeden Freitag, von Mitternacht New Yorker Zeit bis Mitternacht Zeit in Los Angeles, werden an der Kasse automatisch ${pct} % von Ihren Produkten (nicht vom Versand) abgezogen, ohne Code, sofern Ihr Gesamtbetrag danach einschließlich Versand noch mindestens ${min} beträgt. ` : ''}Wenn Sie an der Kasse das Kästchen für unsere E-Mails ankreuzen, können Sie bis zu 15 % Rabatt auf Ihre nächste Bestellung erhalten; den Code schicken wir Ihnen per E-Mail. Ein Rabatt pro Bestellung${fri ? ', der höhere von beiden' : ''}.`,
   },
   it: {
     listing: (n) => (n === 1 ? 'prodotto' : 'prodotti'),
@@ -236,6 +250,9 @@ const STRINGS: Record<IntlLocale, Strings> = {
     categoryPricesA: (a, b, ex) =>
       `I prezzi vanno da ${a} a ${b}, a seconda del composto, del produttore, del dosaggio e della confezione.${ex ? ` Per esempio: ${ex}. Ogni pagina di composto dettaglia i prezzi per dosaggio.` : ''}`,
     example: (n, p) => `${n} da ${p}`,
+    discountQ: (l) => `${cap(l)}: esiste un coupon o un codice sconto?`,
+    discountA: (fri, pct, min) =>
+      `${fri ? `Ogni venerdì, dalla mezzanotte di New York alla mezzanotte di Los Angeles, il ${pct}% viene scontato automaticamente sui prodotti (non sulla spedizione) alla cassa, senza codice, se il totale dopo lo sconto, spedizione inclusa, resta di almeno ${min}. ` : ''}Spunti la casella alla cassa per ricevere le nostre email e potrà ottenere fino al 15% di sconto sul prossimo ordine; il codice le arriva via email. Uno sconto per ordine${fri ? ', il maggiore dei due' : ''}.`,
   },
 };
 
@@ -272,6 +289,8 @@ export type IntlGroupFaqContext = {
   byStrength: StrengthPrice[];
   alternate?: { title: string; path: string; listings: number } | null;
   delivery: IntlDelivery;
+  /** Friday 5% is switched on (the `friday_offer_enabled` setting). */
+  fridayOffer?: boolean;
 };
 
 export function intlGroupFaq(locale: IntlLocale, group: GroupCollection, ctx: IntlGroupFaqContext): FaqItem[] {
@@ -295,6 +314,10 @@ export function intlGroupFaq(locale: IntlLocale, group: GroupCollection, ctx: In
     });
   }
 
+  items.push({
+    question: s.discountQ(label),
+    answer: s.discountA(Boolean(ctx.fridayOffer), FRIDAY_PERCENT, formatPriceShort(MINIMUM_ORDER)),
+  });
   items.push({ question: s.whereQ(ctx.title), answer: s.whereA(f.inStock, f.listings) });
   const ship = shipItem(locale, s, label, ctx.delivery);
   if (ship) items.push(ship);
