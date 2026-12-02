@@ -13,7 +13,7 @@ import { INTL_LOCALES, withLocale, type Locale } from '@/lib/i18n/locales';
   to lib/i18n/collections.ts; the routes, sitemap and hreflang follow from this list.
 */
 
-export const TRANSLATED_CATEGORIES = ['injectables', 'orals'] as const;
+export const TRANSLATED_CATEGORIES = ['injectables', 'orals', 'post-cycle'] as const;
 
 /** `<category>/<group segment>`, as in lib/catalogue/collection-copy.ts. */
 export const TRANSLATED_GROUPS = [
@@ -34,6 +34,9 @@ export const TRANSLATED_GROUPS = [
   'orals/anadrol-oxymetholone',
   'orals/primobolan-methenolone-acetate',
   'orals/methyltestosterone',
+  /* Added 2 December 2026, with the post-cycle category page they sit in. */
+  'post-cycle/proviron-mesterolone',
+  'post-cycle/nolvadex-tamoxifen',
 ] as const;
 
 export const TRANSLATED_PATHS: string[] = [

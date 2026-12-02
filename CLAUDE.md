@@ -330,12 +330,13 @@ keyed to the nine real slugs; a category added to the taxonomy needs both.
 
 ## Product notes ("From the shop")
 
-**50 product pages carry a note written for that one listing** (11 November 2026), because the
+**100 product pages carry a note written for that one listing** (50 on 11 November 2026, 50 more
+on 2 December 2026), because the
 rest of a product page is template text shared by ~790 products and search engines treat such
 pages as near-duplicates. The notes are in [lib/catalogue/product-notes.ts](lib/catalogue/product-notes.ts),
 keyed by slug, rendered server-side by [components/product/product-note.tsx](components/product/product-note.tsx)
-under the photo and buy panel, and used as the Product JSON-LD `description`. The 50 were the
-product pages Google had sent the most visitors to.
+under the photo and buy panel, and used as the Product JSON-LD `description`. The first 50 were
+the product pages Google had sent the most visitors to.
 
 - Every fact comes from the pack in the product's photograph, the listing, or arithmetic on the
   two. Where a photograph cannot be read, the note says so. No dosing, effects, benefits or
@@ -349,6 +350,18 @@ product pages Google had sent the most visitors to.
   describes is refiled or re-photographed, re-read the note. Still unresolved: both Roid Plus
   "1250" listings have an unreadable stock photograph, and their notes call the strength
   unconfirmed.
+- **A second fifty were added on 2 December 2026**: the product pages with the most Search
+  Console impressions that had no note yet. They carry `checked: DECEMBER` (each note may name
+  its own read date; the rest use `NOTES_CHECKED`). The two semaglutide listings were skipped,
+  because their packs say "for laboratory research only" and "not for human consumption", and
+  the owner had research wording taken off the site. The photographs showed listing errors that
+  were **not** corrected in the database, and the notes describe the pack as it is: Trestolone E
+  100 (Deus) is ten 1 ml ampoules, not a vial; Anabold 25 (Omega Lab) is a 25 mg/mL injectable,
+  listed as a tablet; Supermed 10 (Deus) is methyldrostanolone, filed under methyltestosterone;
+  Testolone RAD-140 has no strength in the listing (the label says 10 mg, 50 tablets);
+  3Trenabull 150 is listed twice (Trenbolone and Testosterone Blends) with one photograph; and
+  the two Beltropin listings show the same 10 × 10 IU carton at $195 and $94.99. If any of these
+  rows is fixed, re-read its note.
 
 ## The design system: ebru
 
@@ -1201,10 +1214,16 @@ CDN's country header; it was stopped to save server calls).
 
 **Languages: English at bare paths, Spanish/French/German/Italian under `/es` `/fr` `/de` `/it`**
 ([lib/i18n/](lib/i18n/), pages in `app/(storefront)/[lang]/`). Only the paths listed in
-[lib/i18n/routes.ts](lib/i18n/routes.ts) are translated — home, `/shop`, the injectables and
-orals categories and fifteen compound pages (five added on 2 December 2026: testosterone
-propionate, trestolone, Anadrol, oral Primobolan and methyltestosterone, each searched for in
-those languages); `dynamicParams = false` makes anything else under a
+[lib/i18n/routes.ts](lib/i18n/routes.ts) are translated — home, `/shop`, the injectables,
+orals and post-cycle categories and seventeen compound pages (added on 2 December 2026:
+testosterone propionate, trestolone, Anadrol, oral Primobolan and methyltestosterone, each
+searched for in those languages, then the post-cycle category with Proviron and Nolvadex). The
+translated post-cycle pages follow their English pages: the certificate guide for "is it
+genuine" and no legal question, because tamoxifen is not a steroid; only injectables and orals
+get the counterfeit guide and the steroid law answer (`isSteroid` in
+[lib/i18n/collection-faq.ts](lib/i18n/collection-faq.ts)). `runningName` keeps brand names
+capitalised inside sentences; a new brand-led compound name must be added to its list.
+`dynamicParams = false` makes anything else under a
 prefix a 404, so English text is never served at a language URL. Choosing a country switches
 language only where a translation exists. Each translated page declares its own canonical plus
 hreflang for all five and `x-default`; `<html lang>` comes from the path via

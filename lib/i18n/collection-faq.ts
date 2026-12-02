@@ -11,10 +11,11 @@ import { rateLine, type RateWords } from '@/lib/i18n/delivery-text';
   The questions on the translated collection pages, answered from the collection itself — the
   same questions lib/catalogue/collection-faq.ts asks in English, translated.
 
-  Only the steroid categories (injectables, orals) have translated pages, so only the steroid
-  answers are here: the counterfeit guide for "is it genuine", and each country's control status
-  for "is it legal", in the words of the law article. The English articles they link to are
-  marked as English.
+  The steroid pages (injectables, orals) link the counterfeit guide for "is it genuine" and give
+  each country's control status for "is it legal", in the words of the law article. The
+  post-cycle pages, translated since 2 December 2026, follow their English pages: the
+  certificate guide, and no legal question. The English articles they link to are marked as
+  English.
 
   One difference from the English page: the delivery question asks about the country the
   language is spoken in (Spain on /es) instead of the USA, and its answer is read from that
@@ -23,6 +24,10 @@ import { rateLine, type RateWords } from '@/lib/i18n/delivery-text';
 
 const COUNTERFEIT = '/blog/how-to-spot-counterfeit-steroids';
 const LAW = '/blog/anabolic-steroids-law-us-uk-canada-australia';
+const CERTIFICATE = '/blog/how-to-read-a-certificate-of-analysis';
+
+/** The steroid categories get the counterfeit guide and the law answer, as in English. */
+const isSteroid = (categorySlug: string) => categorySlug === 'injectables' || categorySlug === 'orals';
 
 export type IntlDelivery = { country: string; rates: RateWords[] } | null;
 
@@ -58,6 +63,8 @@ type Strings = {
   genuineQ: (label: string) => string;
   genuineA: string;
   genuineLink: string;
+  /** For the post-cycle pages, which link the certificate guide instead, as in English. */
+  genuineCertLink: string;
   legalQ: (label: string) => string;
   legalA: string;
   legalLink: string;
@@ -102,6 +109,7 @@ const STRINGS: Record<IntlLocale, Strings> = {
     genuineA:
       'Compare el número de lote del envase con el certificado del fabricante, use el código o la web de verificación del propio fabricante cuando la ofrezca y compare el envase con la fotografía del producto.',
     genuineLink: 'Nuestra guía para detectar esteroides falsificados (en inglés) repasa cada comprobación.',
+    genuineCertLink: 'Nuestra guía para leer un certificado de análisis (en inglés) explica qué mirar.',
     legalQ: (l) => `¿Cuál es la situación legal de ${l}?`,
     legalA:
       'Los esteroides anabólicos están controlados en Estados Unidos (Lista III), el Reino Unido (Clase C), Canadá (Lista IV) y Australia (solo con receta; poseerlos sin autorización es un delito). Las normas sobre posesión, suministro e importación varían de un país a otro.',
@@ -147,6 +155,7 @@ const STRINGS: Record<IntlLocale, Strings> = {
     genuineA:
       'Comparez le numéro de lot de la boîte avec le certificat du fabricant, utilisez le code ou le site de vérification du fabricant lorsqu’il en propose un, et comparez l’emballage avec la photographie du produit.',
     genuineLink: 'Notre guide pour repérer les stéroïdes contrefaits (en anglais) détaille chaque vérification.',
+    genuineCertLink: 'Notre guide pour lire un certificat d’analyse (en anglais) explique quoi vérifier.',
     legalQ: (l) => `${cap(l)} : quelle est la situation juridique ?`,
     legalA:
       'Les stéroïdes anabolisants sont contrôlés aux États-Unis (annexe III), au Royaume-Uni (classe C), au Canada (annexe IV) et en Australie (sur ordonnance uniquement ; les détenir sans autorisation est une infraction). Les règles sur la détention, la fourniture et l’importation varient d’un pays à l’autre.',
@@ -192,6 +201,7 @@ const STRINGS: Record<IntlLocale, Strings> = {
     genuineA:
       'Gleichen Sie die Chargennummer auf der Packung mit dem Zertifikat des Herstellers ab, nutzen Sie den Prüfcode oder die Prüfseite des Herstellers, wo es eine gibt, und vergleichen Sie die Verpackung mit dem Foto im Angebot.',
     genuineLink: 'Unser Ratgeber zum Erkennen gefälschter Steroide (auf Englisch) geht jede Prüfung durch.',
+    genuineCertLink: 'Unser Ratgeber zum Lesen eines Analysezertifikats (auf Englisch) erklärt, worauf es ankommt.',
     legalQ: (l) => `${cap(l)}: Wie ist die Rechtslage?`,
     legalA:
       'Anabole Steroide sind in den Vereinigten Staaten (Schedule III), im Vereinigten Königreich (Klasse C), in Kanada (Schedule IV) und in Australien (verschreibungspflichtig; Besitz ohne Erlaubnis ist strafbar) kontrolliert. Die Regeln zu Besitz, Abgabe und Einfuhr unterscheiden sich von Land zu Land.',
@@ -237,6 +247,7 @@ const STRINGS: Record<IntlLocale, Strings> = {
     genuineA:
       'Confronti il numero di lotto sulla confezione con il certificato del produttore, usi il codice o il sito di verifica del produttore quando lo offre e confronti la confezione con la fotografia del prodotto.',
     genuineLink: 'La nostra guida per riconoscere gli steroidi contraffatti (in inglese) spiega ogni controllo.',
+    genuineCertLink: 'La nostra guida per leggere un certificato di analisi (in inglese) spiega cosa controllare.',
     legalQ: (l) => `${cap(l)}: qual è la situazione legale?`,
     legalA:
       'Gli steroidi anabolizzanti sono controllati negli Stati Uniti (Schedule III), nel Regno Unito (Classe C), in Canada (Schedule IV) e in Australia (solo con prescrizione; detenerli senza autorizzazione è reato). Le regole su detenzione, fornitura e importazione variano da paese a paese.',
@@ -272,8 +283,9 @@ function shipItem(locale: IntlLocale, s: Strings, label: string, delivery: IntlD
   return { question: s.shipQ(label, delivery.country), answer: s.shipA(delivery.country, options) };
 }
 
-function genuine(s: Strings, label: string): FaqItem {
-  return { question: s.genuineQ(label), answer: s.genuineA, link: { href: COUNTERFEIT, label: s.genuineLink } };
+function genuine(s: Strings, label: string, categorySlug: string): FaqItem {
+  const link = isSteroid(categorySlug) ? { href: COUNTERFEIT, label: s.genuineLink } : { href: CERTIFICATE, label: s.genuineCertLink };
+  return { question: s.genuineQ(label), answer: s.genuineA, link };
 }
 
 function legal(s: Strings, label: string): FaqItem {
@@ -340,8 +352,8 @@ export function intlGroupFaq(locale: IntlLocale, group: GroupCollection, ctx: In
   if (f.strengths.length > 0) {
     items.push({ question: s.strengthsQ(label), answer: s.strengthsA(namesIn(locale, f.strengths)) });
   }
-  items.push(genuine(s, label));
-  items.push(legal(s, label));
+  items.push(genuine(s, label, group.categorySlug));
+  if (isSteroid(group.categorySlug)) items.push(legal(s, label));
   return items;
 }
 
@@ -380,7 +392,7 @@ export function intlCategoryFaq(
   items.push({ question: s.whereQ(words.label), answer: s.whereA(f.inStock, f.listings) });
   const ship = shipItem(locale, s, words.label, delivery);
   if (ship) items.push(ship);
-  items.push(genuine(s, words.label));
-  items.push(legal(s, words.label));
+  items.push(genuine(s, words.label, category.slug));
+  if (isSteroid(category.slug)) items.push(legal(s, words.label));
   return items;
 }

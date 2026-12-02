@@ -11,7 +11,8 @@ import { formatPrice } from '@/lib/format';
 
   Every fact in a note comes from one of three places, and nowhere else:
 
-  - the pack in the product's photograph (read on 10 November 2026, see NOTES_CHECKED);
+  - the pack in the product's photograph (read on 10 November 2026, see NOTES_CHECKED, or on
+    2 December 2026 for the second fifty);
   - the catalogue: manufacturer, group, the strength as listed;
   - arithmetic on those two.
 
@@ -37,6 +38,9 @@ import { formatPrice } from '@/lib/format';
 /** The date the packs in the photographs were read for these notes. */
 export const NOTES_CHECKED = '2026-11-10';
 
+/** The date the packs of the second fifty were read. */
+const DECEMBER = '2026-12-02';
+
 type NoteLink = { href: string; text: string };
 
 type ProductNoteSource = {
@@ -44,6 +48,8 @@ type ProductNoteSource = {
   packMg?: number;
   /** Total international units in one pack (growth hormone). */
   packIu?: number;
+  /** When the pack in the photograph was read, when not NOTES_CHECKED. */
+  checked?: string;
   /** Plain-text paragraphs, with the tokens described above. */
   paragraphs: string[];
   link: NoteLink;
@@ -56,6 +62,8 @@ const GUIDE = {
   hgh: '/blog/hgh-kits-vials-pens-iu-explained',
   counterfeit: '/blog/how-to-spot-counterfeit-steroids',
   certificate: '/blog/how-to-read-a-certificate-of-analysis',
+  pct: '/blog/post-cycle-therapy-complete-guide',
+  sarms: '/blog/are-sarms-legal-fda-wada-tga',
 } as const;
 
 const PRODUCT_NOTES: Record<string, ProductNoteSource> = {
@@ -544,6 +552,552 @@ const PRODUCT_NOTES: Record<string, ProductNoteSource> = {
     ],
     link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
   },
+  /*
+    The second fifty (2 December 2026): the product pages with the most Search Console
+    impressions that had no note yet. Packs read from the photographs that day. The two
+    semaglutide listings were skipped: their packs are labelled for laboratory research and not
+    for human consumption, which a note would have to repeat.
+  */
+
+  'beltropin-100-beligas-pharmaceuticals': {
+    checked: DECEMBER,
+    packIu: 100,
+    paragraphs: [
+      'Beltropin is somatropin from Beligas Pharmaceuticals. The carton in our photograph reads “10x10 IU Vials of Somatropin”, “191 amino acid sequence” and “rDNA origin for injection”, with ten vials standing in a clear tray on top. Ten vials of 10 IU make the 100 IU in our listing.',
+      'At {price} for the box, that is {perIu} per IU, worked out from the carton’s own figures. The carton gives no weight in milligrams, so we have not converted it.',
+      'Check that the batch number and expiry date on the carton match each of the ten vials. Our {link} explains how IU and milligrams relate, and how kits, vials and pens differ.',
+    ],
+    link: { href: GUIDE.hgh, text: 'guide to growth hormone kits, vials and pens' },
+  },
+
+  'beltropin-100iu-hgh-injection-kit-beligas-pharmaceuticals': {
+    checked: DECEMBER,
+    packIu: 100,
+    paragraphs: [
+      'This is the Beltropin kit from Beligas Pharmaceuticals, photographed close up: the carton reads “Beltropin Human Growth Hormone”, “10x10 IU Vials of Somatropin” and “191 amino acid sequence, rDNA origin for injection”, and the ten vials in the tray above it carry white flip-off caps and the address www.beligas.org on each label.',
+      'Ten vials at 10 IU is 100 IU, so at {price} the kit works out to {perIu} per IU, from the figures printed on the carton.',
+      'When the kit arrives, the batch number and expiry date on the carton should match every vial. Our {link} covers what to check on a growth hormone kit.',
+    ],
+    link: { href: GUIDE.hgh, text: 'growth hormone guide' },
+  },
+
+  'tp-100-intex-pharma': {
+    checked: DECEMBER,
+    packMg: 1000,
+    paragraphs: [
+      'TP 100 is Intex Pharma’s testosterone propionate. The vial and its carton both read “Intex TP-100” and “Testosterone Propionate 100mg/ml”, and the carton gives the volume as 10 ml.',
+      '100 mg in each millilitre of a 10 ml vial is 1,000 mg, so at {price} it works out to {perMg} per milligram, calculated from the label.',
+      'The side of the carton carries an ingredient statement too small to read in our photograph; on the pack you receive it should name testosterone propionate and the oil it is in. Check that the batch number and expiry date on the carton match the vial, and see our {link} for the other things a label should show.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'guide to spotting counterfeit steroids' },
+  },
+
+  'zoretanin-20-mg-drogsan': {
+    checked: DECEMBER,
+    packMg: 600,
+    paragraphs: [
+      'Zoretanin is isotretinoin from Drogsan, and the carton in our photograph is printed in Turkish: “Zoretanin 20 mg Yumuşak Jelatin Kapsül” (soft gelatin capsule), “İzotretinoin”, “Ağızdan alınır” (taken by mouth) and “30 Kapsül”.',
+      'Thirty capsules of 20 mg is 600 mg in the box, so at {price} that is {perMg} per milligram, from the carton.',
+      'Check that the batch number and expiry date on the carton match those on the blister strips inside. Our {link} goes through the checks that apply to any pack.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'guide to spotting counterfeits' },
+  },
+
+  'clomimed-50-deus-medical': {
+    checked: DECEMBER,
+    packMg: 2500,
+    paragraphs: [
+      'Clomimed 50 is clomiphene citrate from Deus Medical. The carton reads “Clomiphene citrate 50 mg/tab”, and a small panel on its face adds “50 Tablets / x50 mg. For oral use. BP”, with a blister strip showing at the open end.',
+      'Fifty tablets at 50 mg is 2,500 mg in the box, which at {price} is {perMg} per milligram, worked out from the carton.',
+      'Check that the batch number and expiry date on the carton are repeated on each blister. Our {link} covers clomiphene with the other medicines filed under post-cycle.',
+    ],
+    link: { href: GUIDE.pct, text: 'post-cycle therapy guide' },
+  },
+
+  '4-test-250-omega-lab': {
+    checked: DECEMBER,
+    packMg: 2500,
+    paragraphs: [
+      '4 Test is Omega Lab’s four-ester testosterone blend. The vial label reads “250 mg/ml testosterone” and names the four esters, enanthate, propionate, cypionate and undecanoate, with a volume of 10 ml “for intramuscular injection”; the blue carton behind it repeats the name and strength.',
+      'What the label we can see does not give is how much of each ester is in the 250 mg. A 10 ml vial at 250 mg/mL holds 2,500 mg in all, so at {price} it works out to {perMg} per milligram of the blend.',
+      'On the vial you receive, look for the amount of each ester, and check that the batch number and expiry date match the carton. Our {link} lists the other warning signs.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'ment-e-100-intex-pharma': {
+    checked: DECEMBER,
+    packMg: 1000,
+    paragraphs: [
+      'Ment E 100 is Intex Pharma’s trestolone enanthate. It is filed with our trestolone acetate (MENT) listings, but the ester on the label is enanthate: vial and carton read “Intex MENT E-100” and “Trestolone Enanthate 100mg/ml”, and the carton gives 10 ml.',
+      '10 ml at 100 mg/mL is 1,000 mg, so at {price} it comes to {perMg} per milligram, from the label.',
+      'Intex also makes the acetate, listed as Ment 50, in a carton of the same design, so read the ester on yours. Check that the batch number and expiry date on the carton match the vial; our {link} explains how a batch number ties a vial to its test results.',
+    ],
+    link: { href: GUIDE.certificate, text: 'guide to reading a certificate of analysis' },
+  },
+
+  'supertest-400-omega-lab': {
+    checked: DECEMBER,
+    packMg: 4000,
+    paragraphs: [
+      'Supertest is Omega Lab’s testosterone blend at 400 mg/mL. The side of the red carton reads “Each vial contains: 400 mg/ml Testosterone Mix (Enanthate, Propionate, Cypionate, Undecanoate) total 10 ml. Intramuscular use only.”, with a batch number printed below, and the vial is marked “Vial 10ml”.',
+      'A 10 ml vial at 400 mg/mL holds 4,000 mg, so at {price} it works out to {perMg} per milligram of the blend. The carton names the four esters but not how much of each.',
+      'When it arrives, check that the batch number on the carton matches the vial, and that the QR code on the carton leads to Omega Lab’s own site. Our {link} covers the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'proviron-20-ryzen-pharmaceuticals': {
+    checked: DECEMBER,
+    packMg: 1000,
+    paragraphs: [
+      'Proviron 20 is mesterolone from Ryzen Pharmaceuticals. Our picture is a rendered image of the carton rather than a photograph of a pack: it reads “Proviron 20mg”, “Mesterolone”, “For oral application only” and, in the top corner, “2 x 25 tablets” and “Rx only”.',
+      'Two strips of 25 is 50 tablets, or 1,000 mg at 20 mg each, so at {price} the box works out to {perMg} per milligram, from the carton’s figures.',
+      'The batch number and expiry date should be printed on the carton you receive and repeated on both blister strips. Our {link} explains why a pack without them is a warning sign.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'guide to spotting counterfeits' },
+  },
+
+  'trestolone-e-100-deus-medical': {
+    checked: DECEMBER,
+    packMg: 1000,
+    paragraphs: [
+      'Trestolone E 100 is trestolone enanthate from Deus Medical. The carton reads “Trestolone Enanthate 100 mg/ml”, and the small panel on its face says “10 Ampoules / x 1 ml. Sterile Solution. For I.M. injection only. BP”. So the pack is ten 1 ml glass ampoules, not the vial our listing describes.',
+      'Ten ampoules of 100 mg is 1,000 mg, so at {price} that is {perMg} per milligram, from the carton.',
+      'Ampoules are labelled one by one: check that each carries the same batch number and expiry date as the carton. Our {link} shows how that batch number ties to test results.',
+    ],
+    link: { href: GUIDE.certificate, text: 'guide to reading a certificate of analysis' },
+  },
+
+  'viagra-100-pfizer': {
+    checked: DECEMBER,
+    packMg: 400,
+    paragraphs: [
+      'The carton in our photograph is Pfizer’s Viagra: “Viagra 100 mg film-coated tablets”, “Sildenafil” and “4 film-coated tablets”, with the four blue tablets in their blister beside it and a holographic Pfizer seal on the front.',
+      'Four tablets of 100 mg is 400 mg, so at {price} the box works out to {perMg} per milligram, from the carton.',
+      'Check that the hologram on the carton is intact, and that the batch number and expiry date on the carton match the blister. Our {link} goes through the checks that apply to any pack.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'guide to spotting counterfeits' },
+  },
+
+  'primobolan-100-aslan-pharma': {
+    checked: DECEMBER,
+    packMg: 1000,
+    paragraphs: [
+      'Aslan Pharma’s Primobolan is methenolone enanthate. The vial label reads “Methenolone Enanthate 100mg/ml” and “10 ml for Intramuscular Use Only”, and the black-and-gold carton calls it a “10ml Multi-Dose Sterile Vial”. The carton also carries “Only for sale in U.S.A.”, a QR code headed “Scan me!” and the address www.be-aslan.com.',
+      '10 ml at 100 mg/mL is 1,000 mg, so at {price} it works out to {perMg} per milligram, computed from the label.',
+      'Scan the QR code, which should lead to Aslan Pharma’s own site, and check that the batch number and expiry date on the carton match the vial. Our {link} lists what else to look for.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'winstrol-oral-50-dragon-pharma': {
+    checked: DECEMBER,
+    packMg: 5000,
+    paragraphs: [
+      'Winstrol Oral 50 from Dragon Pharma comes in a resealable foil pouch rather than a box. The pouch reads “Winstrol 50”, “Stanozolol”, “50 mg/tab” and “100 Tabs”, with “For oral use only”, storage at 20–25 °C (68–77 °F), and printed fields for the lot number and expiry date.',
+      'A hundred tablets at 50 mg is 5,000 mg, so at {price} it works out to {perMg} per milligram, calculated from the pouch.',
+      'Dragon Pharma’s injectable Winstrol is listed separately. With a pouch, the lot and expiry fields are the only identification on the pack, so check that both are filled in. Our {link} covers the rest.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'aromasin-25-beligas-pharmaceuticals': {
+    checked: DECEMBER,
+    packMg: 1250,
+    paragraphs: [
+      'Beligas Pharmaceuticals sells its exemestane as Supo-Aromasin, and that is the name on the carton in our photograph: “Supo-Aromasin”, “Exemestane”, “exemestane tablets USP”, “Exemestane 25mg/tab.” and “2 x 25 (50 tablets)”, with two blister strips beside it.',
+      'Fifty tablets at 25 mg is 1,250 mg, so at {price} that is {perMg} per milligram, from the carton.',
+      'The carton carries a QR code: check that it leads to Beligas’s own site, and that the batch number and expiry date on the carton appear on both strips. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'anadrol-50-saxon-pharmaceuticals': {
+    checked: DECEMBER,
+    paragraphs: [
+      'Saxon Pharmaceuticals’ Anadrol is oxymetholone. The carton reads “Anadrol”, “oxymetholone tablets USP”, “50mg” and “For Oral use only”, with a blister of white tablets standing behind it.',
+      'The face we can see does not say how many tablets are in the box, so we have not worked out a price per milligram. We list it at {price}.',
+      'The tablet count, the batch number and the expiry date should all be printed on the carton you receive, with the batch and expiry repeated on the blisters. Our {link} explains what it means when one is missing.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'guide to spotting counterfeits' },
+  },
+
+  'clen-40-intex-pharma': {
+    checked: DECEMBER,
+    paragraphs: [
+      'Intex Pharma’s Clen comes in a foil pouch reading “Intex Clen”, “Clenbuterol Hydrochloride 40mcg/Tablet” and “50 Tabs”. Note the unit: micrograms, not milligrams. Fifty tablets at 40 mcg is 2,000 mcg, or 2 mg, in the pouch.',
+      'We list it at {price}. At so small an amount, a price per milligram would mislead more than help, so we have left it out.',
+      'A pouch has no carton, so the lot number and expiry date printed on it are the pack’s only identification; check that both are there. Our {link} covers the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  '3-test-350-blend-nakon-medical': {
+    checked: DECEMBER,
+    packMg: 3500,
+    paragraphs: [
+      'Nakon Medical’s 3-Test 350 is a blend of three testosterone esters, and its label gives the amount of each: “Testosterone Cypionate 100mg, Testosterone Enanthate 200mg, Testosterone Propionate 50mg”, which add up to the 350 on the carton. The vial is marked “10ml vial”, “Sterile oily solution” and “For intramuscular injection only”.',
+      '350 mg/mL in a 10 ml vial is 3,500 mg, so at {price} it works out to {perMg} per milligram of the blend.',
+      'Nakon Medical’s 3-Test 400, listed separately, uses a different set of esters in a vial that looks the same, so read the ester list on yours. Check also that the batch number and expiry date on the carton match the vial. Our {link} covers the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  '3-test-400-blend-nakon-medical': {
+    checked: DECEMBER,
+    packMg: 4000,
+    paragraphs: [
+      'Nakon Medical’s 3-Test 400 mixes three testosterone esters, and the label gives each: “Testosterone Cypionate 100mg, Testosterone Decanoate 200mg, Testosterone Enanthate 100mg”, which add up to the 400 on the carton. The vial reads “10ml vial” and “For intramuscular injection only”.',
+      '400 mg/mL in 10 ml is 4,000 mg, so at {price} that is {perMg} per milligram of the blend.',
+      'The 3-Test 350 from the same maker has propionate where this one has decanoate, and the two vials look alike, so read the ester list on yours. Check also that the batch number and expiry date match the carton. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'hcg-5000-intex-pharma': {
+    checked: DECEMBER,
+    packIu: 5000,
+    paragraphs: [
+      'Intex Pharma’s HCG is human chorionic gonadotropin at 5,000 IU. Our photograph shows the carton (“HCG”, “Human Chorionic Gonadotropin”, “5000iu”, “IM use only”), a small vial labelled “HCG 5000iu”, and a glass ampoule marked “water for injections”.',
+      'At {price} for the pack, that is {perIu} per IU, from the label.',
+      'Check that the batch number and expiry date on the carton match the vial. Our {link} covers HCG with the other medicines filed under post-cycle.',
+    ],
+    link: { href: GUIDE.pct, text: 'post-cycle therapy guide' },
+  },
+
+  'oxy-50-nakon-medical': {
+    checked: DECEMBER,
+    packMg: 2500,
+    paragraphs: [
+      'Oxy 50 is Nakon Medical’s oxymetholone. The carton reads “Oxy” and “Oxymetholone 50mg” and, on its side, “2 x 25 Tablets” and “For oral use only”; the blister strips in the photograph have the Nakon Medical name printed across the foil.',
+      'Fifty tablets at 50 mg is 2,500 mg in the box, so at {price} it works out to {perMg} per milligram, from the carton.',
+      'Check that the batch number and expiry date on the carton are repeated on both strips. Our {link} explains the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'viagros-100-driada-medical': {
+    checked: DECEMBER,
+    paragraphs: [
+      'Viagros is sildenafil from Driada Medical. Its carton is mostly illustration: a pencil-drawn horned figure above the words “Driada Medical”, “Viagros” and “Sildenafil”.',
+      'The face we can see gives neither the strength nor the number of tablets. The 100 mg in our listing is therefore ours, not the photograph’s, and we have left out a price per milligram. We list it at {price}.',
+      'Both details should be printed on the pack you receive, with a batch number and expiry date that are repeated on the blister inside. If any of them is missing, our {link} explains why that matters.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'guide to spotting counterfeits' },
+  },
+
+  'oxandrolone-10-hemi-pharma': {
+    checked: DECEMBER,
+    packMg: 1000,
+    paragraphs: [
+      'Hemi Pharma’s oxandrolone comes in a green and blue resealable pouch reading “Oxandrolone 10mg/tab”, “100 tablets” and “For oral use only”, with www.hemipharma.com at the foot.',
+      'A hundred tablets at 10 mg is 1,000 mg, so at {price} it works out to {perMg} per milligram, from the pouch.',
+      'A pouch has no carton, so look for a printed batch number and expiry date on the pouch itself; the face in our photograph shows neither. Our {link} covers what a pack should state.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'qomatropin-100-pharmaqo': {
+    checked: DECEMBER,
+    packMg: 33,
+    packIu: 100,
+    paragraphs: [
+      'Qomatropin is Pharmaqo’s somatropin. The long carton in our photograph reads “Somatropin (rDNA origin) for Injection” and “Each Carton Contains 10 vials of Somatropin 3.3 mg/vial - 10 i.u/vial”, with the ten blue-capped vials laid out in front of it.',
+      'Ten vials of 10 IU is the 100 IU in our listing, or 33 mg by the label’s own figures. At {price}, that is {perIu} per IU, or {perMg} per milligram.',
+      'The carton carries its own warning, “Please verify this product before use to ensure its authenticity”, with a QR code and www.pharmaqolabs.to. Do that, and check that the batch number on the carton matches every vial. Our {link} explains IU, milligrams and the different kinds of kit.',
+    ],
+    link: { href: GUIDE.hgh, text: 'growth hormone guide' },
+  },
+
+  'tren-e-200-intex-pharma': {
+    checked: DECEMBER,
+    packMg: 2000,
+    paragraphs: [
+      'Tren E 200 is Intex Pharma’s trenbolone enanthate. The vial and carton read “Intex Tren E-200” and “Trenbolone Enanthate 200mg/ml”, and the carton gives 10 ml.',
+      '10 ml at 200 mg/mL is 2,000 mg, so at {price} it works out to {perMg} per milligram, from the label.',
+      'Intex also makes Tren Ace 100, the acetate, listed separately, so read the ester on yours, and check that the batch number and expiry date on the carton match the vial. Our {link} sets out how the trenbolone esters differ.',
+    ],
+    link: { href: GUIDE.trenbolone, text: 'trenbolone guide' },
+  },
+
+  'aromasin-25-intex-pharma': {
+    checked: DECEMBER,
+    packMg: 1250,
+    paragraphs: [
+      'Intex Pharma packs its exemestane in a foil pouch: “Intex Aromasin”, “Exemestane 25mg/tablet”, “50 Tabs”.',
+      'Fifty tablets at 25 mg is 1,250 mg, so at {price} it works out to {perMg} per milligram, from the pouch.',
+      'With no carton or blister, the lot number and expiry date printed on the pouch are its only identification; check that both are there. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'dynabol-50-beligas-pharmaceuticals': {
+    checked: DECEMBER,
+    packMg: 5000,
+    paragraphs: [
+      'Beligas Pharmaceuticals sells this methandienone as Pro-Dynabol Extra. The carton reads “Pro-Dynabol”, “Methandienone tablets USP”, “Methandienone 50mg/tab.” and “2 x 50 (100 tablets)”, with two long blister strips beside it.',
+      'A hundred tablets at 50 mg is 5,000 mg, so at {price} that is {perMg} per milligram, from the carton.',
+      'Beligas sells a 20 mg version in an almost identical carton, listed separately as Dynabol 20, so read the strength line on yours. Check also that the batch number and expiry date appear on both strips. Our {link} covers the rest.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'bulk-500-intex-pharma': {
+    checked: DECEMBER,
+    paragraphs: [
+      'Bulk 500 is an Intex Pharma blend, filed under Blends. The vial and carton read “Intex Bulk-500” and “Bulk Mix 500mg/ml”, and the carton gives 10 ml.',
+      'What goes into the mix is printed on the side of the carton, in type too small to read in our photograph, so we have not said what it contains or worked out a price per milligram. We list it at {price}.',
+      'That side panel is the first thing to read on arrival: it should name each compound and its amount per millilitre, and the amounts should add up to 500. Check too that the batch number and expiry date match the vial. Our {link} covers the other warning signs.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'anabold-25-omega-lab': {
+    checked: DECEMBER,
+    paragraphs: [
+      'We list Anabold 25 from Omega Lab as a methandienone tablet, but the pack in our photograph is an injectable: a 10 ml vial labelled “Anabold”, “25 mg/ml Methandienone” and “for intramuscular injection”, in front of a pink carton reading “Methandienone 25 mg/ml” and “Vial 10ml”.',
+      'Until our listing and the photograph agree, we have not worked out a price per milligram. We list it at {price}; ask us on Telegram or WhatsApp which form will be sent before you order.',
+      'Whichever arrives, check that the batch number and expiry date on the carton match the vial or blister inside. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'sus-250-intex-pharma': {
+    checked: DECEMBER,
+    paragraphs: [
+      'Sus 250 is Intex Pharma’s version of the Sustanon blend. The vial and carton read “Intex Sus-250” and “Sustanon 250mg/ml”, and the carton gives 10 ml.',
+      'The side of the carton lists the esters and their amounts, but the print is too small to read in our photograph, so we have not stated them or worked out a price per milligram. We list it at {price}.',
+      'On arrival, read that panel: it should name each testosterone ester and its amount per millilitre, adding up to 250. Check also the batch number and expiry date against the vial. Our {link} covers the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'dynabol-20-beligas-pharmaceuticals': {
+    checked: DECEMBER,
+    packMg: 2000,
+    paragraphs: [
+      'Dynabol 20 is the 20 mg Pro-Dynabol Extra from Beligas Pharmaceuticals. The carton reads “Pro-Dynabol”, “Methandienone tablets USP”, “Methandienone 20mg/tab.” and “2 x 50 (100 tablets)”.',
+      'A hundred tablets at 20 mg is 2,000 mg, so at {price} it comes to {perMg} per milligram, from the carton.',
+      'The 50 mg version comes in an almost identical carton and is listed separately as Dynabol 50, so check the strength line on yours, and that the batch number and expiry date appear on both strips. Our {link} covers the rest.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'turimed-10-deus-medical': {
+    checked: DECEMBER,
+    packMg: 500,
+    paragraphs: [
+      'Turimed 10 is Deus Medical’s Turinabol. The carton reads “4-Chlorodehydromethyltestosterone 10 mg/tab”, and the small panel on its face “50 Tablets / x10 mg. For oral use. BP”.',
+      'Fifty tablets at 10 mg is 500 mg, so at {price} that is {perMg} per milligram, from the carton.',
+      'Check that the batch number and expiry date on the carton are repeated on the blister. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'tamoxifen-10-deva': {
+    checked: DECEMBER,
+    packMg: 300,
+    paragraphs: [
+      'This is tamoxifen from Deva, in its Turkish carton: “Tamoxifen 10 mg Tablet”, “Tamoksifen sitrat” (tamoxifen citrate), “Ağızdan alınır” (taken by mouth) and “30 Tablet”.',
+      'Thirty tablets at 10 mg is 300 mg, so at {price} it works out to {perMg} per milligram, from the carton.',
+      'The end of the carton carries a printed code panel; check that the batch number and expiry date there match the blister strips inside. Our {link} covers tamoxifen with the other medicines filed under post-cycle.',
+    ],
+    link: { href: GUIDE.pct, text: 'post-cycle therapy guide' },
+  },
+
+  'stakos-150-driada-medical-testosterone': {
+    checked: DECEMBER,
+    paragraphs: [
+      'Stakos is a Driada Medical injectable, filed under Testosterone Blends at 150 mg/mL. The vial label reads only “Driada Medical” and “Stakos”; the carton, drawn with a Greek helmet, adds “Mixture of short esters” and “Please use QR code to learn more about this product.”',
+      'Neither shows the strength, the volume or which esters are in it, so the 150 mg/mL in our listing is ours, not the photograph’s, and we have not worked out a price per milligram. We list it at {price}.',
+      'On the pack you receive, the label should name each ester and its amount. Scan the QR code on the carton, which should lead to Driada Medical’s own site. Our {link} covers the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'supermed-10-deus-medical': {
+    checked: DECEMBER,
+    packMg: 500,
+    paragraphs: [
+      'Supermed 10 sits on our Methyltestosterone page, but the compound on its carton is a different one: “Methyldrostanolone 10 mg/tab”. The small panel on the carton face reads “50 Tablets / x10 mg. For oral use. BP”.',
+      'Fifty tablets at 10 mg is 500 mg, so at {price} it works out to {perMg} per milligram, from the carton.',
+      'Go by the carton, not the page it is filed on: the compound printed on the pack is what you are buying. Check that the batch number and expiry date on the carton match the blister. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'turinabol-10-mg-gomeisa-labs': {
+    checked: DECEMBER,
+    packMg: 500,
+    paragraphs: [
+      'Gomeisa Labs’ Turinabol carton reads “Turinabol”, “4-Chlorodehydromethyltestosterone”, “10mg” and “50 Tablets”, with “Produced by Gomeisa Labs / Montreal - Canada” along the bottom. The tablets in the photograph are round and red, in a clear blister.',
+      'Fifty tablets at 10 mg is 500 mg, so at {price} it is {perMg} per milligram, from the carton.',
+      'Check that the batch number and expiry date on the carton match the blister, and scan the QR code on the carton’s top. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'supertest-450-ultima-pharma': {
+    checked: DECEMBER,
+    packMg: 4500,
+    paragraphs: [
+      'Ultima-SuperTest 450 is a five-ester testosterone blend, and its label gives every amount: “Each ml contains: Testosterone Acetate USP 32mg, Testosterone Decanoate USP 147mg, Testosterone Propionate USP 73mg, Testosterone Cypionate USP 125mg, Testosterone Phenylpropionate USP 73mg”, in an oil base. The five add up to exactly 450.',
+      'The carton gives 10 ml of “sterile oily solution”, so the vial holds 4,500 mg; at {price} that is {perMg} per milligram of the blend.',
+      'Check that the batch number and expiry date on the carton match the vial. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'anadrol-50-pharmaqo-us': {
+    checked: DECEMBER,
+    packMg: 3000,
+    paragraphs: [
+      'Pharmaqo’s Anadrol 50 comes in a green foil pouch: “Anadrol 50”, “(Oxymetholone)”, “50mg x 60 tablets”, with “Keep out of reach of children”, “Store below 30°”, “Protect from light” and “Do not refrigerate”, a QR code marked “Scan me” and www.pharmaqolabs.to.',
+      'Sixty tablets at 50 mg is 3,000 mg, so at {price} it works out to {perMg} per milligram, from the pouch.',
+      'Scan the QR code, which should lead to Pharmaqo’s own site, and check that the pouch carries a batch number and expiry date. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'anastrazole-1-hemi-pharma': {
+    checked: DECEMBER,
+    packMg: 60,
+    paragraphs: [
+      'Hemi Pharma’s anastrozole comes in a resealable pouch, spelled the maker’s way: “Anastrazole 1mg/tab”, “60 tablets”, “For oral use only”, with www.hemipharma.to at the foot.',
+      'Sixty tablets at 1 mg is 60 mg, so at {price} it works out to {perMg} per milligram, from the pouch.',
+      'Look for a printed batch number and expiry date on the pouch; the face in our photograph shows neither. Our {link} covers anastrozole with the other medicines filed under post-cycle.',
+    ],
+    link: { href: GUIDE.pct, text: 'post-cycle therapy guide' },
+  },
+
+  'testosterone-aq-50-pharmaqo-us': {
+    checked: DECEMBER,
+    packMg: 500,
+    paragraphs: [
+      'Testosterone AQ is testosterone with no ester, in water rather than oil. Pharmaqo’s label reads “10 ml Multiple Dose Vial”, “Testosterone-AQ 50”, “Testosterone Base”, “500 mg/10ml - Injectable Solution (50 mg/mL)” and “For intramuscular use only”, and its ingredient line ends “Benzyl Alcohol, Sterile Water”. The liquid in the photograph is white and cloudy rather than clear.',
+      'The label’s own total is 500 mg, so at {price} it is {perMg} per milligram.',
+      'Look for a batch number and expiry date on the vial, and on the carton if one comes with it; they should match. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'winstrol-50-dragon-pharma': {
+    checked: DECEMBER,
+    packMg: 500,
+    paragraphs: [
+      'This is Dragon Pharma’s injectable stanozolol. The vials in our photograph read “Winstrol Inj”, “Stanozolol”, “50 mg/ml” and “10 ml”, with “Store at 20 °C – 25 °C (68 °F – 77 °F). Protect from light. Keep away from children. For intramuscular use only.” and printed lot and expiry fields.',
+      '10 ml at 50 mg/mL is 500 mg, so at {price} it is {perMg} per milligram, from the label.',
+      'Dragon Pharma’s Winstrol 50 tablets are listed separately. Check that the lot and expiry fields on your vial are filled in. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'clenbutaxyl-40-kalpa-pharmaceuticals': {
+    checked: DECEMBER,
+    paragraphs: [
+      'Clenbutaxyl is Kalpa Pharmaceuticals’ clenbuterol, in a foil pouch reading “Clenbuterol 40 mcg/tab” and “100 tabs”, with “Manufactured under license by Kalpa Pharmaceuticals” and a QR code. A hundred tablets at 40 micrograms is 4,000 mcg, or 4 mg, in the pouch.',
+      'We list it at {price}. At so small an amount, a price per milligram would mislead more than help, so we have left it out.',
+      'Scan the QR code, which should lead to Kalpa’s own site, and look for a batch number and expiry date on the pouch. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'clenbuterol-40-hilma-biocare': {
+    checked: DECEMBER,
+    paragraphs: [
+      'Hilma Biocare’s clenbuterol comes as a bottle of tablets in a carton. The bottle reads “Clenbuterol HCL”, “40 MCG/TAB”, “50 tabs/bottle” and “For Oral Use Only”; the carton adds “Uncoated tablets”, “Rx only”, a hologram reading “100% Genuine” and “Manufactured: Hilma Biocare, India. Distributed: Rayn Pharmacy, Belgium”.',
+      'One line on the carton does not fit: its side reads “For Intramuscular Use Only”, which is wrong for a tablet, while the bottle says oral. We list it at {price}; fifty tablets at 40 mcg is 2,000 mcg, or 2 mg.',
+      'The carton tells you to find the security code on the label inside the box to check the product is authentic; do that when it arrives. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'cypionat-250-dragon-pharma': {
+    checked: DECEMBER,
+    packMg: 2500,
+    paragraphs: [
+      'Cypionat 250 is Dragon Pharma’s testosterone cypionate. The two vials in our photograph read “Cypionat 250”, “Testosterone Cypionate”, “250 mg/ml” and “10 ml”, with “Store at 20 °C – 25 °C (68 °F – 77 °F). Protect from light. Keep away from children. For intramuscular use only.” and printed lot and expiry fields.',
+      '10 ml at 250 mg/mL is 2,500 mg, so at {price} that is {perMg} per milligram, from the label.',
+      'Check that the lot and expiry fields on your vial are filled in. Our {link} shows how a lot number ties a vial to its test results.',
+    ],
+    link: { href: GUIDE.certificate, text: 'guide to reading a certificate of analysis' },
+  },
+
+  '3trenabull-150-bull-pharma-trenbolone': {
+    checked: DECEMBER,
+    paragraphs: [
+      'Our photograph of 3Trenabull is of a real box rather than a studio render: “Bull Pharma”, “3Trenabull 150mg” and “Cont. Net. 10 ml.”, with the vial showing through a window in the front.',
+      'It does not show what the 150 mg is made of, or how much of each part, so we have not worked out a price per milligram. We list it at {price}.',
+      'The label on the vial should list each compound and its amount per millilitre; read it first. Check also that the batch number and expiry date on the box match the vial. Our {link} sets out how the trenbolone esters differ.',
+    ],
+    link: { href: GUIDE.trenbolone, text: 'trenbolone guide' },
+  },
+
+  'vigrande-100-zentiva': {
+    checked: DECEMBER,
+    packMg: 400,
+    paragraphs: [
+      'Vigrande is sildenafil from Zentiva, in a carton printed in Turkish: “Vigrande 100mg film tablet”, “4 film tablet” and “Sildenafil”, with a holographic seal and Braille on the front.',
+      'The carton also carries a warning, “Nitrat içeren ilaçlarla birlikte kullanılmamalıdır”: it must not be taken together with medicines that contain nitrates. It refers you to the leaflet for more.',
+      'Four tablets of 100 mg is 400 mg, so at {price} that is {perMg} per milligram, from the carton. Check that the hologram is intact and that the batch number and expiry date on the carton match the blister. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'nd-300-intex-pharma': {
+    checked: DECEMBER,
+    packMg: 3000,
+    paragraphs: [
+      'ND 300 is Intex Pharma’s nandrolone decanoate. The vial and carton read “Intex ND-300” and “Nandrolone Decanoate 300mg/ml”, and the carton gives 10 ml.',
+      '10 ml at 300 mg/mL is 3,000 mg, so at {price} it works out to {perMg} per milligram, from the label.',
+      'Check that the batch number and expiry date on the carton match the vial. Our {link} compares the decanoate and phenylpropionate listings we stock.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone guide' },
+  },
+
+  'dbol-25-nakon-medical': {
+    checked: DECEMBER,
+    packMg: 1250,
+    paragraphs: [
+      'Nakon Medical’s Dbol 25 is methandienone. The carton reads “Dbol” and “Methandienone 25mg” and, on its side, “2 x 25 Tablets” and “For oral use only”, with the Nakon name printed across the blister foil.',
+      'Fifty tablets at 25 mg is 1,250 mg, so at {price} it is {perMg} per milligram, from the carton.',
+      'Check that the batch number and expiry date on the carton appear on both strips. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'testolone-rad-140-xt-labs': {
+    checked: DECEMBER,
+    packMg: 500,
+    paragraphs: [
+      'Testolone is XT Labs’ name for RAD-140. The cartons and the brown bottle in our photograph read “Testolone”, “10mg Tablet”, “RAD-140”, “For oral use only” and “Content: 50 Tablets”.',
+      'Our listing gives no strength; the label does: 10 mg a tablet, 500 mg in the bottle. At {price} that is {perMg} per milligram, from the label.',
+      'Check that the bottle and the carton carry the same batch number and expiry date. Our {link} sets out how the FDA, WADA and Australia’s TGA treat SARMs.',
+    ],
+    link: { href: GUIDE.sarms, text: 'article on whether SARMs are legal' },
+  },
+
+  'ment-50-intex-pharma': {
+    checked: DECEMBER,
+    packMg: 500,
+    paragraphs: [
+      'Ment 50 is Intex Pharma’s trestolone acetate, the compound our catalogue files as MENT. Vial and carton read “Intex MENT-50” and “Trestolone Acetate 50mg/ml”, and the carton gives 10 ml.',
+      '10 ml at 50 mg/mL is 500 mg, so at {price} it works out to {perMg} per milligram, from the label.',
+      'Intex also makes a trestolone enanthate, listed as Ment E 100, in a carton of the same design, so read the ester on yours. Check the batch number and expiry date against the vial. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'stanozolol-50-nakon-medical': {
+    checked: DECEMBER,
+    paragraphs: [
+      'This is Nakon Medical’s injectable stanozolol. The vial and carton read “Stanozolol” and “Stanozolol Suspension 50mg”; the vial is marked “10ml vial” and “For intramuscular injection only”, and the carton “1 vial”.',
+      'The label gives “50mg” without saying per millilitre, so we have not worked out a total for the vial or a price per milligram; our listing gives 50 mg/mL. We list it at {price}.',
+      'On arrival, check that the label states the strength per millilitre, and that the batch number and expiry date on the carton match the vial. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
 };
 
 /** A run of note text, or a link inside it. */
@@ -606,7 +1160,7 @@ export function productNote(slug: string, price: number): RenderedNote | null {
     .map((p) => p.map((segment) => (typeof segment === 'string' ? segment : segment.text)).join(''))
     .join(' ');
 
-  return { paragraphs, text, checked: NOTES_CHECKED };
+  return { paragraphs, text, checked: note.checked ?? NOTES_CHECKED };
 }
 
 /** Every slug that has a note. For checks and scripts; the page asks productNote(). */

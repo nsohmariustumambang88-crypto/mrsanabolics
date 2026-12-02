@@ -57,6 +57,14 @@ export const INTL_CATEGORY: Record<IntlLocale, Record<TranslatedCategory, IntlCa
         'Cada compuesto tiene su propia página con la versión de cada fabricante, con la concentración por comprimido y el tamaño del envase.',
       ],
     },
+    'post-cycle': {
+      heading: 'Post-ciclo y control de estrógenos',
+      label: 'productos post-ciclo',
+      intro: [
+        'Inhibidores de la aromatasa (anastrozol, letrozol, exemestano), moduladores selectivos de los receptores de estrógenos (clomifeno, tamoxifeno), mesterolona, cabergolina, hCG e inhibidores de la 5-alfa-reductasa.',
+        'Se agrupan por principio activo, de modo que las versiones de distintos fabricantes de un mismo medicamento pueden compararse directamente.',
+      ],
+    },
   },
   fr: {
     injectables: {
@@ -73,6 +81,14 @@ export const INTL_CATEGORY: Record<IntlLocale, Record<TranslatedCategory, IntlCa
       intro: [
         'Stéroïdes anabolisants en comprimés et en gélules : méthandiénone (Dianabol), oxandrolone (Anavar), stanozolol (Winstrol), oxymétholone (Anadrol), Turinabol, fluoxymestérone, acétate de méthénolone et méthyltestostérone.',
         'Chaque composé a sa propre page présentant la version de chaque fabricant, avec le dosage par comprimé et la taille de la boîte.',
+      ],
+    },
+    'post-cycle': {
+      heading: 'Post-cycle et contrôle des œstrogènes',
+      label: 'produits post-cycle',
+      intro: [
+        'Inhibiteurs de l’aromatase (anastrozole, létrozole, exémestane), modulateurs sélectifs des récepteurs des œstrogènes (clomifène, tamoxifène), mestérolone, cabergoline, hCG et inhibiteurs de la 5-alpha-réductase.',
+        'Ils sont classés par principe actif, ce qui permet de comparer directement les versions de différents fabricants d’un même médicament.',
       ],
     },
   },
@@ -93,6 +109,14 @@ export const INTL_CATEGORY: Record<IntlLocale, Record<TranslatedCategory, IntlCa
         'Jeder Wirkstoff hat eine eigene Seite mit der Version jedes Herstellers, mit der Stärke pro Tablette und der Packungsgröße.',
       ],
     },
+    'post-cycle': {
+      heading: 'Post-Cycle und Östrogenkontrolle',
+      label: 'Post-Cycle-Produkte',
+      intro: [
+        'Aromatasehemmer (Anastrozol, Letrozol, Exemestan), selektive Estrogenrezeptor-Modulatoren (Clomifen, Tamoxifen), Mesterolon, Cabergolin, hCG und 5-Alpha-Reduktase-Hemmer.',
+        'Sie sind nach Wirkstoff geordnet, sodass sich die Versionen verschiedener Hersteller desselben Arzneimittels direkt vergleichen lassen.',
+      ],
+    },
   },
   it: {
     injectables: {
@@ -109,6 +133,14 @@ export const INTL_CATEGORY: Record<IntlLocale, Record<TranslatedCategory, IntlCa
       intro: [
         'Steroidi anabolizzanti in compresse e capsule: metandienone (Dianabol), oxandrolone (Anavar), stanozololo (Winstrol), ossimetolone (Anadrol), Turinabol, fluoximesterone, metenolone acetato e metiltestosterone.',
         'Ogni composto ha una pagina dedicata con la versione di ciascun produttore, con il dosaggio per compressa e la dimensione della confezione.',
+      ],
+    },
+    'post-cycle': {
+      heading: 'Post-ciclo e controllo degli estrogeni',
+      label: 'prodotti post-ciclo',
+      intro: [
+        'Inibitori dell’aromatasi (anastrozolo, letrozolo, exemestane), modulatori selettivi del recettore degli estrogeni (clomifene, tamoxifene), mesterolone, cabergolina, hCG e inibitori della 5-alfa-reduttasi.',
+        'Sono elencati per principio attivo, così le versioni di produttori diversi dello stesso farmaco si possono confrontare direttamente.',
       ],
     },
   },
@@ -203,6 +235,18 @@ export const INTL_GROUP: Record<IntlLocale, Record<TranslatedGroup, IntlGroupCop
       identity:
         'Turinabol es el nombre comercial de la clorodehidrometiltestosterona, que se vende en comprimidos orales. Como otros esteroides orales, se metaboliza en el hígado. Los esteroides anabólicos están controlados en la mayoría de los países, entre otros como sustancias de la Lista III (Schedule III) en Estados Unidos y como drogas de Clase C en el Reino Unido. Nuestra guía legal trata Estados Unidos, el Reino Unido, Canadá y Australia, y nuestra guía de salud resume lo que se sabe sobre los esteroides orales.',
     },
+    'post-cycle/proviron-mesterolone': {
+      name: 'Proviron (mesterolona)',
+      title: 'Proviron (mesterolona)',
+      identity:
+        'Mesterolona, vendida como Proviron: un andrógeno oral.',
+    },
+    'post-cycle/nolvadex-tamoxifen': {
+      name: 'Nolvadex (tamoxifeno)',
+      title: 'Nolvadex (tamoxifeno)',
+      identity:
+        'Tamoxifeno, vendido como Nolvadex: un modulador selectivo de los receptores de estrógenos que se receta para el cáncer de mama.',
+    },
   },
   fr: {
     'injectables/testosterone-enanthate': {
@@ -291,6 +335,18 @@ export const INTL_GROUP: Record<IntlLocale, Record<TranslatedGroup, IntlGroupCop
       title: 'Turinabol oral',
       identity:
         'Turinabol est le nom de marque de la chlorodéhydrométhyltestostérone, vendue en comprimés oraux. Comme les autres stéroïdes oraux, elle est métabolisée par le foie. Les stéroïdes anabolisants sont contrôlés dans la plupart des pays, notamment comme substances de l’annexe III (Schedule III) aux États-Unis et comme drogues de classe C au Royaume-Uni. Notre guide juridique couvre les États-Unis, le Royaume-Uni, le Canada et l’Australie, et notre guide santé résume ce que l’on sait des stéroïdes oraux.',
+    },
+    'post-cycle/proviron-mesterolone': {
+      name: 'Proviron (mestérolone)',
+      title: 'Proviron (mestérolone)',
+      identity:
+        'La mestérolone, vendue sous le nom de Proviron : un androgène oral.',
+    },
+    'post-cycle/nolvadex-tamoxifen': {
+      name: 'Nolvadex (tamoxifène)',
+      title: 'Nolvadex (tamoxifène)',
+      identity:
+        'Le tamoxifène, vendu sous le nom de Nolvadex : un modulateur sélectif des récepteurs des œstrogènes prescrit dans le cancer du sein.',
     },
   },
   de: {
@@ -381,6 +437,18 @@ export const INTL_GROUP: Record<IntlLocale, Record<TranslatedGroup, IntlGroupCop
       identity:
         'Turinabol ist der Markenname von Chlordehydromethyltestosteron, das als Tabletten zum Einnehmen verkauft wird. Wie andere orale Steroide wird es über die Leber verstoffwechselt. Anabole Steroide sind in den meisten Ländern kontrolliert, unter anderem als Substanzen der Schedule III in den Vereinigten Staaten und als Drogen der Klasse C im Vereinigten Königreich. Unser Rechtsratgeber behandelt die USA, das Vereinigte Königreich, Kanada und Australien; unser Gesundheitsratgeber fasst zusammen, was über orale Steroide bekannt ist.',
     },
+    'post-cycle/proviron-mesterolone': {
+      name: 'Proviron (Mesterolon)',
+      title: 'Proviron (Mesterolon) Tabletten',
+      identity:
+        'Mesterolon, verkauft als Proviron: ein orales Androgen.',
+    },
+    'post-cycle/nolvadex-tamoxifen': {
+      name: 'Nolvadex (Tamoxifen)',
+      title: 'Nolvadex (Tamoxifen) Tabletten',
+      identity:
+        'Tamoxifen, verkauft als Nolvadex: ein selektiver Estrogenrezeptor-Modulator, der bei Brustkrebs verschrieben wird.',
+    },
   },
   it: {
     'injectables/testosterone-enanthate': {
@@ -470,6 +538,18 @@ export const INTL_GROUP: Record<IntlLocale, Record<TranslatedGroup, IntlGroupCop
       identity:
         'Turinabol è il nome commerciale del clorodeidrometiltestosterone, venduto in compresse orali. Come gli altri steroidi orali, viene metabolizzato dal fegato. Gli steroidi anabolizzanti sono controllati nella maggior parte dei paesi, tra cui come sostanze della Schedule III negli Stati Uniti e come droghe di Classe C nel Regno Unito. La nostra guida legale tratta Stati Uniti, Regno Unito, Canada e Australia, e la nostra guida sulla salute riassume ciò che si sa sugli steroidi orali.',
     },
+    'post-cycle/proviron-mesterolone': {
+      name: 'Proviron (mesterolone)',
+      title: 'Proviron (mesterolone)',
+      identity:
+        'Il mesterolone, venduto come Proviron: un androgeno orale.',
+    },
+    'post-cycle/nolvadex-tamoxifen': {
+      name: 'Nolvadex (tamoxifene)',
+      title: 'Nolvadex (tamoxifene)',
+      identity:
+        'Il tamoxifene, venduto come Nolvadex: un modulatore selettivo del recettore degli estrogeni prescritto per il tumore al seno.',
+    },
   },
 };
 
@@ -479,7 +559,7 @@ export const INTL_GROUP: Record<IntlLocale, Record<TranslatedGroup, IntlGroupCop
  * capitals.
  */
 export function runningName(locale: IntlLocale, name: string): string {
-  if (locale === 'de' || /^(Winstrol|Anavar|Dianabol|Turinabol)/.test(name)) return name;
+  if (locale === 'de' || /^(Winstrol|Anavar|Dianabol|Turinabol|Anadrol|Primobolan|Proviron|Nolvadex)/.test(name)) return name;
   return name.charAt(0).toLowerCase() + name.slice(1);
 }
 
