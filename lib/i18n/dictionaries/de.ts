@@ -81,6 +81,7 @@ export const de: Dictionary = {
     contact: 'Kontakt',
     yourAccount: 'Ihr Konto',
     orders: 'Bestellungen',
+    trackOrder: 'Bestellung verfolgen',
     wishlist: 'Merkliste',
     signIn: 'Anmelden',
     allCountries: 'Alle Länder',

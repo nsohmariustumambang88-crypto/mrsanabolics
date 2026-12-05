@@ -479,11 +479,10 @@ export function CheckoutFlow({
             Keep browsing
           </Link>
           <Link
-            href="/account?tab=orders"
-            prefetch={false}
+            href={`/track-order?order=${encodeURIComponent(orderReference)}`}
             className="rounded-full border border-rule-strong px-6 py-3 text-sm font-medium transition-colors hover:border-pigment-indigo"
           >
-            Your orders
+            Track this order
           </Link>
         </div>
       </div>

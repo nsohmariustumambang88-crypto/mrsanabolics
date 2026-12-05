@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import Link from 'next/link';
 import { Check, Clock, Copy } from 'lucide-react';
 import { PaymentHelp } from '@/components/checkout/payment-help';
 import { PaymentCountdown } from '@/components/checkout/payment-countdown';
@@ -250,6 +251,14 @@ export function PaymentConfirmationClient({
                     ? 'This payment address has expired.'
                     : 'Send the amount below to complete your order'}
               </p>
+              {isConfirmed && (
+                <Link
+                  href={`/track-order?order=${encodeURIComponent(orderReference)}`}
+                  className="mt-1 inline-block text-sm font-semibold text-pigment-indigo underline underline-offset-4"
+                >
+                  Track this order
+                </Link>
+              )}
             </div>
           </div>
         </div>

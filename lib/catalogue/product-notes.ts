@@ -559,17 +559,6 @@ const PRODUCT_NOTES: Record<string, ProductNoteSource> = {
     for human consumption, which a note would have to repeat.
   */
 
-  'beltropin-100-beligas-pharmaceuticals': {
-    checked: DECEMBER,
-    packIu: 100,
-    paragraphs: [
-      'Beltropin is somatropin from Beligas Pharmaceuticals. The carton in our photograph reads “10x10 IU Vials of Somatropin”, “191 amino acid sequence” and “rDNA origin for injection”, with ten vials standing in a clear tray on top. Ten vials of 10 IU make the 100 IU in our listing.',
-      'At {price} for the box, that is {perIu} per IU, worked out from the carton’s own figures. The carton gives no weight in milligrams, so we have not converted it.',
-      'Check that the batch number and expiry date on the carton match each of the ten vials. Our {link} explains how IU and milligrams relate, and how kits, vials and pens differ.',
-    ],
-    link: { href: GUIDE.hgh, text: 'guide to growth hormone kits, vials and pens' },
-  },
-
   'beltropin-100iu-hgh-injection-kit-beligas-pharmaceuticals': {
     checked: DECEMBER,
     packIu: 100,

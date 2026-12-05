@@ -38,6 +38,17 @@ const nextConfig = {
         destination: to,
         permanent: true,
       })),
+      /*
+        Product listings removed as duplicates, each sent to the listing kept in its place.
+        Beltropin 100 ($195, from the first photo import) showed the same 10 x 10 IU carton as the
+        Beltropin 100iu HGH Injection Kit the owner added on 6 November 2026 at his own price; on
+        3 December 2026 he chose to keep the kit, and the old row was deleted.
+      */
+      {
+        source: '/product/beltropin-100-beligas-pharmaceuticals',
+        destination: '/product/beltropin-100iu-hgh-injection-kit-beligas-pharmaceuticals',
+        permanent: true,
+      },
     ];
   },
   images: {

@@ -43,6 +43,7 @@ type ArticleHit = { slug: string; title: string; excerpt: string; category: stri
 */
 type HelpPage = { href: string; title: string; keys: string[] };
 const HELP_PAGES: HelpPage[] = [
+  { href: '/track-order', title: 'Track your order', keys: ['track', 'tracking', 'order', 'orders', 'status', 'where', 'shipped', 'arrived', 'parcel', 'package', 'mra'] },
   { href: '/legal/returns', title: 'Returns and refunds', keys: ['return', 'returns', 'refund', 'exchange', 'damaged', 'broken', 'wrong', 'cancel', 'policy'] },
   { href: '/legal/shipping', title: 'Shipping policy', keys: ['shipping', 'ship', 'delivery', 'deliver', 'tracking', 'track', 'postage', 'courier', 'customs', 'parcel', 'package', 'policy'] },
   { href: '/delivery', title: 'Delivery by country', keys: ['delivery', 'country', 'countries', 'international', 'europe', 'uk', 'canada', 'australia', 'worldwide'] },

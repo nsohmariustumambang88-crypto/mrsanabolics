@@ -31,6 +31,7 @@ function linksFor(t: Dictionary, locale: Locale) {
     account: [
       { label: t.footer.yourAccount, href: '/account' },
       { label: t.footer.orders, href: '/account?tab=orders' },
+      { label: t.footer.trackOrder, href: '/track-order' },
       { label: t.footer.wishlist, href: '/wishlist' },
       { label: t.footer.signIn, href: '/auth' },
     ],

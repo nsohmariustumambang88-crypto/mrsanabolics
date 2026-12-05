@@ -87,6 +87,7 @@ export const en = {
     contact: 'Contact',
     yourAccount: 'Your account',
     orders: 'Orders',
+    trackOrder: 'Track your order',
     wishlist: 'Wishlist',
     signIn: 'Sign in',
     allCountries: 'All countries',

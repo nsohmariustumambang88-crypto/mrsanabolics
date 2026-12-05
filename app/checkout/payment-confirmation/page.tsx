@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import { PaymentConfirmationClient } from '@/components/checkout/payment-confirmation-client';
@@ -102,7 +103,13 @@ export default async function PaymentConfirmationPage({
             {confirmed ? (
               <p className="text-sm leading-relaxed text-ink-soft">
                 Your payment is confirmed and so is your order: the confirmation is in your email.
-                We&rsquo;ll email you the tracking number when it ships.
+                We&rsquo;ll email you the tracking number when it ships.{' '}
+                <Link
+                  href={`/track-order?order=${encodeURIComponent(orderReference)}`}
+                  className="font-semibold text-pigment-indigo underline underline-offset-4"
+                >
+                  Track this order
+                </Link>
               </p>
             ) : (
               <CashAppPayment

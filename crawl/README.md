@@ -22,9 +22,10 @@ the server and counts against the Vercel allowance, so never run them in bulk.
 1. [`priority-urls.txt`](priority-urls.txt): 14 pages, first. The strongest compound pages that
    Google also showed under the bare host, then the home page and the shop.
 2. [`compound-urls.txt`](compound-urls.txt): the 38 compound pages, over the following days.
-3. [`all-urls.txt`](all-urls.txt): the 190 essential pages, in this order: standing pages (9),
-   categories (9), compound pages (38), translated pages (88), journal articles (16), and the 30
-   products Search Console shows the most clicks and impressions for.
+3. [`all-urls.txt`](all-urls.txt): the 189 essential pages, in this order: standing pages (9),
+   categories (9), compound pages (38), translated pages (88), journal articles (16), and the 29
+   products Search Console shows the most clicks and impressions for (the old Beltropin 100
+   listing was removed on 3 December 2026 and now forwards to the Beltropin kit).
 
 Products and manufacturer pages are left to the sitemap. Requesting them by hand does not make
 Google index 790 similar pages sooner.
