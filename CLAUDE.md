@@ -330,8 +330,8 @@ keyed to the nine real slugs; a category added to the taxonomy needs both.
 
 ## Product notes ("From the shop")
 
-**100 product pages carry a note written for that one listing** (50 on 11 November 2026, 50 more
-on 2 December 2026), because the
+**99 product pages carry a note written for that one listing** (50 on 11 November 2026, 50 more
+on 2 December 2026, less the deleted Beltropin 100), because the
 rest of a product page is template text shared by ~790 products and search engines treat such
 pages as near-duplicates. The notes are in [lib/catalogue/product-notes.ts](lib/catalogue/product-notes.ts),
 keyed by slug, rendered server-side by [components/product/product-note.tsx](components/product/product-note.tsx)
@@ -359,9 +359,15 @@ the product pages Google had sent the most visitors to.
   100 (Deus) is ten 1 ml ampoules, not a vial; Anabold 25 (Omega Lab) is a 25 mg/mL injectable,
   listed as a tablet; Supermed 10 (Deus) is methyldrostanolone, filed under methyltestosterone;
   Testolone RAD-140 has no strength in the listing (the label says 10 mg, 50 tablets);
-  3Trenabull 150 is listed twice (Trenbolone and Testosterone Blends) with one photograph; and
-  the two Beltropin listings show the same 10 × 10 IU carton at $195 and $94.99. If any of these
-  rows is fixed, re-read its note.
+  and 3Trenabull 150 is listed twice (Trenbolone and Testosterone Blends) with one photograph.
+  If any of these rows is fixed, re-read its note.
+- **The Beltropin duplicate was resolved on 3 December 2026.** Beltropin 100 ($195, from the
+  first photo import) and the Beltropin 100iu HGH Injection Kit (added on 6 November 2026 at the
+  owner's own price of $99.99, now $94.99) showed the same 10 × 10 IU carton. The owner kept the
+  kit: the old row was deleted (its full record is in `backups/`), its note removed, and
+  `/product/beltropin-100-beligas-pharmaceuticals` is a permanent redirect to the kit in
+  next.config.js. The HGH guides, the Beligas brand page and the Growth Hormone page already
+  linked to the kit. A product removed as a duplicate should get the same kind of redirect.
 
 ## The design system: ebru
 
@@ -966,6 +972,39 @@ The "New Order" alert to support@ now says "(awaiting payment)", because orders 
 the payment page opens. WhatsApp and Telegram are buttons on every payment page and on the "Order
 placed" screen (`WhatsAppButton` in [payment-help.tsx](components/checkout/payment-help.tsx)).
 
+## Track your order (`/track-order`)
+
+Built 4 December 2026 at the owner's request, after the tracking page of his other store
+(mushytrip), in this store's design. Anyone with an order number and the email it was placed with
+can see where the order is, without an account.
+
+- **The page is static** (weekly, like the storefront); the order is fetched only when the button
+  is pressed, by `POST /api/orders/track` ([route](app/api/orders/track/route.ts)) →
+  `findTrackedOrder` in [lib/orders/tracking.ts](lib/orders/tracking.ts). No polling and nothing
+  on load, so it is not a background server call. The email is never put in a URL (mushytrip's
+  `?email=` would leak into history, logs and referrers); `?order=MRA-…` only prefills the number,
+  read from `location` after load, and the email is prefilled from the checkout's saved draft.
+- **Both halves must match, and a miss never says which half was wrong.** Rate limited per IP
+  (12 per 10 minutes, in memory) with the `website` honeypot. The number is forgiving:
+  `normaliseReference` accepts lower case, spaces and a missing `MRA-`.
+- **What it shows is a reduced view** (`TrackedOrder` in [lib/orders/track.ts](lib/orders/track.ts)):
+  status line Placed → Payment confirmed → Packed → Shipped → Delivered with dates (`confirmedAt`,
+  `shippedAt`, and the first "Status moved … to Packed./Delivered." event, since those two have no
+  column), the lines with product photos, the totals, city and country only (never street, name or
+  phone), the payment method, and the discount as an amount (never the code). Notes, events and
+  payment ids/addresses are never sent. A NEW order gets a button to its own payment page (crypto
+  until NOWPayments' 7-day expiry; Cash App with its upload token), and its wording follows
+  `CRYPTO_DETECTED_EVENT` and uploaded screenshots.
+- **The wording depends on emails that exist:** CONFIRMED and PACKED say "you will get an email when
+  it ships" (setOrderStatus emails on SHIPPED), SHIPPED says the tracking number comes by email.
+  There is still **no tracking-number field** on Order; if one is added, show it here.
+- Linked from the footer's Account column (`trackOrder` in all five dictionaries), the search
+  dialog's help pages, the "Order placed" screen (where it replaced "Your orders", which sent
+  account-less buyers to a sign-in form), and both payment pages once paid. The order emails do
+  not link to it yet: changing them needs the owner's test-first approval.
+- Testing locally: `next dev` cannot start inside the OneDrive folder (`EINVAL readlink` on
+  `.next`); run it from a worktree outside OneDrive.
+
 ## Email, as built
 
 Mail is sent through the Resend REST API ([lib/email/resend.ts](lib/email/resend.ts)) from
@@ -1019,14 +1058,21 @@ Vercel under **Schedules → Cron Jobs** (project `mranabolics`, team `og-2066` 
 
 | Order | Job | On the timer | Sends | Kind | Switch |
 |---|---|---|---|---|---|
-| 1 | Unpaid order reminders | every day | up to 2 per order (≈24h, ≈72h) | transactional | `auto_unpaid_enabled` |
-| 2 | Basket reminders | every day | see "Saved baskets and basket reminders" | marketing | `basket_reminders_enabled` |
-| 3 | Waiting enquiries alert | every day, only while on | enquiries New/Open over 24h, to the report addresses; nothing if none | internal | `auto_enquiry_alert_enabled` |
-| 4 | Weekly report | Saturdays (New York), only while on | people, orders, Friday 5%, enquiries, failed searches (none since search logging stopped), emails by type, jobs that failed or did not run | internal | `auto_weekly_report_enabled` |
-| — | Welcome emails 2 and 3 | **not on the timer**: Run now only | email 2 at 3 days, 3 at 7 days after sign-up | marketing | `auto_welcome_enabled` |
+| 1 | Unpaid order reminders | every day | up to 3 per order: the same day (from 2h), ≈2 days, ≈5 days ("the last") | transactional | `auto_unpaid_enabled` |
+| 2 | Basket reminders | every day | up to 3 per basket on the same days; see "Saved baskets and basket reminders" | marketing | `basket_reminders_enabled` |
+| 3 | Welcome emails 2 and 3 | every day (since 5 December 2026; it was Run now only) | email 2 at 3 days, 3 at 7 days after sign-up | marketing | `auto_welcome_enabled` |
+| 4 | Waiting enquiries alert | every day, only while on | enquiries New/Open over 24h, to the report addresses; nothing if none | internal | `auto_enquiry_alert_enabled` |
+| 5 | Weekly report | Saturdays (New York), only while on | people, orders, Friday 5%, enquiries, failed searches (none since search logging stopped), emails by type, jobs that failed or did not run | internal | `auto_weekly_report_enabled` |
 
-A switched-off reminder job (1, 2) is still started and logged as SKIPPED ("switched off"), so the
-run log shows the timer fired; 3 and 4 are not started at all while off.
+**The owner's schedule of 5 December 2026**: three reminders for an unpaid order and three for a
+basket, "the same day, then after two days, then the last one" about five days on; welcome 2 and
+3 "automatic, I don't have to run it". "The same day" means the first daily run at least 2 hours
+after the order or the checkout: with one timer at 15:00–16:00 Lagos, anything after about 13:00
+Lagos gets its first email the next afternoon. Reminders are at least 20 hours apart (not 24:
+Hobby fires anywhere in the hour). Nothing is sent about an order past 7 days or a basket past 14.
+
+A switched-off reminder or welcome job (1, 2, 3) is still started and logged as SKIPPED ("switched
+off"), so the run log shows the timer fired; 4 and 5 are not started at all while off.
 
 **Switches and approval.** Every switch defaults off; **Pause all automation** stops every job at
 once. Switches, approvals and the pause are written only by the screen's own buttons: the generic
@@ -1034,8 +1080,8 @@ settings form refuses them (`SCREEN_ONLY_SETTING_KEYS`). Switching a customer jo
 `templateVersion(job)` (a hash of the template rendered with fixed sample data) as the approved
 version; a template change changes the version and the job stops ("its template changed since it
 was approved") until the owner gets a new test ("Send me a test" puts the version in the subject)
-and switches it on again. The tests pin the versions he was sent on 21 November 2026 (all
-delivered): `u-3955e22e`, `b-eecf9518`, `w-5a5947f4`; update the pin only with a new test. The
+and switches it on again. The tests pin the versions he was sent as tests: `w-5a5947f4` (21 November 2026), and the
+three-reminder `u-fcb4fa85` and `b-1672fc9e` (6 December 2026); update a pin only with a new test. The
 first customer email of each real run is copied to `automation_copy_to` (the owner, unsubscribe
 link disabled); script test runs make no copy. Alerts and the report go to `automation_report_to`:
 support@ and the owner's Gmail, which Resend showed delivered (not suppressed) on 21 November.
@@ -1064,19 +1110,21 @@ of sending, that subscriber's own unsubscribe token in the link, `List-Unsubscri
 `mailto` would send opt-outs to a mailbox nobody processes) with `List-Unsubscribe-Post: One-Click`
 (the POST lands on `/api/unsubscribe`; a GET there shows the confirmation page), the postal address,
 and at most one marketing email per person per 24 hours across all jobs. Every email has a unique
-`email_logs.key` per person per message (`unpaid:<orderId>:1`, `welcome:<subscriberId>:2`,
-`basket:<basketId>`), written BEFORE the send, so nothing goes twice. A refusal is FAILED, never
+`email_logs.key` per person per message (`unpaid:<orderId>:1`…`:3`, `welcome:<subscriberId>:2`,
+`basket:<basketId>`, `basket:<basketId>:2`, `:3`), written BEFORE the send, so nothing goes twice. A refusal is FAILED, never
 sent; only a later run retries it, three attempts at most. Resend's `Idempotency-Key` is the key
 plus a hash of the content (a reused key with a different payload gets 409).
 
 **Unpaid order reminders** are transactional (no consent, no address, no sales content, no
 offer): storefront orders only (payment method in the notes, and no staff member on the "created"
-event), still NEW, between 24 hours and 7 days old (older ones are left alone, the owner's
+event), still NEW, between 2 hours and 7 days old (older ones are left alone, the owner's
 decision), not a Cash App order with a screenshot, not a crypto order with a detected payment, an
 expired payment or no address; the order is read again just before sending. They cancel nothing.
-An order that never had the first reminder gets the first one, whatever its age within the 7 days;
-the second ("the last reminder") goes only after a first was really sent, from 72 hours and at
-least a day after it (the owner's decision B, 27 November 2026).
+Reminder 1 from 2 hours, 2 from 2 days, 3 ("the last reminder") from 5 days; each only after the
+one before was really sent (decision B, 27 November 2026: never open with "the last reminder")
+and at least 20 hours after it. An order whose second reminder went out under the old two-reminder
+schedule (subject "Still waiting: …", which said it was the last) gets no third; no new subject
+may start with "Still waiting:".
 **Welcome 2 and 3**: emails that fell due before 21 November 2026 (the backlog, 21 people) are
 skipped, as is anyone more than 7 days overdue; the step moves on only after Resend accepted.
 **Excluded from every marketing email** (`excludedFromMarketing`): Cialis, Levitra, Actos, T3,
@@ -1085,15 +1133,19 @@ Aromasin and their generic names, and the sexual-health category.
 **Checks**, from the repo root, `node --env-file=.env --conditions=react-server --import tsx
 scripts/automation-check.ts <mode>`: `dry [job]` (counts only), `switches`, `cron` (the daily
 route: 503 without `CRON_SECRET`, 401 with a wrong one), `daily` (the whole daily run, dry),
-`twice` (the no-double-send proof, Resend stubbed in-process, cleans up after itself; run it in
-the background, killing it mid-way would leave its test order), `tests <job>` (template tests to
+`twice` (the unpaid-order proof: a test order walked through simulated days 0–6, reminders on
+days 0, 2 and 5 and no repeats; Resend stubbed in-process, cleans up after itself; run it in the
+background, killing it mid-way would leave its test order), `baskets` (the same for a test
+subscriber's basket, plus the restore link and an old-schedule basket), `tests <job>` (template tests to
 the owner only), `status <id>`. From this machine a database round trip takes seconds, so `daily`
 runs out of time locally (105 seconds on 27 November, the unpaid job stopping at its budget and
 basket reminders logged "no time left"); on Vercel, next to the database, it does not.
 
 **Switching on is the owner's, not an agent's.** Every job stays off until he presses its button.
-The template tests he approves from are the ones in his Gmail: `u-3955e22e` (unpaid), `b-eecf9518`
-(basket), `w-5a5947f4` (welcome 2 and 3); welcome 1 (`s-dde2c3e3`) has no switch.
+The template tests he approves from are the ones in his Gmail: `u-fcb4fa85` (unpaid, three
+reminders), `b-1672fc9e` (basket, three reminders), `w-5a5947f4` (welcome 2 and 3); welcome 1
+(`s-dde2c3e3`) has no switch. Until he switches the unpaid and basket jobs on again after the
+6 December test, they log "its template changed since it was approved" and send nothing.
 
 ## Marketing consent
 
@@ -1280,17 +1332,23 @@ they left, and restore that exact basket on another device from a link.
   they subscribe or send an enquiry, including ticking the box at checkout.
 - **Ordering.** `submitCheckout` calls `markBasketOrdered` with the visitor cookie, so a basket
   that became an order is never reminded about.
-- **Reminding.** [lib/basket/reminders.ts](lib/basket/reminders.ts): once per basket, 24h after
-  its last change and within 14 days, only when the browser is linked to a Contact whose
-  Subscriber is SUBSCRIBED, never if they ordered since, at most once a week per person, in-stock
-  lines only. WELCOME15 is offered only to someone with no paid order who has not redeemed it.
-  The basket is claimed (`remindedAt`) before sending and released only for a passing reason
+- **Reminding.** [lib/basket/reminders.ts](lib/basket/reminders.ts): up to three per basket
+  (since 5 December 2026; it was one), counted from `checkoutAt`: the same day (from 2 hours),
+  from 2 days, and the last from 5 days, each after the one before and at least 20 hours apart,
+  within 14 days. Only when the browser is linked to a Contact whose Subscriber is SUBSCRIBED,
+  never if they ordered since, one basket at a time per person (a first reminder waits while
+  another basket of theirs was reminded in the last 7 days), in-stock lines only. A basket
+  reminded under the old one-email schedule ("We send this once") gets no more. WELCOME15 is
+  offered only to someone with no paid order who has not redeemed it. The basket is claimed
+  (`remindedAt`, compare-and-set) before each send and released only for a passing reason
   (refused by Resend, the run's cap, already had a marketing email today). A
   `MESSAGE_RECORDED` line goes on the contact's timeline. Template:
   [lib/email/basket-reminder.ts](lib/email/basket-reminder.ts), sent through the automation's
   sender with one-click List-Unsubscribe and the postal address.
-- **Restoring.** The email's button opens `/basket/restore?token=…` (32 random bytes; only the
-  SHA-256 is stored, valid 30 days). It replaces the cart with the saved lines at today's prices,
+- **Restoring.** The email's button opens `/basket/restore?token=…`; only the SHA-256 is stored,
+  valid 30 days from the latest reminder. The token is `restoreTokenFor(basket.id)`, an HMAC
+  with `AUTH_SECRET`, so all three emails carry the same working link (until 5 December 2026 it
+  was 32 random bytes, which is how an old-schedule basket is recognised). It replaces the cart with the saved lines at today's prices,
   in stock only, and opens the checkout. `/basket` is disallowed in robots.ts.
 - **Switching it on.** It is the second job of the daily timer in "Automation": switched on at
   Admin → Automation (setting `basket_reminders_enabled`, off by default), which also needs the

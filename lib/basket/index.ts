@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { createHash, randomBytes } from 'crypto';
+import { createHash, createHmac, randomBytes } from 'crypto';
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { isVisitorToken } from '@/lib/analytics/track';
@@ -42,6 +42,22 @@ export function hashRestoreToken(token: string): string {
 
 export function newRestoreToken(): string {
   return randomBytes(32).toString('base64url');
+}
+
+/**
+ * The restore token of one basket, the same in each of its (up to three) reminders, so the link in
+ * the first email still works after the second is sent. Derived from the basket id with
+ * AUTH_SECRET, like the Cash App upload link; only its SHA-256 is stored. 43 characters, the
+ * shape restoreBasket accepts. Since 5 December 2026; reminders sent before then carry a random
+ * token from newRestoreToken, which is how lib/basket/reminders.ts tells the old one-email
+ * schedule apart. Rotating AUTH_SECRET breaks every outstanding restore link.
+ */
+export function restoreTokenFor(basketId: string): string {
+  const secret = process.env.AUTH_SECRET;
+  if (!secret || secret.length < 32) {
+    throw new Error('AUTH_SECRET is missing or too short; basket restore links cannot be made.');
+  }
+  return createHmac('sha256', secret).update(`basket-restore:${basketId}`).digest('base64url');
 }
 
 async function visitorFor(token: string | undefined) {

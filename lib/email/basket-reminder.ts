@@ -9,6 +9,8 @@
 */
 
 export type ReminderLine = { slug: string; name: string; brand: string; image: string; price: number; quantity: number };
+/** 1 the same day, 2 about two days on, 3 the last, about five days on (since 5 December 2026). */
+export type BasketReminderStep = 1 | 2 | 3;
 
 const SITE = 'https://www.mrsanabolics.com';
 const CLOUD = 'https://res.cloudinary.com/gwmiqm53/image/upload/f_jpg,q_auto,w_200,h_200,c_pad,b_white/';
@@ -18,13 +20,21 @@ const money = (n: number) => `$${n.toFixed(2)}`;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tag = (url: string) => `${url}${url.includes('?') ? '&' : '?'}utm_source=email&utm_medium=email&utm_campaign=basket-reminder`;
 
-export function basketReminderSubject(lines: ReminderLine[], offer: boolean): string {
+export function basketReminderSubject(lines: ReminderLine[], offer: boolean, step: BasketReminderStep = 1): string {
   const first = lines[0]?.name ?? 'your basket';
   const more = lines.length > 1 ? ` and ${lines.length - 1} more` : '';
-  return offer ? `You left ${first}${more} in your basket — 15% off inside` : `You left ${first}${more} in your basket`;
+  const subject =
+    step === 1
+      ? `You left ${first}${more} in your basket`
+      : step === 2
+        ? `Your basket is still saved: ${first}${more}`
+        : `Last reminder: your basket with ${first}${more}`;
+  return offer ? `${subject} — 15% off inside` : subject;
 }
 
 export function renderBasketReminderHTML(input: {
+  /** Which of the three reminders; 1 when left out. */
+  step?: BasketReminderStep;
   firstName: string;
   lines: ReminderLine[];
   restoreUrl: string;
@@ -40,11 +50,20 @@ export function renderBasketReminderHTML(input: {
   postalAddress?: string;
 }): string {
   const { lines, offer } = input;
+  const step = input.step ?? 1;
   const subtotal = lines.reduce((s, l) => s + l.price * l.quantity, 0);
   const hi = input.firstName ? `Hi ${esc(input.firstName)},` : 'Hi there,';
-  const lead = input.reachedCheckout
-    ? 'You got as far as the checkout and stopped, so we saved your basket for you.'
-    : 'You left some products in your basket, so we saved it for you.';
+  const title =
+    step === 1 ? 'Your basket is saved' : step === 2 ? 'Your basket is still saved' : 'Last reminder: your basket is still saved';
+  const lead =
+    step === 2
+      ? 'Your basket is still saved, exactly as you left it.'
+      : step === 3
+        ? 'This is the last time we will write about this basket. It is still saved, exactly as you left it.'
+        : input.reachedCheckout
+          ? 'You got as far as the checkout and stopped, so we saved your basket for you.'
+          : 'You left some products in your basket, so we saved it for you.';
+  const preheader = step === 3 ? 'Last reminder: your basket is still saved.' : `${title}. One click puts it back, on any device.`;
 
   const rows = lines
     .map((l) => {
@@ -74,16 +93,16 @@ export function renderBasketReminderHTML(input: {
     : '';
 
   return `<!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Your basket is saved</title></head>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${title}</title></head>
 <body style="margin:0; padding:0; background:#efece4;">
-<div style="display:none; max-height:0; overflow:hidden; opacity:0;">Your basket is saved. One click puts it back, on any device.</div>
+<div style="display:none; max-height:0; overflow:hidden; opacity:0;">${preheader}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#efece4;"><tr><td align="center" style="padding:20px 10px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px; width:100%;">
   <tr><td align="center" style="padding:6px 0 14px 0;">
     <a href="${tag(SITE)}" style="text-decoration:none;"><img src="${SITE}/apple-icon.png" width="56" height="56" alt="MrsAnabolics" style="display:inline-block; border-radius:28px; vertical-align:middle;"><span style="font-family:Arial,Helvetica,sans-serif; font-size:20px; font-weight:bold; color:#16181f; vertical-align:middle; padding-left:10px;">MrsAnabolics</span></a>
   </td></tr>
   <tr><td style="background:#ffffff; border-radius:8px 8px 0 0; padding:30px 28px 8px 28px; font-family:Arial,Helvetica,sans-serif;">
-    <h1 style="margin:0 0 14px 0; font-size:24px; line-height:1.25; color:#16181f;">Your basket is saved</h1>
+    <h1 style="margin:0 0 14px 0; font-size:24px; line-height:1.25; color:#16181f;">${title}</h1>
     <p style="margin:0; font-size:15px; line-height:1.65; color:#33312c;">${hi}<br><br>${lead} One click puts it back, on any device, and takes you straight to the checkout.</p>
   </td></tr>
   <tr><td style="background:#ffffff; padding:12px 28px 0 28px;">
@@ -104,7 +123,7 @@ export function renderBasketReminderHTML(input: {
     </tr></table>
   </td></tr>
   <tr><td align="center" style="padding:20px 20px 10px 20px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:1.6; color:#8a877e;">
-    You're receiving this because you subscribed at <a href="${SITE}" style="color:#8a877e;">mrsanabolics.com</a> and left items in your basket. We send this once.<br>
+    You're receiving this because you subscribed at <a href="${SITE}" style="color:#8a877e;">mrsanabolics.com</a> and left items in your basket. We send at most three reminders about a basket${step === 3 ? ', and this is the last' : ''}.<br>
     <a href="${input.unsubscribeUrl}" style="color:#8a877e;">Unsubscribe</a> · MrsAnabolics · www.mrsanabolics.com${
       input.postalAddress?.trim() ? `<br>${esc(input.postalAddress.trim()).replace(/\r?\n/g, ', ')}` : ''
     }

@@ -62,6 +62,7 @@ export function JobControls({
   enabled,
   needsApproval,
   currentVersion,
+  approvedVersion,
   canTest,
   cannotSwitchOn,
 }: {
@@ -69,6 +70,8 @@ export function JobControls({
   enabled: boolean;
   needsApproval: boolean;
   currentVersion: string;
+  /** The version the owner last approved; when it differs, a switched-on job sends nothing. */
+  approvedVersion: string;
   canTest: boolean;
   /** Why the job may not be switched on yet (marketing without a postal address), or null. */
   cannotSwitchOn: string | null;
@@ -97,6 +100,19 @@ export function JobControls({
         >
           {busy === 'run' ? 'Running…' : 'Run now'}
         </button>
+        {enabled && needsApproval && approvedVersion !== currentVersion && (
+          /* The template changed since it was approved, so the job is on but sends nothing. One
+             click approves the new version: the same action as switching it on. */
+          <button
+            type="button"
+            className="wp-button wp-button-primary"
+            disabled={busy !== null || cannotSwitchOn !== null}
+            title={cannotSwitchOn ?? ''}
+            onClick={() => confirmOn() && act('on', () => switchAutomationJob(job, true))}
+          >
+            {`Approve ${currentVersion}`}
+          </button>
+        )}
         {enabled ? (
           <button type="button" className="wp-button" disabled={busy !== null} onClick={() => act('off', () => switchAutomationJob(job, false))}>
             Switch off

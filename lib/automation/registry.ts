@@ -45,8 +45,8 @@ export type DailyStep = { job: JobId; status: RunReport['status'] | 'not today' 
 
 /**
  * Run the daily timer's jobs in DAILY_ORDER inside one function's time: unpaid order reminders,
- * basket reminders, then the enquiry alert and (Saturdays) the weekly report, those two only while
- * switched on. Each job keeps all its own guards (switch, pause, approval, postal address, lock).
+ * basket reminders, welcome emails 2 and 3, then the enquiry alert and (Saturdays) the weekly
+ * report, those two only while switched on. Each job keeps all its own guards (switch, pause, approval, postal address, lock).
  */
 export async function runDailyJobs(opts: { dryRun: boolean; now?: Date }): Promise<DailyStep[]> {
   const started = Date.now();

@@ -105,8 +105,11 @@ export async function sendTemplateTests(jobId: string): Promise<TemplateTestResu
       payUrl: `${SITE.url}/checkout/payment-confirmation?order=MRA-TEST01`,
       cashApp: null,
     };
-    emails.push(unpaidReminderEmail({ ...base, step: 1, method: 'crypto' }));
-    emails.push(unpaidReminderEmail({ ...base, step: 2, method: 'bank_transfer', payUrl: null }));
+    /* The three reminders, as one crypto order would get them: the same day, about 2 days on, and
+       the last about 5 days on. */
+    emails.push(unpaidReminderEmail({ ...base, step: 1, method: 'crypto', placedAt: new Date(Date.now() - 3 * 3_600_000) }));
+    emails.push(unpaidReminderEmail({ ...base, step: 2, method: 'crypto', placedAt: new Date(Date.now() - 2 * 86_400_000) }));
+    emails.push(unpaidReminderEmail({ ...base, step: 3, method: 'crypto', placedAt: new Date(Date.now() - 5 * 86_400_000) }));
   } else if (def.id === 'basket-reminders') {
     const live = await advertisedDiscount('WELCOME15').catch(() => null);
     const offer = Boolean(live && live.headline === '15% off' && !live.condition);
@@ -118,13 +121,15 @@ export async function sendTemplateTests(jobId: string): Promise<TemplateTestResu
       price: Number(p.price),
       quantity: 1,
     }));
-    emails.push({
-      subject: basketReminderSubject(lines, offer),
-      html: marketing(
-        renderBasketReminderHTML({ firstName: 'Marius', lines, restoreUrl: `${SITE.url}/basket`, unsubscribeUrl: UNSUBSCRIBE_PLACEHOLDER, offer, reachedCheckout: true })
-      ),
-      headers: unsubscribeHeaders,
-    });
+    for (const step of [1, 2, 3] as const) {
+      emails.push({
+        subject: basketReminderSubject(lines, offer, step),
+        html: marketing(
+          renderBasketReminderHTML({ step, firstName: 'Marius', lines, restoreUrl: `${SITE.url}/basket`, unsubscribeUrl: UNSUBSCRIBE_PLACEHOLDER, offer, reachedCheckout: true })
+        ),
+        headers: unsubscribeHeaders,
+      });
+    }
   } else if (def.id === 'welcome') {
     const live = await advertisedDiscount('WELCOME15').catch(() => null);
     const one = welcomeEmail1Message(own?.unsubscribeToken ?? null, postal);

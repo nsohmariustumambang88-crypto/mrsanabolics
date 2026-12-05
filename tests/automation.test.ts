@@ -29,11 +29,12 @@ import {
   welcomeEmail3,
   withPostalAddress,
 } from '../lib/automation/templates';
+import { basketReminderSubject, renderBasketReminderHTML } from '../lib/email/basket-reminder';
 
-test('five jobs; the daily timer runs unpaid reminders first, then basket reminders, then the optional two', () => {
+test('five jobs; the daily timer runs unpaid reminders, basket reminders, welcome 2 and 3, then the optional two', () => {
   assert.equal(JOBS.length, 5);
   assert.equal(new Set(JOBS.map((j) => j.enabledKey)).size, 5);
-  assert.deepEqual(DAILY_ORDER, ['unpaid-orders', 'basket-reminders', 'enquiry-alert', 'weekly-report']);
+  assert.deepEqual(DAILY_ORDER, ['unpaid-orders', 'basket-reminders', 'welcome', 'enquiry-alert', 'weekly-report']);
   for (const j of JOBS) {
     /* On the timer exactly when listed in DAILY_ORDER. */
     assert.equal(j.timer !== 'no', DAILY_ORDER.includes(j.id), j.id);
@@ -41,6 +42,9 @@ test('five jobs; the daily timer runs unpaid reminders first, then basket remind
   const by = (id: string) => JOBS.find((j) => j.id === id)!;
   assert.equal(by('unpaid-orders').timerOnlyIfOn, false);
   assert.equal(by('basket-reminders').timerOnlyIfOn, false);
+  /* Automatic since 5 December 2026 (the owner: "I don't have to run it"). */
+  assert.equal(by('welcome').timer, 'daily');
+  assert.equal(by('welcome').timerOnlyIfOn, false);
   assert.equal(by('enquiry-alert').timerOnlyIfOn, true);
   assert.equal(by('weekly-report').timer, 'saturdays');
   assert.equal(by('weekly-report').timerOnlyIfOn, true);
@@ -87,7 +91,7 @@ test('template versions are stable and differ per job', () => {
   assert.equal(templateVersion('weekly-report'), '');
 });
 
-test('unpaid reminder: transactional, no offer, says it is the last one only the second time', () => {
+test('unpaid reminder: three of them, transactional, no offer, "last" only the third time', () => {
   const base = {
     firstName: 'Sam',
     reference: 'MRA-ABC234',
@@ -104,12 +108,18 @@ test('unpaid reminder: transactional, no offer, says it is the last one only the
   };
   const one = unpaidReminderEmail({ ...base, step: 1 });
   const two = unpaidReminderEmail({ ...base, step: 2 });
-  assert.match(one.subject, /MRA-ABC234/);
+  const three = unpaidReminderEmail({ ...base, step: 3 });
+  for (const e of [one, two, three]) assert.match(e.subject, /MRA-ABC234/);
   assert.ok(one.html.includes('$123.00'));
   assert.ok(one.html.includes('Friday 5% off'));
-  assert.ok(!one.html.includes('last reminder'));
-  assert.ok(two.html.includes('last reminder'));
-  for (const html of [one.html, two.html]) {
+  assert.ok(!/last reminder/i.test(one.subject + one.html));
+  assert.ok(!/last reminder/i.test(two.subject + two.html));
+  assert.ok(three.html.includes('last reminder'));
+  assert.match(three.subject, /^Last reminder/);
+  /* The old schedule's LAST reminder started "Still waiting:"; the job reads that prefix to give
+     those orders no third email, so no new subject may start with it. */
+  for (const e of [one, two, three]) assert.ok(!e.subject.startsWith('Still waiting:'), e.subject);
+  for (const html of [one.html, two.html, three.html]) {
     assert.ok(!/WELCOME15|% off your next|unsubscribe/i.test(html.replace('Friday 5% off', '')), 'no sales content');
   }
 });
@@ -119,6 +129,22 @@ test('marketing templates leave the unsubscribe link to the sender, and name no 
     assert.ok(e.html.includes(UNSUBSCRIBE_PLACEHOLDER));
     assert.ok(!/minimum order|\$100/i.test(e.html), 'no minimum order in marketing');
     assert.ok(!/cycle|dose|dosing|results|cialis|clomid|nolvadex/i.test(e.html), 'editorial policy');
+  }
+});
+
+test('basket reminder: three of them, the third says it is the last, none says "once"', () => {
+  const lines = [{ slug: 'p', name: 'Product 250', brand: 'Maker', image: '', price: 60, quantity: 2 }];
+  const input = { firstName: 'Sam', lines, restoreUrl: 'https://www.mrsanabolics.com/basket/restore?token=x', unsubscribeUrl: UNSUBSCRIBE_PLACEHOLDER, offer: false, reachedCheckout: true };
+  const subjects = ([1, 2, 3] as const).map((step) => basketReminderSubject(lines, false, step));
+  assert.equal(new Set(subjects).size, 3);
+  assert.equal(basketReminderSubject(lines, false), subjects[0]);
+  assert.match(subjects[2], /^Last reminder/);
+  for (const step of [1, 2, 3] as const) {
+    const html = renderBasketReminderHTML({ ...input, step });
+    assert.ok(html.includes(UNSUBSCRIBE_PLACEHOLDER));
+    assert.ok(html.includes('at most three reminders'));
+    assert.ok(!html.includes('We send this once'));
+    assert.equal(html.includes('this is the last'), step === 3, `step ${step}`);
   }
 });
 
@@ -172,13 +198,14 @@ test('a run left RUNNING by a dead process is stale after 15 minutes; finished r
 });
 
 /*
-  The versions in the subjects of the tests Marius was sent on 21 November 2026 (all delivered).
+  The versions in the subjects of the tests Marius was sent: welcome on 21 November 2026, and the
+  three-reminder unpaid and basket templates on 6 December 2026 (all delivered).
   A template change changes its version, and the job then stops sending until he approves the new
   one after a fresh test. Update this pin only together with that test, so a template can never
   change silently.
 */
 test('template versions are the ones the owner was sent as tests', () => {
-  assert.equal(templateVersion('unpaid-orders'), 'u-3955e22e');
-  assert.equal(templateVersion('basket-reminders'), 'b-eecf9518');
+  assert.equal(templateVersion('unpaid-orders'), 'u-fcb4fa85');
+  assert.equal(templateVersion('basket-reminders'), 'b-1672fc9e');
   assert.equal(templateVersion('welcome'), 'w-5a5947f4');
 });

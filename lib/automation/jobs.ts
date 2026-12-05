@@ -50,7 +50,7 @@ export const JOBS: JobDef[] = [
   {
     id: 'unpaid-orders',
     label: 'Unpaid order reminders',
-    does: 'Reminds a customer whose storefront order is still unpaid: once about a day after the order, once about three days after. An order that never had the first reminder gets the first one, never "the last reminder". Never after payment, a cancellation, a Cash App screenshot or an expired crypto payment, and never for orders over 7 days old.',
+    does: 'Reminds a customer whose storefront order is still unpaid, three times at most: the same day (the first daily run at least 2 hours after the order), about 2 days after, and a last reminder about 5 days after. Each comes at least 20 hours after the one before, and an order never opens with "the last reminder". Never after payment, a cancellation, a Cash App screenshot or an expired crypto payment, and never for orders over 7 days old.',
     timer: 'daily',
     timerOnlyIfOn: false,
     when: `${DAILY_WHEN}, first of the day's jobs`,
@@ -63,7 +63,7 @@ export const JOBS: JobDef[] = [
   {
     id: 'basket-reminders',
     label: 'Basket reminders',
-    does: 'Emails a subscriber who reached the checkout and left without ordering, a day later: their products and a Restore my basket button. Once per basket, at most weekly per person, never after an order. Baskets are saved only when a shopper opens the checkout.',
+    does: 'Emails a subscriber who reached the checkout and left without ordering, three times at most: the same day (the first daily run at least 2 hours after they left), about 2 days later, and a last reminder about 5 days later, each with their products and a Restore my basket button. One basket at a time per person, never after an order. Baskets are saved only when a shopper opens the checkout.',
     timer: 'daily',
     timerOnlyIfOn: false,
     when: `${DAILY_WHEN}, after the unpaid order reminders`,
@@ -78,9 +78,10 @@ export const JOBS: JobDef[] = [
     id: 'welcome',
     label: 'Welcome emails 2 and 3',
     does: 'Sends a new subscriber the second welcome email 3 days after they sign up and the third after 7 days. Anyone more than 7 days overdue is skipped.',
-    timer: 'no',
-    timerOnlyIfOn: true,
-    when: 'Not on the daily timer: only when you press Run now',
+    /* On the timer since 5 December 2026, at the owner's request: it was Run now only. */
+    timer: 'daily',
+    timerOnlyIfOn: false,
+    when: `${DAILY_WHEN}, after the basket reminders`,
     audience: 'subscribers',
     marketing: true,
     needsApproval: true,
@@ -116,7 +117,7 @@ export const JOBS: JobDef[] = [
 ];
 
 /** The order the daily timer runs them in: the customer's own order first. */
-export const DAILY_ORDER: JobId[] = ['unpaid-orders', 'basket-reminders', 'enquiry-alert', 'weekly-report'];
+export const DAILY_ORDER: JobId[] = ['unpaid-orders', 'basket-reminders', 'welcome', 'enquiry-alert', 'weekly-report'];
 
 /** Saturday in New York, the day the weekly report goes. */
 export function isSaturdayInNewYork(at: Date): boolean {

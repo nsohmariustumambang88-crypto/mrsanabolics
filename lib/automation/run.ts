@@ -63,8 +63,8 @@ export type JobContext = {
   now: Date;
   settings: Record<string, string>;
   postalAddress: string;
-  /** Tests only: limit the run to these orders. Never set by the cron or the admin. */
-  only?: { orderIds?: string[] };
+  /** Tests only: limit the run to these orders or baskets. Never set by the cron or the admin. */
+  only?: { orderIds?: string[]; basketIds?: string[] };
   /** Count an outcome. */
   count: (outcome: string, by?: number) => void;
   /** False once the cap or the time budget is reached: stop picking more work. */
@@ -151,7 +151,7 @@ export async function runJob(
     dryRun: boolean;
     now?: Date;
     ignoreSwitches?: boolean;
-    only?: { orderIds?: string[] };
+    only?: { orderIds?: string[]; basketIds?: string[] };
     /**
      * The time this run may spend sending. The daily timer passes what is left of its one
      * function's time (never more than the 40-second default); a script's test run may pass a

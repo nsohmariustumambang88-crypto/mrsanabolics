@@ -18,15 +18,19 @@ import type { JobContext } from '@/lib/automation/run';
     its "created" event has no staff member on it (an order typed in at /admin/orders/new records
     who typed it, and staff notes are free text that could read like a checkout's);
   - still NEW: not confirmed (paid), not cancelled;
-  - between 24 hours and 7 days old. Over 7 days is skipped (decided at launch, and NOWPayments
+  - between 2 hours and 7 days old. Over 7 days is skipped (decided at launch, and NOWPayments
     expires an unpaid crypto payment at 7 days anyway);
   - not a Cash App order with a screenshot uploaded (staff are checking it);
   - not a crypto order NOWPayments has already seen a payment for, nor one whose payment has
     expired, nor one that never got a payment address;
-  - at most two per order. The first from 24 hours; an order that never had it gets it whatever its
-    age within the 7 days (the owner's decision B, 27 November 2026: never open with "the last
-    reminder"). The second only after a first was actually sent, from 72 hours and at least a day
-    after the first. Each is one EmailLog key, so neither can go twice.
+  - at most THREE per order (the owner's decision, 5 December 2026; it was two): the first the
+    same day, at the first daily run at least 2 hours after the order; the second from 2 days; the
+    third, "the last reminder", from 5 days. The timer runs once a day (15:00–16:00 Lagos), so an
+    order placed after about 13:00 Lagos gets its first one the next afternoon. Each reminder
+    needs the one before it actually sent (decision B, 27 November 2026: never open with "the last
+    reminder") and at least MIN_GAP after it. Each is one EmailLog key, so none can go twice.
+  - an order whose second reminder went out under the old two-reminder schedule was told then that
+    it was the last one, so it gets no third. That email's subject started "Still waiting:".
   - and, just before each send, the order is read again: if it was paid, cancelled or given a
     screenshot while the run was going, nothing is sent.
 
@@ -36,16 +40,23 @@ import type { JobContext } from '@/lib/automation/run';
 */
 
 const HOUR = 3_600_000;
-const FIRST_AT = 24 * HOUR;
-const SECOND_AT = 72 * HOUR;
-const MAX_AGE = 7 * 24 * HOUR;
+const DAY = 24 * HOUR;
+/** How old an order must be for reminder 1, 2 and 3: the same day, about 2 days, about 5 days. */
+const DUE_AT = [2 * HOUR, 2 * DAY, 5 * DAY] as const;
+/** Never two reminders for one order closer than this. Under a day, because Vercel fires the
+    daily timer anywhere inside its hour and an exact 24 hours would lose a whole day to minutes. */
+const MIN_GAP = 20 * HOUR;
+const MAX_AGE = 7 * DAY;
+const STEPS = [1, 2, 3] as const;
+/** The subject of the old schedule's second and LAST reminder (until 5 December 2026). */
+const OLD_LAST_SUBJECT = 'Still waiting:';
 
 export async function unpaidOrdersJob(ctx: JobContext): Promise<void> {
   const now = ctx.now.getTime();
   const orders = await prisma.order.findMany({
     where: {
       status: 'NEW',
-      createdAt: { lte: new Date(now - FIRST_AT), gte: new Date(now - MAX_AGE) },
+      createdAt: { lte: new Date(now - DUE_AT[0]), gte: new Date(now - MAX_AGE) },
       ...(ctx.only?.orderIds ? { id: { in: ctx.only.orderIds } } : {}),
     },
     orderBy: { createdAt: 'asc' },
@@ -108,20 +119,34 @@ export async function unpaidOrdersJob(ctx: JobContext): Promise<void> {
     }
 
     const age = now - order.createdAt.getTime();
-    /* Decision B: the second ("last") reminder only after a first one was really sent. */
-    const first = await prisma.emailLog.findUnique({ where: { key: `unpaid:${order.id}:1` }, select: { sentAt: true, status: true } });
-    const firstSentAt = first?.status === 'SENT' && first.sentAt ? first.sentAt.getTime() : null;
-    let step: 1 | 2;
-    if (firstSentAt === null) {
-      step = 1;
-    } else if (age < SECOND_AT) {
-      ctx.count('skipped: first reminder sent, second not due yet');
+    /* Decision B: each reminder only after the one before it was really sent, so the third
+       ("the last reminder") never comes first. */
+    /* PENDING counts as sent: the sender claimed it and may well have reached Resend before the
+       run died, and it will never send that key again anyway. */
+    const logs = await prisma.emailLog.findMany({
+      where: { key: { in: STEPS.map((s) => `unpaid:${order.id}:${s}`) }, status: { in: ['SENT', 'PENDING'] } },
+      select: { key: true, sentAt: true, createdAt: true, subject: true },
+    });
+    const sent = new Map(logs.map((l) => [Number(l.key.split(':').pop()), l]));
+    if (sent.get(2)?.subject.startsWith(OLD_LAST_SUBJECT)) {
+      ctx.count('skipped: already told "last reminder" (old two-reminder schedule)');
       continue;
-    } else if (now - firstSentAt < 24 * HOUR) {
-      ctx.count('skipped: first reminder less than a day ago');
+    }
+    const done = STEPS.filter((s) => sent.has(s)).length;
+    if (done >= STEPS.length) {
+      ctx.count('skipped: all three reminders sent');
       continue;
-    } else {
-      step = 2;
+    }
+    const step = STEPS[done];
+    if (age < DUE_AT[done]) {
+      ctx.count(`skipped: reminder ${step} not due yet`);
+      continue;
+    }
+    const previous = sent.get(done);
+    const previousAt = previous ? (previous.sentAt ?? previous.createdAt).getTime() : null;
+    if (previousAt !== null && now - previousAt < MIN_GAP) {
+      ctx.count(`skipped: reminder ${done} less than a day ago`);
+      continue;
     }
 
     let payUrl: string | null = null;

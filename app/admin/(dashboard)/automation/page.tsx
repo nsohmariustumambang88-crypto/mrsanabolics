@@ -66,9 +66,8 @@ export default async function AutomationPage() {
 
       <WpStaticNotice tone="info">
         One daily timer runs every day between 15:00 and 16:00 Lagos time (14:00–15:00 UTC): unpaid order reminders first,
-        then basket reminders, then the waiting-enquiries alert and, on Saturdays, the weekly report, those two only while
-        switched on. A job that is switched off is skipped. Welcome emails 2 and 3 are not on the timer: they go only when
-        you press Run now.
+        then basket reminders, then welcome emails 2 and 3, then the waiting-enquiries alert and, on Saturdays, the weekly
+        report, those two only while switched on. A job that is switched off is skipped.
       </WpStaticNotice>
       {!cronSecret && (
         <WpStaticNotice tone="warning">
@@ -123,6 +122,7 @@ export default async function AutomationPage() {
                     enabled={enabled}
                     needsApproval={job.needsApproval}
                     currentVersion={current}
+                    approvedVersion={approved}
                     canTest={Boolean(copyTo)}
                     cannotSwitchOn={job.marketing && !postal ? 'Enter a real postal address on the Email screen first.' : null}
                   />

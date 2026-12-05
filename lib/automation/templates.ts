@@ -58,7 +58,8 @@ const helpLine = `Questions? Reply to this email, or message us on <a href="${WH
 /* ------------------------------------------------------- unpaid order reminder */
 
 export type UnpaidReminderInput = {
-  step: 1 | 2;
+  /** 1 the same day, 2 about two days on, 3 the last, about five days on. */
+  step: 1 | 2 | 3;
   firstName: string;
   reference: string;
   placedAt: Date;
@@ -75,10 +76,14 @@ export type UnpaidReminderInput = {
 };
 
 export function unpaidReminderEmail(input: UnpaidReminderInput): { subject: string; html: string } {
+  /* Step 2 must not start "Still waiting:": that was the old LAST reminder's subject, and
+     lib/automation/jobs/unpaid-orders.ts reads it to know an order was already told "last". */
   const subject =
     input.step === 1
       ? `Your order ${input.reference} is waiting for payment`
-      : `Still waiting: payment for order ${input.reference}`;
+      : input.step === 2
+        ? `Reminder: order ${input.reference} is still waiting for payment`
+        : `Last reminder: payment for order ${input.reference}`;
   const placed = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', timeZone: 'America/New_York' }).format(
     input.placedAt
   );
@@ -113,11 +118,20 @@ export function unpaidReminderEmail(input: UnpaidReminderInput): { subject: stri
       } with <strong>${esc(input.reference)}</strong> in the note, then upload a screenshot of the payment on your payment page so we can match it to your order.`
     );
   } else {
-    how = p('You chose to pay by bank transfer. If you need the payment details again, reply to this email and we will send them.');
+    how = p('You chose to pay by bank transfer. If you do not have the payment details yet, or need them again, reply to this email and we will send them.');
   }
 
   const body = [
-    row(heading(input.step === 1 ? 'Your order is waiting for payment' : 'Your order is still waiting for payment'), '30px 28px 0 28px'),
+    row(
+      heading(
+        input.step === 1
+          ? 'Your order is waiting for payment'
+          : input.step === 2
+            ? 'Your order is still waiting for payment'
+            : 'Last reminder: your order is still waiting for payment'
+      ),
+      '30px 28px 0 28px'
+    ),
     row(
       p(`${hi}<br><br>We have your order <strong>${esc(input.reference)}</strong> from ${placed}, but its payment has not reached us yet, so it has not been sent.`)
     ),
@@ -131,7 +145,7 @@ export function unpaidReminderEmail(input: UnpaidReminderInput): { subject: stri
           '. Changed your mind? Reply to this email and we will cancel the order.'
       )
     ),
-    input.step === 2 ? row(p('This is the last reminder we will send about this order.', 'color:#5c5a54;')) : '',
+    input.step === 3 ? row(p('This is the last reminder we will send about this order.', 'color:#5c5a54;')) : '',
     row(p(helpLine, 'font-size:13px; color:#5c5a54;'), '4px 28px 26px 28px'),
   ].join('');
 
@@ -408,6 +422,7 @@ function fixtures(job: string): string {
       return [
         unpaidReminderEmail(base),
         unpaidReminderEmail({ ...base, step: 2, method: 'cashapp', cashApp: { tag: '$sample', name: 'Sample' } }),
+        unpaidReminderEmail({ ...base, step: 3 }),
         unpaidReminderEmail({ ...base, method: 'bank_transfer', payUrl: null }),
       ]
         .map((e) => e.subject + e.html)
@@ -425,6 +440,7 @@ function fixtures(job: string): string {
       return [
         basketReminderSubject(lines, true) + renderBasketReminderHTML({ ...input, offer: true }),
         basketReminderSubject(lines, false) + renderBasketReminderHTML({ ...input, offer: false }),
+        ...([2, 3] as const).map((step) => basketReminderSubject(lines, true, step) + renderBasketReminderHTML({ ...input, step, offer: true })),
       ].join('');
     }
     default:
