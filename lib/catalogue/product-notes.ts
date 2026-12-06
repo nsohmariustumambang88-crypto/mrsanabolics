@@ -41,6 +41,13 @@ export const NOTES_CHECKED = '2026-11-10';
 /** The date the packs of the second fifty were read. */
 const DECEMBER = '2026-12-02';
 
+/**
+  The date three Bull Pharma notes were re-read against new photographs: Bull Pharma's own
+  pictures of its current packaging (its site, November 2025), which replaced our photos of the
+  old box on 6 December 2026.
+*/
+const BULL_PHOTOS = '2026-12-06';
+
 type NoteLink = { href: string; text: string };
 
 type ProductNoteSource = {
@@ -79,9 +86,11 @@ const PRODUCT_NOTES: Record<string, ProductNoteSource> = {
   },
 
   'superbull-500-bull-pharma': {
+    checked: BULL_PHOTOS,
     paragraphs: [
-      'Superbull is Bull Pharma’s testosterone blend, which we list at {price} under Testosterone Blends, at 500 mg/mL. Our photograph is of a real box rather than a studio render: the front reads “Superbull 500mg” and “Cont. Net. 10 ml.”, with the vial visible through a window. What it does not show is the list of esters, and the vial’s strength line is cut off after “500 mg”, so we have not worked out a price per milligram from it.',
-      'For a blend, that list is the first thing to look for on arrival. The label should name each testosterone ester and its amount, and the amounts should add up to the total. Then check that the batch number and expiry date on the box match the vial. {link} covers the other warning signs on a pack.',
+      'Superbull is Bull Pharma’s testosterone blend, which we list at {price} under Testosterone Blends, at 500 mg/mL. Our photographs are Bull Pharma’s own pictures of its current packaging: the front of the box reads “Superbull 500mg” and “Cont. Net. 10 ml.”, and the amber vial’s label reads “Superbull”, “500 mg / 10 ml”, “For Intramuscular use only” and “EXP: 12/2027”.',
+      'Neither names the testosterone esters in the blend or their amounts, and “500 mg / 10 ml” does not say whether the 500 mg is per millilitre or for the whole vial, so we have not worked out a price per milligram. The expiry in the picture is on the vial Bull Pharma photographed; the one you receive carries its own batch number and expiry date.',
+      'For a blend, the list of esters is the first thing to look for on arrival. The label should name each testosterone ester and its amount, and the amounts should add up to the total. Then check that the batch number and expiry date on the box match the vial. {link} covers the other warning signs on a pack.',
     ],
     link: { href: GUIDE.counterfeit, text: 'Our guide to spotting counterfeits' },
   },
@@ -545,10 +554,11 @@ const PRODUCT_NOTES: Record<string, ProductNoteSource> = {
   },
 
   'boldebull-200-bull-pharma': {
+    checked: BULL_PHOTOS,
     paragraphs: [
-      'Boldebull is Bull Pharma’s boldenone, photographed in its box: “Boldebull 200mg” and “Cont. Net. 10 ml.”, with the vial showing through a window. The vial’s strength line is cut off after “200 mg / 1”, and neither box nor vial names the ester in the photograph.',
-      'Our listing gives boldenone undecylenate at 200 mg/mL, for {price}. Because the photograph cannot confirm the per-millilitre figure, we have not computed a price per milligram.',
-      'When it arrives, read the full strength line and the ester name on the vial, and check that its batch number and expiry date match the box. Our {link} covers what else to look at on a pack.',
+      'Boldebull is Bull Pharma’s boldenone. Our photographs are Bull Pharma’s own pictures of its current packaging: the front of the box reads “Boldebull 200mg” and “Cont. Net. 10 ml.”, and the amber vial’s label reads “Boldebull”, “200 mg / 10 ml”, “For Intramuscular use only” and “EXP: 12/2027”. Neither names the ester.',
+      'Our listing gives boldenone undecylenate at 200 mg/mL, for {price}. “200 mg / 10 ml” on the label does not say whether the 200 mg is per millilitre or for the whole vial, so we have not computed a price per milligram.',
+      'The expiry in the picture is on the vial Bull Pharma photographed; yours carries its own. When it arrives, read the full strength line and the ester name on the vial, and check that its batch number and expiry date match the box. Our {link} covers what else to look at on a pack.',
     ],
     link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
   },
@@ -1014,9 +1024,9 @@ const PRODUCT_NOTES: Record<string, ProductNoteSource> = {
   },
 
   '3trenabull-150-bull-pharma-trenbolone': {
-    checked: DECEMBER,
+    checked: BULL_PHOTOS,
     paragraphs: [
-      'Our photograph of 3Trenabull is of a real box rather than a studio render: “Bull Pharma”, “3Trenabull 150mg” and “Cont. Net. 10 ml.”, with the vial showing through a window in the front.',
+      'Our photograph of 3Trenabull is Bull Pharma’s own picture of the front of its current box: “Bull Pharma”, “3Trenabull 150mg” and “Cont. Net. 10 ml.”',
       'It does not show what the 150 mg is made of, or how much of each part, so we have not worked out a price per milligram. We list it at {price}.',
       'The label on the vial should list each compound and its amount per millilitre; read it first. Check also that the batch number and expiry date on the box match the vial. Our {link} sets out how the trenbolone esters differ.',
     ],

@@ -368,6 +368,26 @@ the product pages Google had sent the most visitors to.
   `/product/beltropin-100-beligas-pharmaceuticals` is a permanent redirect to the kit in
   next.config.js. The HGH guides, the Beligas brand page and the Growth Hormone page already
   linked to the kit. A product removed as a duplicate should get the same kind of redirect.
+- **Newer packaging photos (6 December 2026, the owner's request).** A customer asked for the
+  batch and expiry of Hutech Labs Anavar 25 because its photo shows MFG 04/2022, EXP 04/2024.
+  The owner asked for newer pictures on the most-visited product pages, from the cloud. The 40
+  product pages with the most visitors over 60 days were checked against their makers' own
+  websites:
+  - **Already current**, with photos identical to the maker's: Nakon Medical, Deus Medical,
+    Driada Medical, Hilma Biocare, Intex Pharma and Pharmaqo. Pharmaqo's March 2026 Anavar 50
+    image says 50 tablets where ours says 60, and its small print is garbled, so it was not used.
+  - **No maker's site found:** Hutech Labs (the domain is a placeholder), Aslan Pharma, Omega
+    Lab, British Dragon and Roid Plus. Photos copied from other shops prove nothing about
+    packaging and are someone else's pictures, so none were taken. The fix for these, Hutech
+    included, is a photograph of the stock the shop holds.
+  - **Bull Pharma changed its packaging in November 2025.** Superbull 500, Boldebull 200 and
+    both 3Trenabull 150 listings now show Bull Pharma's own pictures, uploaded to
+    `mranabolics/library/bull-pharma-2025/`, source URLs in each asset's context. The old
+    photos' IDs are in `backups/photos-bull-pharma-*.json`. Bull Pharma's 3Trenabull page shows
+    a Trenabull 75 vial, so 3Trenabull has its box only. The three notes were re-read
+    (`BULL_PHOTOS`). The new vial labels read "500 mg / 10 ml" and "200 mg / 10 ml", which does
+    not say per millilitre or per vial, and the notes say so. `db:seed-catalogue --refresh` no
+    longer rewrites `images`, which would have put the old photos back.
 
 ## The design system: ebru
 

@@ -504,8 +504,12 @@ async function main() {
           refresh can never put a generated baseline price back over a price somebody set.
           A row re-filed by hand (category or group no longer what its folder says) is skipped
           whole: rewriting it would undo the correction.
+          Photos too: some products show a newer picture than the library file (Bull Pharma's
+          current packaging, 6 December 2026), and a re-photographed library file keeps its
+          public ID, so a refresh has nothing to add to images and would only undo that choice.
         */
         const {
+          images: _images,
           price: _price,
           compareAtPrice: _compareAt,
           rating: _rating,
