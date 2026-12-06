@@ -62,7 +62,7 @@ export const CATEGORY_COPY: Record<string, CategoryCopy> = {
   orals: {
     heading: 'Oral steroids',
     intro: [
-      'Anabolic steroids in tablet and capsule form: methandienone (Dianabol), oxandrolone (Anavar), stanozolol (Winstrol), oxymetholone (Anadrol), Turinabol, fluoxymesterone, methenolone acetate and methyltestosterone.',
+      'Anabolic steroids in tablet and capsule form: methandienone (Dianabol), oxandrolone (Anavar), stanozolol (Winstrol), oxymetholone (Anadrol), Turinabol, fluoxymesterone, methenolone acetate, methasterone (Superdrol) and methyltestosterone.',
       'Each compound has its own page listing every manufacturer’s version, with the strength per tablet and the pack size.',
     ],
     articles: ['how-to-spot-counterfeit-steroids', 'anabolic-steroid-health-risks', 'anabolic-steroids-law-us-uk-canada-australia', 'how-to-read-a-certificate-of-analysis'],
@@ -72,7 +72,7 @@ export const CATEGORY_COPY: Record<string, CategoryCopy> = {
   'post-cycle': {
     heading: 'Post-cycle and estrogen control',
     intro: [
-      'Aromatase inhibitors (anastrozole, letrozole, exemestane), selective estrogen receptor modulators (clomiphene, tamoxifen), mesterolone, cabergoline, hCG, and 5-alpha-reductase inhibitors.',
+      'Aromatase inhibitors (anastrozole, letrozole, exemestane), selective estrogen receptor modulators (clomiphene, enclomiphene, tamoxifen, raloxifene), mesterolone, cabergoline, hCG, and 5-alpha-reductase inhibitors.',
       'They are listed by active ingredient, so different manufacturers’ versions of the same drug can be compared directly.',
     ],
     articles: ['how-to-spot-counterfeit-steroids', 'how-to-read-a-certificate-of-analysis', 'anabolic-steroids-law-us-uk-canada-australia'],
@@ -81,7 +81,7 @@ export const CATEGORY_COPY: Record<string, CategoryCopy> = {
   peptides: {
     heading: 'Peptides, SARMs and growth hormone',
     intro: [
-      'Peptides, selective androgen receptor modulators (SARMs) and somatropin, the recombinant form of human growth hormone.',
+      'Peptides, including the GLP-1 drugs semaglutide, tirzepatide and retatrutide, selective androgen receptor modulators (SARMs) and somatropin, the recombinant form of human growth hormone.',
       'No SARM is an approved medicine in any country, and most of the peptides listed here are not either. Our guide to the legal status of SARMs sets out where each regulator stands.',
     ],
     articles: ['are-sarms-legal-fda-wada-tga', 'hplc-mass-spectrometry-lab-testing-explained', 'how-to-read-a-certificate-of-analysis'],
@@ -175,6 +175,8 @@ export const GROUP_COPY: Record<string, string> = {
   'orals/halotestin-fluoxymesterone': 'Fluoxymesterone tablets, sold as Halotestin.',
   'orals/primobolan-methenolone-acetate': 'Methenolone acetate tablets, the oral form of Primobolan.',
   'orals/methyltestosterone': 'Methyltestosterone in tablets and capsules.',
+  'orals/superdrol-methasterone':
+    'Methasterone, also called methyldrostanolone and best known as Superdrol, is an oral anabolic steroid that was never approved as a medicine.',
 
   'post-cycle/arimidex-anastrozole': 'Anastrozole, sold as Arimidex, an aromatase inhibitor prescribed for breast cancer.',
   'post-cycle/proviron-mesterolone': 'Mesterolone, sold as Proviron, an oral androgen.',
@@ -184,9 +186,12 @@ export const GROUP_COPY: Record<string, string> = {
   'post-cycle/letrozole-femara': 'Letrozole, sold as Femara, an aromatase inhibitor prescribed for breast cancer.',
   'post-cycle/cabergoline-dostinex': 'Cabergoline, sold as Dostinex, a dopamine agonist prescribed for raised prolactin.',
   'post-cycle/hcg': 'Human chorionic gonadotropin (hCG), a hormone medicine supplied as a powder to be made up for injection.',
+  'post-cycle/raloxifene-evista': 'Raloxifene, sold as Evista, a selective estrogen receptor modulator prescribed for osteoporosis after the menopause.',
   'post-cycle/finasteride-and-dutasteride': 'Finasteride and dutasteride, 5-alpha-reductase inhibitors prescribed for hair loss and an enlarged prostate.',
 
   'peptides/peptides': 'Peptides such as BPC-157, TB-500 and growth-hormone secretagogues. Most are not approved medicines anywhere.',
+  'peptides/glp-1-semaglutide-tirzepatide-retatrutide':
+    'Semaglutide and tirzepatide are the active ingredients of the prescription medicines Ozempic, Wegovy and Rybelsus, and Mounjaro and Zepbound. Retatrutide acts on three hormone receptors (GIP, GLP-1 and glucagon), and cagrilintide is a long-acting analogue of amylin. Vials hold powder to be mixed with water; pens hold the solution ready to use.',
   'peptides/sarms': 'Selective androgen receptor modulators such as ostarine, ligandrol and RAD-140. No SARM is an approved medicine in any country.',
   'peptides/growth-hormone': 'Somatropin, the recombinant form of human growth hormone, supplied as a powder or in pens for injection.',
 

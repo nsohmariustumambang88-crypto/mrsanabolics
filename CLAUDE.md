@@ -357,7 +357,8 @@ the product pages Google had sent the most visitors to.
   the owner had research wording taken off the site. The photographs showed listing errors that
   were **not** corrected in the database, and the notes describe the pack as it is: Trestolone E
   100 (Deus) is ten 1 ml ampoules, not a vial; Anabold 25 (Omega Lab) is a 25 mg/mL injectable,
-  listed as a tablet; Supermed 10 (Deus) is methyldrostanolone, filed under methyltestosterone;
+  listed as a tablet; Supermed 10 (Deus) is methyldrostanolone (re-filed under Superdrol on
+  6 December 2026, its note re-read);
   Testolone RAD-140 has no strength in the listing (the label says 10 mg, 50 tablets);
   and 3Trenabull 150 is listed twice (Trenbolone and Testosterone Blends) with one photograph.
   If any of these rows is fixed, re-read its note.
@@ -378,8 +379,9 @@ the product pages Google had sent the most visitors to.
     image says 50 tablets where ours says 60, and its small print is garbled, so it was not used.
   - **No maker's site found:** Hutech Labs (the domain is a placeholder), Aslan Pharma, Omega
     Lab, British Dragon and Roid Plus. Photos copied from other shops prove nothing about
-    packaging and are someone else's pictures, so none were taken. The fix for these, Hutech
-    included, is a photograph of the stock the shop holds.
+    packaging and are someone else's pictures, so none were taken. **The owner's rule
+    (6 December 2026): keep the photo a listing already has, replace it only when the maker's
+    own website shows newer packaging, and never ask him to photograph stock or send pictures.**
   - **Bull Pharma changed its packaging in November 2025.** Superbull 500, Boldebull 200 and
     both 3Trenabull 150 listings now show Bull Pharma's own pictures, uploaded to
     `mranabolics/library/bull-pharma-2025/`, source URLs in each asset's context. The old
@@ -388,6 +390,45 @@ the product pages Google had sent the most visitors to.
     (`BULL_PHOTOS`). The new vial labels read "500 mg / 10 ml" and "200 mg / 10 ml", which does
     not say per millilitre or per vial, and the notes say so. `db:seed-catalogue --refresh` no
     longer rewrites `images`, which would have put the old photos back.
+
+## Products added from demand research (6 December 2026)
+
+At the owner's request, the search demand for compounds the shop did not sell was measured, and
+**21 products were added** at prices he approved (no compare-at price: they were never sold
+higher). Script: `add-products` in that session's scratchpad; the re-filed rows' previous
+state is in `backups/refile-glp1-superdrol-*.json`.
+
+- **The evidence.** Google Trends, worldwide, 12 months, against Anavar (30 listings) as the
+  yardstick: tirzepatide about 14×, semaglutide about 10×, retatrutide about 9× (now level with
+  tirzepatide and above semaglutide), GHK-Cu and tesamorelin about 1.6–2×, oral minoxidil 1.4×,
+  kamagra about 1×, MOTS-c 0.6×, enclomiphene 0.7×, kisspeptin and raloxifene about 0.2×,
+  superdrol 0.15×. Every term fell sharply in October 2026 at once, which is Google's data, not
+  demand. On-site searches that found nothing included "ozempic" and "methyltrienolone".
+- **Only makers we already stock, only their own photographs.** Deus Medical, Hilma Biocare and
+  Driada Medical list these on their sites; each photo's source URL is in the Cloudinary
+  asset's context (`maker-photo` tag). Hilma's pictures were trimmed of their white canvas.
+  Not added because no maker we carry lists them: tesamorelin from more brands, kamagra (Ajanta),
+  oral minoxidil, kisspeptin. Ultima's Superdrol picture shows an Ultima-Femara blister beside
+  the box, so it was not used. Deus's retatrutide and tirzepatide packs print "For laboratory
+  research only"; the owner chose to list them knowing that (Deus is the only maker with
+  retatrutide). The listings' own text says nothing about research.
+- **Three new groups**, and existing rows re-filed into them:
+  - `/shop/peptides/glp-1-semaglutide-tirzepatide-retatrutide`: the seven new GLP-1 listings
+    plus the existing semaglutide (Deus, Ultima, Crowx), Tirzerow and Gomeisa cagrilintide.
+    Cagrilintide is an amylin analogue, filed there because shoppers look for them together.
+  - `/shop/orals/superdrol-methasterone`: Superdrolyn (Driada) and Supermed 10 (Deus), which
+    had been filed under Methyltestosterone. That page now holds only Methyl1Test 10, which is
+    methyl-1-testosterone, a different compound.
+  - `/shop/post-cycle/raloxifene-evista`: Raloxos (Driada).
+  Enclomiphene (Hilma, Driada) joined Deus's Enclomimed under Clomid. GHK-Cu, MOTS-c, BPC-157,
+  NAD+, SS-31 and HMG are under Peptides. Group text is in `GROUP_COPY`; the search aliases
+  (ozempic, wegovy, rybelsus, mounjaro, zepbound, reta, superdrol, methasterone, evista…) are in
+  lib/search/match.ts.
+- **Driada's tablet cartons show no strength.** Superdrolyn 10 mg, Enclomilad 12.5 mg and
+  Raloxos 30 mg (100 tablets each) come from Driada's product pages, and the listings say so.
+  Driada's BPC-157 carton says "10 MG / ML" where the vial says "10 MG / VIAL".
+- **Supply is the owner's to confirm.** He approved the list; if a supplier cannot get one,
+  mark it out of stock in the admin rather than deleting it (orders keep their snapshot).
 
 ## The design system: ebru
 

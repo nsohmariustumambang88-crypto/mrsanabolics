@@ -21,6 +21,23 @@ const ALIASES: Record<string, string[]> = {
   testoviron: ['enanthate'],
   enanthate: ['enantat', 'enan'],
   cypionate: ['cyp', 'cypionat'],
+  /* Brand names of the GLP-1 medicines, and shorthand, mapped to the compound on the listing. */
+  ozempic: ['semaglutide'],
+  wegovy: ['semaglutide'],
+  rybelsus: ['semaglutide'],
+  mounjaro: ['tirzepatide'],
+  zepbound: ['tirzepatide'],
+  reta: ['retatrutide'],
+  tirz: ['tirzepatide'],
+  sema: ['semaglutide'],
+  glp1: ['glp'],
+  superdrol: ['superdrol', 'superdrolyn', 'supermed', 'methasterone'],
+  methasterone: ['superdrol', 'superdrolyn', 'supermed'],
+  methyldrostanolone: ['superdrol', 'superdrolyn', 'supermed'],
+  methyltrienolone: ['mtren'],
+  metribolone: ['mtren'],
+  evista: ['raloxifene', 'raloxos'],
+  enclomiphene: ['enclomiphene', 'enclomilad', 'enclomimed'],
 };
 
 /*

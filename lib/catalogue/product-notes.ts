@@ -919,9 +919,9 @@ const PRODUCT_NOTES: Record<string, ProductNoteSource> = {
     checked: DECEMBER,
     packMg: 500,
     paragraphs: [
-      'Supermed 10 sits on our Methyltestosterone page, but the compound on its carton is a different one: “Methyldrostanolone 10 mg/tab”. The small panel on the carton face reads “50 Tablets / x10 mg. For oral use. BP”.',
+      'Supermed 10’s carton reads “Methyldrostanolone 10 mg/tab”: methyldrostanolone is the compound also called methasterone and best known as Superdrol, which is why it sits on our Superdrol page. The small panel on the carton face reads “50 Tablets / x10 mg. For oral use. BP”.',
       'Fifty tablets at 10 mg is 500 mg, so at {price} it works out to {perMg} per milligram, from the carton.',
-      'Go by the carton, not the page it is filed on: the compound printed on the pack is what you are buying. Check that the batch number and expiry date on the carton match the blister. Our {link} lists the other checks.',
+      'Check that the batch number and expiry date on the carton match the blister. Our {link} lists the other checks.',
     ],
     link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
   },
