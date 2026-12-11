@@ -238,6 +238,7 @@ export const SETTINGS: SettingDef[] = [
   ...(
     [
       ['auto_unpaid', 'Unpaid order reminders'],
+      ['auto_friday', 'Friday 5% email'],
       ['auto_basket', 'Basket reminders'],
       ['auto_welcome', 'Welcome emails 2 and 3'],
       ['auto_enquiry_alert', 'Waiting enquiries alert'],

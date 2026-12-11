@@ -122,6 +122,39 @@ changed, and what to keep:
     which builds link previews, is still allowed.
   - DNS is now only on Hostinger's nameservers; the Vercel pair was removed on 29 November 2026.
 
+## Security limits (7 December 2026)
+
+An audit that day looked for ways a stranger could run the free plans out or fill the database.
+What was found, and what was changed (deployed on 11 December 2026):
+- **Already sound:** every admin route and server action re-checks the session
+  (`requireAdmin`/`getCurrentAdmin`, or a local `admin()` wrapper around them); RLS is on for
+  every table and `anon`/`authenticated` hold no grants; the database was 26 MB of 500 MB; no
+  secret is in the public repo or its history; the webhook, cron, upload and payment-proof
+  routes fail closed.
+- **Checkout had no limit.** `placeCheckoutOrder` now refuses beyond 6 orders per connection
+  per 10 minutes (in memory), 6 per email address per hour and 30 shop-wide per 10 minutes
+  (database counts), caps text lengths, and allows at most 40 lines of 1–100 each. A script
+  could otherwise create fake orders, each emailing support@ through Resend's daily quota and
+  (for crypto) opening a NOWPayments invoice.
+- **`/api/track` minted a visitor row for every cookieless request.** New visitors are now
+  capped at 30 per address per 10 minutes, the address held only in memory
+  ([lib/rate-limit.ts](lib/rate-limit.ts)).
+- **`/api/subscribe` sends welcome email 1 at once**, so it could mail strangers from many
+  addresses. It pauses for everyone above 40 sign-ups in an hour.
+- **Headers:** `nosniff`, `X-Frame-Options: SAMEORIGIN` with `frame-ancestors 'self'`,
+  `Referrer-Policy`, a `Permissions-Policy` (camera left alone for screenshot uploads), and no
+  `X-Powered-By`, all from next.config.js.
+- **Packages:** `zod`, `next-cloudinary` and `@supabase/supabase-js` were unused and removed;
+  `npm audit fix` cleared the rest that had a compatible fix. Still flagged: Next 13.5 itself
+  (fixes are in 14.2+; none of its advisories applies here: no server action calls `redirect`,
+  the admin does not rely on middleware alone, and Next's image optimiser is not used) and the
+  eslint toolchain, which never runs on the site. `npm audit fix --omit=dev` prunes dev
+  packages (sharp, tsx, prisma) from the local node_modules; run `npm install` after it.
+- **Not changed, by the owner's earlier decision:** `/api/review` has no rate limit.
+- **Vercel Firewall:** one rate-limit rule on `/api/` (excluding `/api/webhooks` and
+  `/api/cron`) is the cross-instance defence; Hobby allows 3 custom rules, 1 of them rate
+  limiting. The Vercel CLI token on this machine had expired, so it is added in the dashboard.
+
 ## Architecture
 
 **Data layer — Postgres via Prisma, on Supabase since September 2026** (it was Neon; see "The database moved from Neon to Supabase"). The catalogue lives in the database. [prisma/schema.prisma](prisma/schema.prisma) models Product (owning Specification, ProductFaq and Review rows), Category, Brand, BlogPost, Testimonial and Faq.
@@ -330,8 +363,8 @@ keyed to the nine real slugs; a category added to the taxonomy needs both.
 
 ## Product notes ("From the shop")
 
-**99 product pages carry a note written for that one listing** (50 on 11 November 2026, 50 more
-on 2 December 2026, less the deleted Beltropin 100), because the
+**128 product pages carry a note written for that one listing** (50 on 11 November 2026, 50 more
+on 2 December 2026, less the deleted Beltropin 100, and 29 on 8 December 2026), because the
 rest of a product page is template text shared by ~790 products and search engines treat such
 pages as near-duplicates. The notes are in [lib/catalogue/product-notes.ts](lib/catalogue/product-notes.ts),
 keyed by slug, rendered server-side by [components/product/product-note.tsx](components/product/product-note.tsx)
@@ -362,6 +395,28 @@ the product pages Google had sent the most visitors to.
   Testolone RAD-140 has no strength in the listing (the label says 10 mg, 50 tablets);
   and 3Trenabull 150 is listed twice (Trenbolone and Testosterone Blends) with one photograph.
   If any of these rows is fixed, re-read its note.
+- **A third batch of 29 was added on 8 December 2026** (`checked: DECEMBER_8`): Testosterone E
+  300 (Pharmaqo US), which Search Console listed as crawled but not indexed, then the product
+  pages with the most impressions in the 1 December performance export that had no note. HCG
+  5000 (Pharmaqo US), TB-500 (Deus) and Follistion 344 (Ultima) were skipped because their
+  packs say "for laboratory research" or "not for human consumption". The photographs showed
+  listing errors, **corrected in the database on 11 December 2026** at the owner's word (the
+  previous rows are in `backups/listing-fixes-*.json`), and the notes that had pointed them out
+  were re-worded:
+  - Stanozolol 50 (Hilma) and Mastermed E 200 (Deus): ampoules, not vials, with Contents
+    "10 ampoules × 1 ml" (Mastermed's compound now drostanolone enanthate).
+  - Evimed 60 (Deus): moved from Immune Boosters to Post Cycle → Raloxifene (Evista), with
+    strength, form and compound.
+  - Stenabolic 10: maker set to Intex Pharma (its pouch); the slug still says
+    `unlisted-manufacturer`, kept so the address does not change.
+  - Andarine 25, Stenabolic 10 and Accutane 20: tablets, not capsules, with their counts.
+  - RIP 400 (Intex): moved from Testosterone Enanthate to Blends, its "testosterone enanthate"
+    compound removed (the pack's contents list cannot be read).
+
+  These are hand corrections to generated copy: `db:seed-catalogue --refresh` skips only rows
+  re-filed to another category or group (Evimed, RIP 400), so it would put "vial" and "capsule"
+  back on the other five. The Anavar 25 (Hutech Labs) note says the pouch in the photograph
+  expired in April 2024. If any of these rows is changed again, re-read its note.
 - **The Beltropin duplicate was resolved on 3 December 2026.** Beltropin 100 ($195, from the
   first photo import) and the Beltropin 100iu HGH Injection Kit (added on 6 November 2026 at the
   owner's own price of $99.99, now $94.99) showed the same 10 × 10 IU carton. The owner kept the
@@ -1099,7 +1154,7 @@ say this build sends no email; that was true when they were written.
 
 ## Automation
 
-Built 20–27 November 2026. Five jobs send email on their own, each **off until the owner
+Built 20–27 November 2026, the Friday 5% email on 11 December. Six jobs send email on their own, each **off until the owner
 switches it on** at **Admin → Automation** (`/admin/automation`). Code: [lib/automation/](lib/automation/)
 (`jobs.ts` the list, `run.ts` the runner, `registry.ts` the daily run, `sender.ts` the one door
 every automated email goes through, `templates.ts`, `template-tests.ts`, `jobs/*`) and
@@ -1120,10 +1175,11 @@ Vercel under **Schedules → Cron Jobs** (project `mranabolics`, team `og-2066` 
 | Order | Job | On the timer | Sends | Kind | Switch |
 |---|---|---|---|---|---|
 | 1 | Unpaid order reminders | every day | up to 3 per order: the same day (from 2h), ≈2 days, ≈5 days ("the last") | transactional | `auto_unpaid_enabled` |
-| 2 | Basket reminders | every day | up to 3 per basket on the same days; see "Saved baskets and basket reminders" | marketing | `basket_reminders_enabled` |
-| 3 | Welcome emails 2 and 3 | every day (since 5 December 2026; it was Run now only) | email 2 at 3 days, 3 at 7 days after sign-up | marketing | `auto_welcome_enabled` |
-| 4 | Waiting enquiries alert | every day, only while on | enquiries New/Open over 24h, to the report addresses; nothing if none | internal | `auto_enquiry_alert_enabled` |
-| 5 | Weekly report | Saturdays (New York), only while on | people, orders, Friday 5%, enquiries, failed searches (none since search logging stopped), emails by type, jobs that failed or did not run | internal | `auto_weekly_report_enabled` |
+| 2 | Friday 5% email | Fridays (New York) | one per subscriber per Friday, only while Friday 5% is running; see below | marketing | `auto_friday_enabled` |
+| 3 | Basket reminders | every day | up to 3 per basket on the same days; see "Saved baskets and basket reminders" | marketing | `basket_reminders_enabled` |
+| 4 | Welcome emails 2 and 3 | every day (since 5 December 2026; it was Run now only) | email 2 at 3 days, 3 at 7 days after sign-up | marketing | `auto_welcome_enabled` |
+| 5 | Waiting enquiries alert | every day, only while on | enquiries New/Open over 24h, to the report addresses; nothing if none | internal | `auto_enquiry_alert_enabled` |
+| 6 | Weekly report | Saturdays (New York), only while on | people, orders, Friday 5%, enquiries, failed searches (none since search logging stopped), emails by type, jobs that failed or did not run | internal | `auto_weekly_report_enabled` |
 
 **The owner's schedule of 5 December 2026**: three reminders for an unpaid order and three for a
 basket, "the same day, then after two days, then the last one" about five days on; welcome 2 and
@@ -1132,8 +1188,26 @@ after the order or the checkout: with one timer at 15:00–16:00 Lagos, anything
 Lagos gets its first email the next afternoon. Reminders are at least 20 hours apart (not 24:
 Hobby fires anywhere in the hour). Nothing is sent about an order past 7 days or a basket past 14.
 
-A switched-off reminder or welcome job (1, 2, 3) is still started and logged as SKIPPED ("switched
-off"), so the run log shows the timer fired; 4 and 5 are not started at all while off.
+A switched-off reminder, Friday or welcome job (1–4) is still started and logged as SKIPPED
+("switched off"), so the run log shows the timer fired; 5 and 6 are not started at all while off.
+
+**The Friday 5% email** ([lib/automation/jobs/friday-offer.ts](lib/automation/jobs/friday-offer.ts),
+template `fridayOfferEmail`), built 11 December 2026 when the owner asked for "our friday off
+campaign emails". None had existed: Friday 5% was a checkout discount only, and the October
+Black Friday emails were one-off campaigns. It sends nothing unless Friday 5% is running at that
+moment (`friday_offer_enabled` and the window), so switching the offer off stops it too. It goes
+to every SUBSCRIBED subscriber except one with an unpaid (NEW) order from the last 7 days, whose
+unpaid reminders cover them. Someone with a basket left at the checkout in the last 14 days sees
+it (with "Restore my basket" only when a basket reminder already made a working link; the job
+never creates or moves one); everyone else sees four injectables or orals flagged deal or best
+seller, a different four each week, one per compound. A first-time buyer who has not used
+WELCOME15 gets a line saying it takes 15% off instead. It states no per-product Friday price and
+no minimum: whether 5% applies depends on the whole order, and the "How it works" link goes to
+the FAQ. It runs right after the unpaid reminders, so on Fridays a subscriber's basket reminder or
+welcome email waits a day (one marketing email a day). Key `friday:<subscriberId>:<New York
+date>`. Beyond about 35 subscribers one Friday run may stop at its time budget, and the lock
+keeps the rest from getting it that week; that would need a second pass (Run now cannot, the day
+is locked).
 
 **Switches and approval.** Every switch defaults off; **Pause all automation** stops every job at
 once. Switches, approvals and the pause are written only by the screen's own buttons: the generic
@@ -1141,8 +1215,9 @@ settings form refuses them (`SCREEN_ONLY_SETTING_KEYS`). Switching a customer jo
 `templateVersion(job)` (a hash of the template rendered with fixed sample data) as the approved
 version; a template change changes the version and the job stops ("its template changed since it
 was approved") until the owner gets a new test ("Send me a test" puts the version in the subject)
-and switches it on again. The tests pin the versions he was sent as tests: `w-5a5947f4` (21 November 2026), and the
-three-reminder `u-fcb4fa85` and `b-1672fc9e` (6 December 2026); update a pin only with a new test. The
+and switches it on again. The tests pin the versions he was sent as tests: `w-5a5947f4` (21 November 2026), the
+three-reminder `u-fcb4fa85` and `b-1672fc9e` (6 December 2026), and the Friday email `f-aaa263ba`
+(11 December 2026); update a pin only with a new test. The
 first customer email of each real run is copied to `automation_copy_to` (the owner, unsubscribe
 link disabled); script test runs make no copy. Alerts and the report go to `automation_report_to`:
 support@ and the owner's Gmail, which Resend showed delivered (not suppressed) on 21 November.
@@ -1172,7 +1247,7 @@ of sending, that subscriber's own unsubscribe token in the link, `List-Unsubscri
 (the POST lands on `/api/unsubscribe`; a GET there shows the confirmation page), the postal address,
 and at most one marketing email per person per 24 hours across all jobs. Every email has a unique
 `email_logs.key` per person per message (`unpaid:<orderId>:1`…`:3`, `welcome:<subscriberId>:2`,
-`basket:<basketId>`, `basket:<basketId>:2`, `:3`), written BEFORE the send, so nothing goes twice. A refusal is FAILED, never
+`basket:<basketId>`, `basket:<basketId>:2`, `:3`, `friday:<subscriberId>:<date>`), written BEFORE the send, so nothing goes twice. A refusal is FAILED, never
 sent; only a later run retries it, three attempts at most. Resend's `Idempotency-Key` is the key
 plus a hash of the content (a reused key with a different payload gets 409).
 
@@ -1204,7 +1279,8 @@ basket reminders logged "no time left"); on Vercel, next to the database, it doe
 
 **Switching on is the owner's, not an agent's.** Every job stays off until he presses its button.
 The template tests he approves from are the ones in his Gmail: `u-fcb4fa85` (unpaid, three
-reminders), `b-1672fc9e` (basket, three reminders), `w-5a5947f4` (welcome 2 and 3); welcome 1
+reminders), `b-1672fc9e` (basket, three reminders), `w-5a5947f4` (welcome 2 and 3), `f-aaa263ba`
+(the Friday 5% email); welcome 1
 (`s-dde2c3e3`) has no switch. Until he switches the unpaid and basket jobs on again after the
 6 December test, they log "its template changed since it was approved" and send nothing.
 

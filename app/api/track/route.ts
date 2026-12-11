@@ -5,6 +5,7 @@ import {
   normaliseCountry,
   recordView,
 } from '@/lib/analytics/track';
+import { ipFromHeaders, overLimit } from '@/lib/rate-limit';
 
 /*
   The visit beacon.
@@ -129,6 +130,16 @@ export async function POST(request: NextRequest) {
 
   try {
     if (rateLimited(token)) return response;
+
+    /*
+      A request with no cookie mints a new visitor row, so a script that never keeps the cookie
+      could write rows without end. New visitors are therefore also counted per address, in
+      memory only (lib/rate-limit.ts): the address is a key in a Map for ten minutes, never
+      stored, hashed or passed on, so rule 1 above still holds for everything that is written.
+    */
+    if (!isVisitorToken(existing) && overLimit('track-new', ipFromHeaders(request.headers) ?? 'unknown', 30, 10 * 60 * 1000)) {
+      return response;
+    }
 
     const body = (await request.json().catch(() => null)) as {
       path?: unknown;

@@ -1,7 +1,8 @@
 import 'server-only';
 
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { prisma } from '@/lib/prisma';
+import { ipFromHeaders, overLimit } from '@/lib/rate-limit';
 import { createOrder } from '@/lib/orders/orders';
 import { quoteDelivery } from '@/lib/delivery';
 import { markBasketOrdered } from '@/lib/basket';
@@ -61,14 +62,48 @@ export type CheckoutResult =
   The browser sends no money figure: prices come from the database, shipping from the delivery
   zones, the discount is re-evaluated in createOrder.
 */
+
+/*
+  Limits on order creation (7 December 2026). Every storefront order writes rows, emails the
+  shop an alert through Resend's daily quota, and for crypto asks NOWPayments for an invoice, so
+  a script posting checkouts in a loop could fill the order list with fakes, use up the day's
+  email allowance (real order confirmations would then fail) and get the NOWPayments key
+  throttled. Real volume is a few orders a day, so these caps sit far above it:
+  - one connection: 6 orders per 10 minutes (in memory, per server instance);
+  - one email address: 6 orders per hour;
+  - the whole shop: 30 storefront orders per 10 minutes.
+  Free-text fields have length caps, and a basket is limited in lines and quantity per line.
+*/
+const PER_IP_MAX = 6;
+const PER_IP_WINDOW_MS = 10 * 60 * 1000;
+const PER_EMAIL_MAX = 6;
+const PER_EMAIL_WINDOW_MS = 60 * 60 * 1000;
+const SHOP_MAX = 30;
+const SHOP_WINDOW_MS = 10 * 60 * 1000;
+const MAX_LINES = 40;
+const MAX_QUANTITY = 100;
+const BUSY =
+  'We are receiving a lot of orders right now. Please try again in a few minutes, or message us on WhatsApp or Telegram.';
+
 export async function placeCheckoutOrder(input: CheckoutSubmitInput): Promise<CheckoutResult> {
+  if (overLimit('checkout', ipFromHeaders(headers()) ?? 'unknown', PER_IP_MAX, PER_IP_WINDOW_MS)) {
+    return { ok: false, error: BUSY };
+  }
+
   // Strict email validation
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!input.email || !emailRegex.test(input.email)) {
+  if (!input.email || typeof input.email !== 'string' || input.email.length > 254 || !emailRegex.test(input.email)) {
     return { ok: false, error: 'Valid email required' };
   }
 
-  if (!input.firstName || !input.lastName) {
+  if (
+    !input.firstName ||
+    !input.lastName ||
+    typeof input.firstName !== 'string' ||
+    typeof input.lastName !== 'string' ||
+    input.firstName.length > 80 ||
+    input.lastName.length > 80
+  ) {
     return { ok: false, error: 'Name required' };
   }
 
@@ -77,6 +112,30 @@ export async function placeCheckoutOrder(input: CheckoutSubmitInput): Promise<Ch
   const city = text(input.shipping?.city);
   if (!line1 || !city) {
     return { ok: false, error: 'Enter your street address and city.' };
+  }
+  if (
+    line1.length > 200 ||
+    city.length > 100 ||
+    text(input.shipping?.line2).length > 200 ||
+    text(input.shipping?.postcode).length > 20 ||
+    text(input.country).length > 60 ||
+    text(input.discountCode).length > 40
+  ) {
+    return { ok: false, error: 'One of the address fields is too long.' };
+  }
+
+  if (
+    Array.isArray(input.cart) &&
+    (input.cart.length > MAX_LINES ||
+      input.cart.some(
+        (line) =>
+          typeof line?.productId !== 'string' ||
+          !Number.isInteger(line.quantity) ||
+          line.quantity < 1 ||
+          line.quantity > MAX_QUANTITY
+      ))
+  ) {
+    return { ok: false, error: 'Check the quantities in your cart.' };
   }
 
   /* The browser checked this already; a request posted straight to the server has not been. */
@@ -91,6 +150,22 @@ export async function placeCheckoutOrder(input: CheckoutSubmitInput): Promise<Ch
   }
 
   try {
+    /* The caps that hold across server instances: one address, and the whole shop. */
+    const now = Date.now();
+    const [byEmail, shopWide] = await Promise.all([
+      prisma.order.count({
+        where: {
+          contact: { email: input.email },
+          createdAt: { gte: new Date(now - PER_EMAIL_WINDOW_MS) },
+        },
+      }),
+      prisma.order.count({ where: { createdAt: { gte: new Date(now - SHOP_WINDOW_MS) } } }),
+    ]);
+    if (byEmail >= PER_EMAIL_MAX || shopWide >= SHOP_MAX) {
+      console.warn(`[checkout] refused: ${byEmail} orders from this address in the last hour, ${shopWide} shop-wide in 10 minutes`);
+      return { ok: false, error: BUSY };
+    }
+
     /* Only a method the admin has listed at /admin/payments. */
     const method = input.paymentMethod
       ? await prisma.paymentMethod.findFirst({

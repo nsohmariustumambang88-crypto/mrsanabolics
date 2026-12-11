@@ -2,17 +2,19 @@ import 'server-only';
 
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { NextResponse, type NextRequest } from 'next/server';
-import { DAILY_ORDER, isSaturdayInNewYork, jobDef, type JobId } from '@/lib/automation/jobs';
+import { DAILY_ORDER, jobDef, timerRunsOn, type JobId } from '@/lib/automation/jobs';
 import { asBoolean, getSettings, invalidateSettings } from '@/lib/settings';
 import { recordSkippedRun, runJob, type JobFn, type RunReport } from '@/lib/automation/run';
 import { unpaidOrdersJob } from '@/lib/automation/jobs/unpaid-orders';
 import { welcomeJob } from '@/lib/automation/jobs/welcome';
+import { fridayOfferJob } from '@/lib/automation/jobs/friday-offer';
 import { enquiryAlertJob, weeklyReportJob } from '@/lib/automation/jobs/shop-reports';
 import { basketRemindersJob } from '@/lib/basket/reminders';
 
 /* Which function each job runs. */
 export const JOB_FNS: Record<JobId, JobFn> = {
   'unpaid-orders': unpaidOrdersJob,
+  'friday-offer': fridayOfferJob,
   'basket-reminders': basketRemindersJob,
   welcome: welcomeJob,
   'enquiry-alert': enquiryAlertJob,
@@ -45,8 +47,9 @@ export type DailyStep = { job: JobId; status: RunReport['status'] | 'not today' 
 
 /**
  * Run the daily timer's jobs in DAILY_ORDER inside one function's time: unpaid order reminders,
- * basket reminders, welcome emails 2 and 3, then the enquiry alert and (Saturdays) the weekly
- * report, those two only while switched on. Each job keeps all its own guards (switch, pause, approval, postal address, lock).
+ * (Fridays) the Friday 5% email, basket reminders, welcome emails 2 and 3, then the enquiry
+ * alert and (Saturdays) the weekly report, those two only while switched on. Each job keeps all
+ * its own guards (switch, pause, approval, postal address, lock).
  */
 export async function runDailyJobs(opts: { dryRun: boolean; now?: Date }): Promise<DailyStep[]> {
   const started = Date.now();
@@ -59,7 +62,7 @@ export async function runDailyJobs(opts: { dryRun: boolean; now?: Date }): Promi
   for (const job of DAILY_ORDER) {
     const def = jobDef(job);
     if (!def || def.timer === 'no') continue;
-    if (def.timer === 'saturdays' && !isSaturdayInNewYork(now)) {
+    if (!timerRunsOn(def, now)) {
       steps.push({ job, status: 'not today' });
       continue;
     }

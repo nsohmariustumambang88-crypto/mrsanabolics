@@ -6,6 +6,36 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
 
+  /* Do not announce the framework and version to every scanner (X-Powered-By: Next.js). */
+  poweredByHeader: false,
+
+  /*
+    Browser security headers on every response (7 December 2026). They are added by Vercel's
+    routing layer, so they cost no function call and do not change caching.
+    - nosniff: a file is only ever run as the type it is served as.
+    - SAMEORIGIN / frame-ancestors: no other site can load ours in a frame (clickjacking the
+      checkout or the admin). Our own pages may still frame each other.
+    - Referrer-Policy: other sites learn only our domain, never the page address (payment and
+      reset pages carry tokens in their query string).
+    - Permissions-Policy: the microphone and location are never needed. The camera is left
+      alone: a phone may offer it when a Cash App screenshot is uploaded.
+    HSTS is already sent by Vercel for the domain.
+  */
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'microphone=(), geolocation=()' },
+        ],
+      },
+    ];
+  },
+
   /*
     Journal articles that were withdrawn keep their addresses alive as permanent redirects to the
     nearest article that replaced them. A deleted page that answers 404 throws away whatever links

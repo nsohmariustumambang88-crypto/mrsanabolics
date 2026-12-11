@@ -66,8 +66,8 @@ export default async function AutomationPage() {
 
       <WpStaticNotice tone="info">
         One daily timer runs every day between 15:00 and 16:00 Lagos time (14:00–15:00 UTC): unpaid order reminders first,
-        then basket reminders, then welcome emails 2 and 3, then the waiting-enquiries alert and, on Saturdays, the weekly
-        report, those two only while switched on. A job that is switched off is skipped.
+        then, on Fridays, the Friday 5% email, then basket reminders, then welcome emails 2 and 3, then the waiting-enquiries
+        alert and, on Saturdays, the weekly report, those two only while switched on. A job that is switched off is skipped.
       </WpStaticNotice>
       {!cronSecret && (
         <WpStaticNotice tone="warning">
@@ -76,8 +76,9 @@ export default async function AutomationPage() {
       )}
       {!postal && (
         <WpStaticNotice tone="warning">
-          There is no postal address yet (<Link href="/admin/email">Email</Link> screen, Postal address box). Basket reminders and
-          welcome emails 2 and 3 are marketing, and cannot be switched on until a real postal address is entered there.
+          There is no postal address yet (<Link href="/admin/email">Email</Link> screen, Postal address box). The Friday 5% email,
+          basket reminders and welcome emails 2 and 3 are marketing, and cannot be switched on until a real postal address is
+          entered there.
         </WpStaticNotice>
       )}
       {paused && <WpStaticNotice tone="error">All automation is paused. No job sends anything until you resume it.</WpStaticNotice>}

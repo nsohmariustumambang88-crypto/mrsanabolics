@@ -8,6 +8,7 @@ import { jobDef, excludedFromMarketing } from '@/lib/automation/jobs';
 import {
   UNSUBSCRIBE_PLACEHOLDER,
   enquiryAlertEmail,
+  fridayOfferEmail,
   templateVersion,
   unpaidReminderEmail,
   weeklyReportEmail,
@@ -19,6 +20,7 @@ import { createHash } from 'node:crypto';
 import { sendPlain } from '@/lib/automation/sender';
 import { basketReminderSubject, renderBasketReminderHTML } from '@/lib/email/basket-reminder';
 import { buildWeeklyReport } from '@/lib/automation/jobs/shop-reports';
+import { fridayFeatured } from '@/lib/automation/jobs/friday-offer';
 import { welcomeEmail1Message } from '@/lib/email/resend';
 
 /*
@@ -110,6 +112,26 @@ export async function sendTemplateTests(jobId: string): Promise<TemplateTestResu
     emails.push(unpaidReminderEmail({ ...base, step: 1, method: 'crypto', placedAt: new Date(Date.now() - 3 * 3_600_000) }));
     emails.push(unpaidReminderEmail({ ...base, step: 2, method: 'crypto', placedAt: new Date(Date.now() - 2 * 86_400_000) }));
     emails.push(unpaidReminderEmail({ ...base, step: 3, method: 'crypto', placedAt: new Date(Date.now() - 5 * 86_400_000) }));
+  } else if (def.id === 'friday-offer') {
+    /* The two ways a subscriber sees it: this week's four picks (with the WELCOME15 line a
+       first-time buyer gets), and their own saved basket. */
+    const live = await advertisedDiscount('WELCOME15').catch(() => null);
+    const welcomeCode = live && live.headline === '15% off' && !live.condition ? 'WELCOME15' : null;
+    const featured = await fridayFeatured(new Date());
+    const lines = products.map((p) => ({
+      slug: p.slug,
+      name: p.name,
+      brand: p.brand?.name ?? '',
+      image: p.images[0] ?? '',
+      price: Number(p.price),
+      quantity: 1,
+    }));
+    for (const email of [
+      fridayOfferEmail({ firstName: 'Marius', basket: null, featured, welcomeCode }),
+      fridayOfferEmail({ firstName: 'Marius', basket: { lines, restoreUrl: `${SITE.url}/basket` }, featured, welcomeCode: null }),
+    ]) {
+      emails.push({ subject: email.subject, html: marketing(email.html), headers: unsubscribeHeaders });
+    }
   } else if (def.id === 'basket-reminders') {
     const live = await advertisedDiscount('WELCOME15').catch(() => null);
     const offer = Boolean(live && live.headline === '15% off' && !live.condition);

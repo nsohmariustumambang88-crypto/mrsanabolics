@@ -15,14 +15,17 @@ import {
   SCREEN_ONLY_SETTING_KEYS,
   STALE_AFTER_MS,
   excludedFromMarketing,
+  isFridayInNewYork,
   isSaturdayInNewYork,
   isStaleRun,
   maskEmail,
   periodOf,
+  timerRunsOn,
 } from '../lib/automation/jobs';
 import {
   UNSUBSCRIBE_PLACEHOLDER,
   asOwnerCopy,
+  fridayOfferEmail,
   templateVersion,
   unpaidReminderEmail,
   welcomeEmail2,
@@ -30,11 +33,12 @@ import {
   withPostalAddress,
 } from '../lib/automation/templates';
 import { basketReminderSubject, renderBasketReminderHTML } from '../lib/email/basket-reminder';
+import { isFridayOfferTime } from '../lib/offers/friday';
 
-test('five jobs; the daily timer runs unpaid reminders, basket reminders, welcome 2 and 3, then the optional two', () => {
-  assert.equal(JOBS.length, 5);
-  assert.equal(new Set(JOBS.map((j) => j.enabledKey)).size, 5);
-  assert.deepEqual(DAILY_ORDER, ['unpaid-orders', 'basket-reminders', 'welcome', 'enquiry-alert', 'weekly-report']);
+test('six jobs; the daily timer runs unpaid reminders, the Friday email, basket reminders, welcome 2 and 3, then the optional two', () => {
+  assert.equal(JOBS.length, 6);
+  assert.equal(new Set(JOBS.map((j) => j.enabledKey)).size, 6);
+  assert.deepEqual(DAILY_ORDER, ['unpaid-orders', 'friday-offer', 'basket-reminders', 'welcome', 'enquiry-alert', 'weekly-report']);
   for (const j of JOBS) {
     /* On the timer exactly when listed in DAILY_ORDER. */
     assert.equal(j.timer !== 'no', DAILY_ORDER.includes(j.id), j.id);
@@ -48,6 +52,41 @@ test('five jobs; the daily timer runs unpaid reminders, basket reminders, welcom
   assert.equal(by('enquiry-alert').timerOnlyIfOn, true);
   assert.equal(by('weekly-report').timer, 'saturdays');
   assert.equal(by('weekly-report').timerOnlyIfOn, true);
+  /* Fridays only, logged as skipped while off, marketing with the owner's approval. */
+  assert.equal(by('friday-offer').timer, 'fridays');
+  assert.equal(by('friday-offer').timerOnlyIfOn, false);
+  assert.equal(by('friday-offer').marketing, true);
+  assert.equal(by('friday-offer').needsApproval, true);
+});
+
+test('the Friday email runs on Fridays in New York, and only then', () => {
+  const friday = JOBS.find((j) => j.id === 'friday-offer')!;
+  assert.equal(isFridayInNewYork(new Date('2026-12-11T14:30:00Z')), true); // Fri 09:30 New York
+  assert.equal(isFridayInNewYork(new Date('2026-12-12T03:00:00Z')), true); // still Fri 22:00 New York
+  assert.equal(isFridayInNewYork(new Date('2026-12-12T14:30:00Z')), false); // Sat
+  assert.equal(timerRunsOn(friday, new Date('2026-12-11T14:30:00Z')), true);
+  assert.equal(timerRunsOn(friday, new Date('2026-12-10T14:30:00Z')), false);
+  /* The daily timer fires 14:00–15:00 UTC, inside Friday 5% (from 00:00 New York). */
+  assert.equal(isFridayOfferTime(new Date('2026-12-11T14:00:00Z')), true);
+  assert.equal(isFridayOfferTime(new Date('2026-12-11T15:00:00Z')), true);
+});
+
+test('the Friday email: no "was" price, no minimum, no per-product Friday price, an unsubscribe link', () => {
+  const card = { slug: 'a', name: 'Test E 300', brand: 'Maker', image: 'x', price: 60 };
+  const plain = fridayOfferEmail({ firstName: 'Sam', basket: null, featured: [card, card, card], welcomeCode: null });
+  assert.match(plain.subject, /^Friday 5% off/);
+  assert.ok(plain.html.includes(UNSUBSCRIBE_PLACEHOLDER));
+  assert.ok(plain.html.includes('$60.00'));
+  assert.ok(!plain.html.includes('$57.00'), 'no computed Friday price');
+  assert.ok(!/minimum|\$100|was \$|<s>|line-through/i.test(plain.html));
+  assert.ok(!plain.html.includes('WELCOME15'));
+  const withCode = fridayOfferEmail({ firstName: '', basket: null, featured: [card], welcomeCode: 'WELCOME15' });
+  assert.ok(withCode.html.includes('WELCOME15'));
+  const basket = fridayOfferEmail({ firstName: 'Sam', basket: { lines: [{ ...card, quantity: 2 }], restoreUrl: null }, featured: [card], welcomeCode: null });
+  assert.match(basket.subject, /still in your basket/);
+  assert.ok(basket.html.includes('Still in your basket'));
+  assert.ok(!basket.html.includes('Restore my basket'), 'no restore button without a working link');
+  assert.ok(!basket.html.includes('Picked for this Friday'));
 });
 
 test('the weekly report day is Saturday in New York', () => {
@@ -208,4 +247,6 @@ test('template versions are the ones the owner was sent as tests', () => {
   assert.equal(templateVersion('unpaid-orders'), 'u-fcb4fa85');
   assert.equal(templateVersion('basket-reminders'), 'b-1672fc9e');
   assert.equal(templateVersion('welcome'), 'w-5a5947f4');
+  /* Sent to the owner as a test on 11 December 2026. */
+  assert.equal(templateVersion('friday-offer'), 'f-aaa263ba');
 });

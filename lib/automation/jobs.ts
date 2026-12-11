@@ -14,7 +14,7 @@
   he approves the new version.
 */
 
-export type JobId = 'unpaid-orders' | 'basket-reminders' | 'welcome' | 'enquiry-alert' | 'weekly-report';
+export type JobId = 'unpaid-orders' | 'friday-offer' | 'basket-reminders' | 'welcome' | 'enquiry-alert' | 'weekly-report';
 
 export type JobDef = {
   id: JobId;
@@ -22,10 +22,10 @@ export type JobDef = {
   /** One sentence for the owner. */
   does: string;
   /**
-   * Whether the daily timer runs it: every day, on Saturdays only, or never (Run now only).
-   * Optional jobs (`timerOnlyIfOn`) are not even started by the timer while switched off.
+   * Whether the daily timer runs it: every day, on Fridays or Saturdays only, or never (Run now
+   * only). Optional jobs (`timerOnlyIfOn`) are not even started by the timer while switched off.
    */
-  timer: 'daily' | 'saturdays' | 'no';
+  timer: 'daily' | 'fridays' | 'saturdays' | 'no';
   timerOnlyIfOn: boolean;
   /** When it runs, in words for the owner (Lagos time first: that is where he is). */
   when: string;
@@ -59,6 +59,20 @@ export const JOBS: JobDef[] = [
     needsApproval: true,
     enabledKey: 'auto_unpaid_enabled',
     approvedKey: 'auto_unpaid_approved',
+  },
+  {
+    /* Built 11 December 2026 at the owner's request: one email a week while Friday 5% runs. */
+    id: 'friday-offer',
+    label: 'Friday 5% email',
+    does: 'Every Friday, while Friday 5% is switched on, emails each subscriber once: 5% off at checkout today, no code needed. Someone who left a basket at the checkout in the last 14 days sees their own products; everyone else sees four products that change each week. A first-time buyer who has not used WELCOME15 is reminded of it. Subscribers with an unpaid order from the last 7 days are left out: their unpaid order reminders cover them.',
+    timer: 'fridays',
+    timerOnlyIfOn: false,
+    when: 'With the daily timer on Fridays only (15:00–16:00 Lagos time, 09:00–10:00 New York), straight after the unpaid order reminders',
+    audience: 'subscribers',
+    marketing: true,
+    needsApproval: true,
+    enabledKey: 'auto_friday_enabled',
+    approvedKey: 'auto_friday_approved',
   },
   {
     id: 'basket-reminders',
@@ -116,12 +130,33 @@ export const JOBS: JobDef[] = [
   },
 ];
 
-/** The order the daily timer runs them in: the customer's own order first. */
-export const DAILY_ORDER: JobId[] = ['unpaid-orders', 'basket-reminders', 'welcome', 'enquiry-alert', 'weekly-report'];
+/*
+  The order the daily timer runs them in: the customer's own order first. On Fridays the Friday
+  email comes next, before the basket reminders and welcome emails: a subscriber gets one
+  marketing email a day (lib/automation/sender.ts), and the Friday one already carries their
+  basket, so their basket reminder or welcome email waits until Saturday.
+*/
+export const DAILY_ORDER: JobId[] = ['unpaid-orders', 'friday-offer', 'basket-reminders', 'welcome', 'enquiry-alert', 'weekly-report'];
+
+const weekdayInNewYork = (at: Date) =>
+  new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'America/New_York' }).format(at);
 
 /** Saturday in New York, the day the weekly report goes. */
 export function isSaturdayInNewYork(at: Date): boolean {
-  return new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'America/New_York' }).format(at) === 'Sat';
+  return weekdayInNewYork(at) === 'Sat';
+}
+
+/** Friday in New York, the day the Friday 5% email goes. */
+export function isFridayInNewYork(at: Date): boolean {
+  return weekdayInNewYork(at) === 'Fri';
+}
+
+/** Whether the daily timer runs this job on the New York day of `at`. */
+export function timerRunsOn(def: JobDef, at: Date): boolean {
+  if (def.timer === 'no') return false;
+  if (def.timer === 'saturdays') return isSaturdayInNewYork(at);
+  if (def.timer === 'fridays') return isFridayInNewYork(at);
+  return true;
 }
 
 /**

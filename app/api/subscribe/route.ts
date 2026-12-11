@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
 import { subscribe } from '@/lib/marketing/subscribe';
 import { SOURCES, type ConsentSource } from '@/lib/marketing/consent';
 import { attachVisitorByEmail, visitorTokenFrom } from '@/lib/analytics/identify';
@@ -78,6 +79,26 @@ export async function POST(request: Request) {
 
   if (!body.source || !SOURCES.includes(body.source as ConsentSource)) {
     return NextResponse.json({ error: 'Unknown sign-up source.' }, { status: 400 });
+  }
+
+  /*
+    The per-IP limit above is per server instance, so a script spread over many addresses
+    could still use this form to send our welcome email to thousands of strangers, using up
+    the day's sending quota and the domain's reputation. Real sign-ups are a few a day; above
+    40 in an hour the form pauses for everyone until the hour has passed (7 December 2026).
+  */
+  if (typeof body.email !== 'string' || body.email.length > 254) {
+    return NextResponse.json({ error: 'An email address is required.' }, { status: 400 });
+  }
+  const lastHour = await prisma.subscriber
+    .count({ where: { consentAt: { gte: new Date(Date.now() - 60 * 60 * 1000) } } })
+    .catch(() => 0);
+  if (lastHour >= 40) {
+    console.warn(`[subscribe] paused: ${lastHour} sign-ups in the last hour`);
+    return NextResponse.json(
+      { error: 'Sign-ups are busy right now. Please try again in an hour.' },
+      { status: 429 }
+    );
   }
 
   const result = await subscribe({

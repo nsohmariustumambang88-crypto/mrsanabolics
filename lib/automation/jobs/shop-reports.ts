@@ -4,7 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { SITE } from '@/lib/site';
 import { asBoolean } from '@/lib/settings';
 import { FRIDAY_CODE } from '@/lib/offers/friday';
-import { JOBS, isStaleRun, periodOf } from '@/lib/automation/jobs';
+import { JOBS, isStaleRun, periodOf, timerRunsOn } from '@/lib/automation/jobs';
 import { enquiryAlertEmail, weeklyReportEmail, type WeeklyReport } from '@/lib/automation/templates';
 import { closeStaleRuns, type JobContext } from '@/lib/automation/run';
 
@@ -115,7 +115,9 @@ export async function buildWeeklyReport(now: Date, settings: Record<string, stri
       enabled: asBoolean(settings[def.enabledKey]),
       ran: mine.filter((r) => r.status === 'OK' || r.status === 'PARTIAL').length,
       failed: failedRuns.length,
-      missedDays: days.filter((d) => !daysRun.has(d)),
+      /* Only the days the timer runs this job count (the Friday email: Fridays). A period is a
+         New York date; 17:00 UTC is midday there, whatever the season. */
+      missedDays: days.filter((d) => timerRunsOn(def, new Date(`${d}T17:00:00Z`)) && !daysRun.has(d)),
       notes: skippedNotes.slice(0, 2),
     };
   });
