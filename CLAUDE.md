@@ -544,7 +544,7 @@ request ("make it a web app and desktop app").
   Wishlist, Account and Cart on an ink bar, with counts on Wishlist and Cart and a 3px rule that
   slides over the active tab. It is hidden on checkout. While it shows it sets `data-tabbar` on
   `<html>`, and the unlayered rules at the foot of globals.css pad the page and lift the
-  WhatsApp and text-message buttons (`data-float-widget`) and the product buy bar (`data-buybar-el`)
+  WhatsApp/Telegram buttons (`data-float-widget`) and the product buy bar (`data-buybar-el`)
   above it. `viewport-fit=cover` in the root metadata makes the safe-area insets real on
   iPhones. It reads `?tab=wishlist` from `location` after navigation, never through
   `useSearchParams`, which would push every static page into client rendering.
@@ -754,13 +754,15 @@ The announcement bar setting still reads "Certificates of analysis now published
 ## Live chat
 
 **Not mounted any more.** At the owner's direction the storefront layout renders
-[components/chat/messages-widget.tsx](components/chat/messages-widget.tsx) (bottom right: an
-iMessage-style green button, `sms:` to +1 (678) 744-5868 through `textUrl()` in lib/site.ts; it
-replaced a Telegram button to @mrsanabolics on 12 December 2026, at the owner's request, and the
-checkout and payment pages' Telegram links became "Text us" the same day; only the organisation
-JSON-LD and the automated emails still name @mrsanabolics) and [components/chat/whatsapp-widget.tsx](components/chat/whatsapp-widget.tsx)
+[components/chat/telegram-widget.tsx](components/chat/telegram-widget.tsx) (bottom right, links
+`https://t.me/mrsanabolics`) and [components/chat/whatsapp-widget.tsx](components/chat/whatsapp-widget.tsx)
 (bottom left) instead. The chat code, its routes and `/admin/chat` remain and still work if the
 widget is mounted again; what follows describes it as built.
+
+On 12 December 2026 an iMessage-style text-message button (`sms:` to +1 (678) 744-5868)
+replaced the Telegram one, with "Text us" on the payment pages, and **was rolled back the same
+day at the owner's request** (commit c3088ea, reverted; the /faq support answer in the database
+was put back too). Telegram is the messaging button; do not bring the text button back unasked.
 
 A chat button sat on every storefront page ([components/chat/chat-widget.tsx](components/chat/chat-widget.tsx), mounted in the storefront layout behind the `chat_enabled` setting). It opens **empty**: no greeting, no suggested questions. Two modes, always visible and switchable: **Agent** (indigo) answers at once; **Support** (verdigris) goes to `/admin/chat`, where a person replies. Visitor bubbles are `bg-ink`, agent `bg-paper-sunk`, staff tinted verdigris with a border; all carry a time.
 
@@ -1088,9 +1090,8 @@ directory. A real screenshot reads in about 10 seconds locally, so the route has
 and a 40-second reading limit; a picture it cannot read fails safe and waits for a person.
 
 The "New Order" alert to support@ now says "(awaiting payment)", because orders are created when
-the payment page opens. WhatsApp and text message (Telegram until 12 December 2026) are buttons on
-every payment page and links on the "Order placed" screen, each with the order number written in
-(`WhatsAppButton` and `PaymentHelp` in [payment-help.tsx](components/checkout/payment-help.tsx)).
+the payment page opens. WhatsApp and Telegram are buttons on every payment page and on the "Order
+placed" screen (`WhatsAppButton` in [payment-help.tsx](components/checkout/payment-help.tsx)).
 
 ## Track your order (`/track-order`)
 
@@ -1285,12 +1286,8 @@ basket reminders logged "no time left"); on Vercel, next to the database, it doe
 The template tests he approves from are the ones in his Gmail: `u-fcb4fa85` (unpaid, three
 reminders), `b-1672fc9e` (basket, three reminders), `w-5a5947f4` (welcome 2 and 3), `f-aaa263ba`
 (the Friday 5% email); welcome 1
-(`s-dde2c3e3`) has no switch. From 6 to 11 December 2026 the unpaid and basket jobs logged "its
-template changed since it was approved" and sent nothing. On 11 December 2026, after the deploy,
-the owner told the agent to press the approve buttons himself ("you turn the approval on the
-admin"): it signed in to the live admin and approved `f-aaa263ba` (Friday email, switched on),
-`u-fcb4fa85` and `b-1672fc9e`. All six jobs were then on with nothing blocking. That was his
-instruction for those three versions only; a future template change still waits for him.
+(`s-dde2c3e3`) has no switch. Until he switches the unpaid and basket jobs on again after the
+6 December test, they log "its template changed since it was approved" and send nothing.
 
 ## Marketing consent
 

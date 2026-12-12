@@ -1,18 +1,17 @@
-import { Mail, MessageCircle, MessageSquareText } from 'lucide-react';
+import { Mail, MessageCircle, Send } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { TEXT_NUMBER, textUrl } from '@/lib/site';
 
 /*
   "How to reach us about this order", for every state of the payment page that is not a
   straightforward "send this amount here". Plain component with no server-only imports, so the
   server page and the client component can both render it.
 
-  WhatsApp and text message are buttons that open the app with a message already written, order
+  WhatsApp and Telegram are buttons that open the app with a message already written, order
   number included (the owner's request: the number should be something you press, not copy).
-  Text message replaced Telegram on 12 December 2026.
 */
 
 const SUPPORT_EMAIL = 'support@mrsanabolics.com';
+const TELEGRAM_URL = 'https://t.me/mrsanabolics';
 export const WHATSAPP_NUMBER = '19143137729';
 
 export function whatsappUrl(message: string): string {
@@ -46,9 +45,9 @@ export function PaymentHelp({ reference, intro }: { reference: string; intro: st
       <p className="mt-3 text-sm leading-relaxed text-ink-soft">{intro}</p>
       <div className="mt-4 flex flex-wrap gap-3">
         <WhatsAppButton message={`Hi, about my order ${reference}`} />
-        <a href={textUrl(`Hi, about my order ${reference}`)} className={secondary}>
-          <MessageSquareText className="h-4 w-4" strokeWidth={1.75} />
-          Text us
+        <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className={secondary}>
+          <Send className="h-4 w-4" strokeWidth={1.75} />
+          Telegram
         </a>
         <a
           href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Order ${reference}`)}`}
@@ -59,8 +58,7 @@ export function PaymentHelp({ reference, intro }: { reference: string; intro: st
         </a>
       </div>
       <p className="mt-3 text-xs text-ink-faint">
-        WhatsApp +1 914 313 7729 · Text {TEXT_NUMBER} · {SUPPORT_EMAIL} · Quote your order number,{' '}
-        {reference}.
+        WhatsApp +1 914 313 7729 · {SUPPORT_EMAIL} · Quote your order number, {reference}.
       </p>
     </div>
   );

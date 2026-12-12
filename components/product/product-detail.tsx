@@ -198,7 +198,7 @@ export function ProductDetail({
     is out of view a bar holds the price and the same action at the foot of the screen; it goes
     the moment the real button is visible. No slide, no fade: the site has no motion.
 
-    `data-buybar` on <html> lifts the WhatsApp and text-message buttons above it and pads the page so
+    `data-buybar` on <html> lifts the WhatsApp and Telegram buttons above it and pads the page so
     the footer's last line is not hidden. Below `lg` only; from `lg` the button is in the first
     screen beside the photograph.
   */

@@ -5,7 +5,7 @@ import { getDeliverySummary } from '@/lib/delivery/summary';
 import { MINIMUM_ORDER } from '@/lib/orders/minimum';
 import { FRIDAY_NAME, FRIDAY_PERCENT } from '@/lib/offers/friday';
 import { weeklyOfferSwitchOn } from '@/lib/offers/weekly-offer';
-import { SITE, TEXT_NUMBER } from '@/lib/site';
+import { SITE } from '@/lib/site';
 
 /*
   /llms.txt — the site described for AI assistants and their crawlers (llmstxt.org).
@@ -95,7 +95,7 @@ export async function GET() {
   }
   push(
     `- [Delivery by country](${base}/delivery), [Shipping policy](${base}/legal/shipping), [Returns and refunds](${base}/legal/returns)`,
-    `- Support is staffed 24 hours a day, 7 days a week: [Contact](${base}/contact), text message ${TEXT_NUMBER}, WhatsApp +1 914 313 7729`,
+    `- Support is staffed 24 hours a day, 7 days a week: [Contact](${base}/contact), Telegram https://t.me/mrsanabolics`,
     `- [Frequently asked questions](${base}/faq), [About and editorial policy](${base}/about#editorial-policy)`,
     '',
     '## Other languages',

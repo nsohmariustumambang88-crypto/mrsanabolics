@@ -397,7 +397,7 @@
 
   The phone tab bar (components/layout/tab-bar.tsx) sets data-tabbar on <html> while it shows.
   Below md the page then keeps room for it, and everything else fixed to the foot of the screen
-  (the WhatsApp and text-message buttons, the product page's buy bar) sits above it.
+  (the WhatsApp/Telegram buttons, the product page's buy bar) sits above it.
 */
 :root {
   --tabbar-h: 4.25rem;

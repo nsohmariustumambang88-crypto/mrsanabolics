@@ -62,6 +62,6 @@ export const faqs: FaqItem[] = [
   {
     question: 'How can I contact customer support?',
     answer:
-      'Our support team works 24 hours a day, 7 days a week, so there is always someone to answer, day or night, weekends included. Use the form on our Contact page, email support@mrsanabolics.com, or use the buttons at the bottom of every page to text us or message us on WhatsApp.',
+      'Our support team works 24 hours a day, 7 days a week, so there is always someone to answer, day or night, weekends included. Use the form on our Contact page, email support@mrsanabolics.com, or message us on Telegram or WhatsApp with the buttons at the bottom of every page.',
   },
 ];

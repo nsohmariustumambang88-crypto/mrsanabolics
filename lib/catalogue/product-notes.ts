@@ -859,7 +859,7 @@ const PRODUCT_NOTES: Record<string, ProductNoteSource> = {
     checked: DECEMBER,
     paragraphs: [
       'We list Anabold 25 from Omega Lab as a methandienone tablet, but the pack in our photograph is an injectable: a 10 ml vial labelled “Anabold”, “25 mg/ml Methandienone” and “for intramuscular injection”, in front of a pink carton reading “Methandienone 25 mg/ml” and “Vial 10ml”.',
-      'Until our listing and the photograph agree, we have not worked out a price per milligram. We list it at {price}; ask us by text or on WhatsApp which form will be sent before you order.',
+      'Until our listing and the photograph agree, we have not worked out a price per milligram. We list it at {price}; ask us on Telegram or WhatsApp which form will be sent before you order.',
       'Whichever arrives, check that the batch number and expiry date on the carton match the vial or blister inside. Our {link} lists the other checks.',
     ],
     link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
