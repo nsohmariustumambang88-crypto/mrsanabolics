@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils';
   from md the header carries all of this.
 
   While it shows, it sets data-tabbar on <html>, and globals.css pads the page and lifts the
-  WhatsApp/Telegram buttons and the product page's buy bar above it. It is left out of checkout,
+  WhatsApp and text-message buttons and the product page's buy bar above it. It is left out of checkout,
   where a way out of the payment step is a distraction rather than a help.
 
   Wishlist opens /wishlist, which needs no account. Account, pressed while the account page is

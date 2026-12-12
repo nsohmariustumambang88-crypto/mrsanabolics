@@ -41,6 +41,23 @@ export const SITE = {
     'Injectable and oral steroids, post-cycle, peptides and SARMs from 41 manufacturers, grouped by compound so every version can be compared by strength and price.',
 } as const;
 
+/*
+  The shop's text-message number, +1 (678) 744-5868 (the owner's request, 12 December 2026).
+  It replaced Telegram (@mrsanabolics) on the site the same day: the floating button at the
+  bottom right (components/chat/messages-widget.tsx), and the checkout and payment pages. An sms:
+  link opens the phone's own messaging app: iMessage on an iPhone, SMS on Android, Messages on a
+  Mac. `?&body=` is the form both iOS and Android read for a message already written in.
+  The organisation JSON-LD (sameAs) and the automated emails still name @mrsanabolics: changing
+  an email template stops its job until the owner approves it again.
+*/
+export const TEXT_NUMBER = '+1 (678) 744-5868';
+const TEXT_DIGITS = '+16787445868';
+
+/** An sms: link to the shop, with a message already written in when one is given. */
+export function textUrl(message?: string): string {
+  return message ? `sms:${TEXT_DIGITS}?&body=${encodeURIComponent(message)}` : `sms:${TEXT_DIGITS}`;
+}
+
 /**
  * Each category is one drop of pigment in the same bath. The colour is a CSS custom property
  * so both substrates (paper and size) resolve it, and it is the same token everywhere the

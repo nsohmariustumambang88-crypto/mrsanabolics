@@ -41,6 +41,7 @@ import { submitCheckout, type CheckoutSubmitInput } from '@/app/checkout/checkou
 import { WhatsAppButton } from '@/components/checkout/payment-help';
 import { readCheckoutDraft, writeCheckoutDraft } from '@/lib/checkout/draft';
 import { countryCode, normalizeCountryInput } from '@/lib/checkout/country-input';
+import { TEXT_NUMBER, textUrl } from '@/lib/site';
 
 /*
   The lift: one contact, and the sheet is committed. The wizard mirrors that — each step is a
@@ -459,14 +460,12 @@ export function CheckoutFlow({
           >
             support@mrsanabolics.com
           </a>{' '}
-          or message us on{' '}
+          or text us at{' '}
           <a
-            href="https://t.me/mrsanabolics"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={textUrl(`Hi, about my order ${orderReference}`)}
             className="underline underline-offset-4 hover:text-pigment-indigo"
           >
-            Telegram
+            {TEXT_NUMBER}
           </a>
           , quoting {orderReference}.
         </p>

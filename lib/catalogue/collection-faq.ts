@@ -158,7 +158,7 @@ function usShippingAnswer(label: string, options: UsDeliveryOption[]): FaqItem {
 function whereToBuy(label: string, inStock: number, listings: number): FaqItem {
   return {
     question: `Where can I buy ${label}?`,
-    answer: `Every listing on this page can be ordered here: open the product, add it to your basket and check out. ${inStock} of ${listings} ${listings === 1 ? 'listing is' : 'listings are'} in stock now. ${DELIVERY_PROMISE} If you have a question before ordering, message us on Telegram or WhatsApp using the buttons at the bottom of the page.`,
+    answer: `Every listing on this page can be ordered here: open the product, add it to your basket and check out. ${inStock} of ${listings} ${listings === 1 ? 'listing is' : 'listings are'} in stock now. ${DELIVERY_PROMISE} If you have a question before ordering, text us or message us on WhatsApp using the buttons at the bottom of the page.`,
   };
 }
 

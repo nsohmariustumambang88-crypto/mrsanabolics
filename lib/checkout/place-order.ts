@@ -83,7 +83,7 @@ const SHOP_WINDOW_MS = 10 * 60 * 1000;
 const MAX_LINES = 40;
 const MAX_QUANTITY = 100;
 const BUSY =
-  'We are receiving a lot of orders right now. Please try again in a few minutes, or message us on WhatsApp or Telegram.';
+  'We are receiving a lot of orders right now. Please try again in a few minutes, or message us on WhatsApp or by text.';
 
 export async function placeCheckoutOrder(input: CheckoutSubmitInput): Promise<CheckoutResult> {
   if (overLimit('checkout', ipFromHeaders(headers()) ?? 'unknown', PER_IP_MAX, PER_IP_WINDOW_MS)) {

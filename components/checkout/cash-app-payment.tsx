@@ -100,7 +100,7 @@ export function CashAppPayment({
         <p className="flex items-start gap-2.5 border border-rule p-3 text-xs leading-relaxed text-ink-soft">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-pigment-indigo" strokeWidth={1.75} />
           <span>
-            To send us the screenshot, message it to us on WhatsApp or Telegram with your order
+            To send us the screenshot, send it to us on WhatsApp or by text message with your order
             number, {reference} (contact details below).
           </span>
         </p>

@@ -48,7 +48,7 @@ const HELP_PAGES: HelpPage[] = [
   { href: '/legal/shipping', title: 'Shipping policy', keys: ['shipping', 'ship', 'delivery', 'deliver', 'tracking', 'track', 'postage', 'courier', 'customs', 'parcel', 'package', 'policy'] },
   { href: '/delivery', title: 'Delivery by country', keys: ['delivery', 'country', 'countries', 'international', 'europe', 'uk', 'canada', 'australia', 'worldwide'] },
   { href: '/faq', title: 'Frequently asked questions', keys: ['faq', 'help', 'questions', 'payment', 'pay', 'bitcoin', 'crypto', 'btc', 'eth', 'ethereum', 'cashapp', 'bank', 'transfer', 'minimum', 'discount', 'code', 'coupon'] },
-  { href: '/contact', title: 'Contact us', keys: ['contact', 'email', 'support', 'telegram', 'whatsapp', 'phone', 'message', 'help'] },
+  { href: '/contact', title: 'Contact us', keys: ['contact', 'email', 'support', 'telegram', 'whatsapp', 'text', 'sms', 'imessage', 'phone', 'message', 'help'] },
   { href: '/legal/privacy', title: 'Privacy policy', keys: ['privacy', 'data', 'cookies', 'gdpr', 'policy'] },
   { href: '/legal/terms', title: 'Terms and conditions', keys: ['terms', 'conditions', 'legal', 'policy'] },
 ];
