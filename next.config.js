@@ -79,6 +79,23 @@ const nextConfig = {
         destination: '/product/beltropin-100iu-hgh-injection-kit-beligas-pharmaceuticals',
         permanent: true,
       },
+      /*
+        14 December 2026, at the owner's word: ten second copies made when the photo library held
+        the same file (identical MD5) in two folders. Each copy was filed wrongly (tablets listed as
+        injections, blends under a single ester); the copy filed correctly was kept.
+      */
+      ...Object.entries({
+        'stanoil-100-omega-lab-stanozolol-winstrol': 'stanoil-100-omega-lab',
+        'alphastan-10-omega-lab': 'alphastan-10-omega-lab-stanozolol-winstrol',
+        'stanobull-10-bull-pharma': 'stanobull-10-bull-pharma-stanozolol-winstrol',
+        'primobull-25-bull-pharma': 'primobull-25-bull-pharma-primobolan-methenolone',
+        'mast-p-100-intex-pharma-propionate': 'mast-p-100-intex-pharma',
+        'sustamed-250-deus-medical-undecanoate': 'sustamed-250-deus-medical',
+        'multi-ester-test-400-pharmaqo-us-enantat': 'multi-ester-test-400-pharmaqo-us',
+        'multi-ester-test-400-pharmaqo-us-propionate': 'multi-ester-test-400-pharmaqo-us',
+        'trt-formula-pharmaqo-us-armidex': 'trt-formula-pharmaqo-us',
+        'rip-200-intex-pharma': 'rip-200-intex-pharma-trestolone-acetate',
+      }).map(([from, to]) => ({ source: `/product/${from}`, destination: `/product/${to}`, permanent: true })),
     ];
   },
   images: {

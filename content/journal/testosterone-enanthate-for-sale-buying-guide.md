@@ -46,7 +46,7 @@ Prices below are exactly as listed on 19 October 2026. The product page is alway
 | [Test-E 400](/product/test-e-400-nakon-medical) | Nakon Medical | 400 mg/mL | 10 mL vial | $60.00 | $1.50 |
 | [Super Test E 400](/product/super-test-e-400-ryzen-pharmaceuticals) | Ryzen Pharmaceuticals | 400 mg/mL | 10 mL vial | $75.00 | $1.88 |
 
-Two products filed near these are not testosterone enanthate alone: [Multi Ester Test 400](/product/multi-ester-test-400-pharmaqo-us-enantat) is labelled "Testosterone Blend", and [RIP 400](/product/rip-400-intex-pharma) is labelled "Rip Mix". They are left out of the table because they are different products, not cheaper versions of the same one. Products filed as mixed testosterone esters have their own page, [testosterone blends](/shop/injectables/testosterone-blends).
+Two products once filed with these are not testosterone enanthate alone: [Multi Ester Test 400](/product/multi-ester-test-400-pharmaqo-us) is labelled "Testosterone Blend", and [RIP 400](/product/rip-400-intex-pharma) is labelled "Rip Mix". They are left out of the table because they are different products, not cheaper versions of the same one, and both are now filed with the blends. Mixed testosterone esters have their own page, [testosterone blends](/shop/injectables/testosterone-blends).
 
 ## How to compare listings honestly
 
@@ -89,7 +89,7 @@ Testosterone is regulated in all four countries below. This is a summary; [anabo
 - **Europe** (the UK, Ireland, France, Germany, Spain, Italy, the Netherlands, Belgium, Portugal, Austria, Sweden, Denmark and Poland): standard tracked is $14.00 (5 to 9 working days), free from $200.00 of goods. Express tracked is $32.00 (2 to 4 working days).
 - **Everywhere else:** international tracked is $22.00 (7 to 16 working days).
 - **Delivery:** once you have placed your order, we pack it in plain, unmarked packaging and send it tracked and insured, as we do every order. Orders are processed within 1 to 2 working days, and the tracking number is emailed to you when your parcel is dispatched.
-- **Payment:** checkout lists cryptocurrency (Bitcoin or Ethereum), bank transfer and Cash App. For bank transfer, the payment details are emailed to you after you order. For Cash App, checkout shows our $Cashtag; once you have placed the order, you send the total in Cash App and upload a screenshot of the payment.
+- **Payment:** checkout takes cryptocurrency, Bitcoin or Ethereum, paid on our own payment page and charged in US dollars. Your order is confirmed as soon as the payment arrives.
 
 The working-day estimates are the rates' stated ranges, not a guarantee. Our [shipping policy](/legal/shipping) lists every delivery zone and rate, and the [frequently asked questions](/faq) cover packaging, payment, returns and how to reach us.
 

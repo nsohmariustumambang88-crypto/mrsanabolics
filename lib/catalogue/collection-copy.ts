@@ -25,7 +25,14 @@ export type ArticleSlug =
   | 'nandrolone-decanoate-deca-npp-guide'
   | 'trenbolone-acetate-enanthate-parabolan-guide'
   | 'hgh-kits-vials-pens-iu-explained'
-  | 'is-hgh-legal-us-uk-canada';
+  | 'is-hgh-legal-us-uk-canada'
+  | 'winstrol-stanozolol-tablets-injectable-guide'
+  | 'anavar-oxandrolone-guide'
+  | 'testosterone-cypionate-vs-enanthate-vs-propionate'
+  | 'turinabol-oral-turinabol-guide'
+  | 'anadrol-oxymetholone-guide'
+  | 'primobolan-methenolone-acetate-enanthate-guide'
+  | 'boldenone-undecylenate-equipoise-guide';
 
 export type CategoryCopy = {
   /** The heading and the start of the <title>: the phrase a person would search. */
@@ -123,7 +130,20 @@ export const CATEGORY_COPY: Record<string, CategoryCopy> = {
 export const GROUP_ARTICLES: Record<string, ArticleSlug[]> = {
   'injectables/nandrolone': ['nandrolone-decanoate-deca-npp-guide'],
   'injectables/trenbolone': ['trenbolone-acetate-enanthate-parabolan-guide'],
-  'injectables/testosterone-enanthate': ['testosterone-enanthate-for-sale-buying-guide'],
+  'injectables/testosterone-enanthate': ['testosterone-enanthate-for-sale-buying-guide', 'testosterone-cypionate-vs-enanthate-vs-propionate'],
+  'injectables/testosterone-cypionate': ['testosterone-cypionate-vs-enanthate-vs-propionate'],
+  'injectables/testosterone-propionate': ['testosterone-cypionate-vs-enanthate-vs-propionate'],
+  'injectables/testosterone-undecanoate': ['testosterone-cypionate-vs-enanthate-vs-propionate'],
+  'injectables/testosterone-base': ['testosterone-cypionate-vs-enanthate-vs-propionate'],
+  'injectables/testosterone-blends': ['testosterone-cypionate-vs-enanthate-vs-propionate'],
+  'injectables/winstrol-stanozolol': ['winstrol-stanozolol-tablets-injectable-guide'],
+  'orals/winstrol-stanozolol': ['winstrol-stanozolol-tablets-injectable-guide'],
+  'orals/anavar-oxandrolone': ['anavar-oxandrolone-guide'],
+  'orals/turinabol': ['turinabol-oral-turinabol-guide'],
+  'orals/anadrol-oxymetholone': ['anadrol-oxymetholone-guide'],
+  'orals/primobolan-methenolone-acetate': ['primobolan-methenolone-acetate-enanthate-guide'],
+  'injectables/methenolone-primobolan': ['primobolan-methenolone-acetate-enanthate-guide'],
+  'injectables/boldenone': ['boldenone-undecylenate-equipoise-guide'],
   'peptides/growth-hormone': ['hgh-kits-vials-pens-iu-explained', 'is-hgh-legal-us-uk-canada'],
 };
 

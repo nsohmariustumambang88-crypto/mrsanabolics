@@ -636,7 +636,7 @@ export const articles: JournalArticle[] = [
     category: 'Verification',
     author: BYLINE,
     date: '2026-10-03',
-    updated: '2026-10-30',
+    updated: '2026-12-14',
     image: pexels(8533016),
     imageAlt:
       'A laboratory bench with a clipboard of printed notes and diagrams, a glass flask in front and a microscope to one side.',
@@ -1108,7 +1108,7 @@ export const articles: JournalArticle[] = [
     category: 'Verification',
     author: BYLINE,
     date: '2026-10-20',
-    updated: '2026-11-10',
+    updated: '2026-12-14',
     image: pexels(9259963),
     imageAlt:
       'A row of clear glass vials with silver crimp caps standing in the round tray of a laboratory sample changer.',
@@ -1188,6 +1188,7 @@ export const articles: JournalArticle[] = [
     category: 'Verification',
     author: BYLINE,
     date: '2026-11-10',
+    updated: '2026-12-14',
     image: pexels(10514991),
     imageAlt:
       'A laboratory autosampler, its robotic arm poised over a circular tray of blue-capped sample vials.',
@@ -1282,6 +1283,7 @@ export const articles: JournalArticle[] = [
     category: 'Verification',
     author: BYLINE,
     date: '2026-11-10',
+    updated: '2026-12-14',
     image: pexels(2253557),
     imageAlt: 'Two white Charolais cattle in a green pasture, each with a numbered plastic tag in its ear.',
     imageCredit: credit('Mark Stebnicki'),
@@ -1487,6 +1489,435 @@ export const articles: JournalArticle[] = [
         publisher: 'Justice Laws Website, Government of Canada',
         year: '2026',
         url: 'https://laws-lois.justice.gc.ca/eng/acts/C-38.8/page-12.html',
+      },
+    ],
+  },
+
+  /*
+    Seven compound guides, written 13 December 2026 from the Search Console export of 1 December
+    (Winstrol, Anavar, Turinabol, Primobolan and Anadrol searches had no guide). At the owner's
+    direction they carry no law section yet. The lead photographs are reused placeholders.
+  */
+  {
+    slug: 'winstrol-stanozolol-tablets-injectable-guide',
+    title: 'Winstrol (stanozolol) tablets and injections: what it is, what it was approved for, and every listing compared',
+    metaTitle: 'Winstrol (Stanozolol) Tablets and Injections Compared',
+    excerpt:
+      'What stanozolol is, why Winstrol tablets and injections hold the same molecule, its human and veterinary approvals, and all 46 listings we stock by price.',
+    metaDescription:
+      'Winstrol tablets vs injections: the same stanozolol molecule, with no ester. Its discontinued human tablet, its veterinary approvals, and 46 listings by price.',
+    category: 'Verification',
+    author: BYLINE,
+    date: '2026-12-13',
+    image: pexels(4210607),
+    imageAlt: 'Close-up of overlapping blister packs, with pink scored tablets in silver foil and yellow tablets in orange foil.',
+    imageCredit: credit('Karola G'),
+    faqs: [
+      {
+        question: 'Are Winstrol tablets and injections the same compound?',
+        answer:
+          'Yes. Stanozolol has no ester, so its name and formula are the same in a tablet and in an injection, and a milligram on either label is a milligram of stanozolol. A tablet listing states milligrams per tablet; an injectable listing states milligrams per millilitre.',
+      },
+      {
+        question: 'Is Winstrol still an approved medicine?',
+        answer:
+          'The human product, Winstrol 2 mg tablets (NDA 012885), is listed as discontinued in the FDA’s drug database. The US approvals for stanozolol that remain are veterinary: tablets for dogs and cats, and an injectable suspension for dogs, cats and horses.',
+      },
+      {
+        question: 'How much does Winstrol cost?',
+        answer:
+          'On 13 December 2026 our 46 stanozolol listings ran from $40.00 to $70.00: tablets from $40.00 to $60.00 and injectables from $40.00 to $70.00. Strengths and pack sizes differ, so compare by price per milligram rather than per pack.',
+      },
+      {
+        question: 'How can I tell whether a Winstrol product is genuine?',
+        answer:
+          'Check that the label names stanozolol with its strength, and that the batch number and expiry match on the box and on the blister, bottle or vial. A printed strength is still a claim: only a laboratory test of that batch shows what is in it.',
+      },
+    ],
+    sources: [
+      { title: 'Stanozolol (CID 25249)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/25249' },
+      {
+        title: 'Drugs@FDA: Winstrol, NDA 012885',
+        publisher: 'US Food and Drug Administration',
+        url: 'https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=012885',
+      },
+      {
+        title: 'Hereditary angioedema: safety of long-term stanozolol therapy',
+        publisher: 'Journal of Allergy and Clinical Immunology (Sloane DE, Lee CW, Sheffer AL)',
+        year: '2007',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/17765757/',
+      },
+      { title: '21 CFR 520.2150: Stanozolol', publisher: 'eCFR', year: '2026', url: 'https://www.ecfr.gov/current/title-21/section-520.2150' },
+      { title: '21 CFR 522.2150: Stanozolol', publisher: 'eCFR', year: '2026', url: 'https://www.ecfr.gov/current/title-21/section-522.2150' },
+      {
+        title:
+          'Fake anabolic androgenic steroids on the black market: a systematic review and meta-analysis on qualitative and quantitative analytical results found within the literature',
+        publisher: 'BMC Public Health (Magnolini R et al.)',
+        year: '2022',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9288681/',
+      },
+    ],
+  },
+
+  {
+    slug: 'anavar-oxandrolone-guide',
+    title: 'Anavar (oxandrolone): why the FDA withdrew it, and every listing we stock compared',
+    metaTitle: 'Anavar (Oxandrolone): FDA Withdrawal and Listings Compared',
+    excerpt:
+      'What oxandrolone is, why the FDA withdrew every oxandrolone tablet in 2023, in its own words, and all 30 Anavar listings we stock compared by price.',
+    metaDescription:
+      'Anavar is no longer an FDA-approved medicine: the 2023 withdrawal of oxandrolone explained from the Federal Register, and 30 Anavar listings compared by price.',
+    category: 'Verification',
+    author: BYLINE,
+    date: '2026-12-13',
+    image: pexels(4210607),
+    imageAlt: 'Close-up of overlapping blister packs, with pink scored tablets in silver foil and yellow tablets in orange foil.',
+    imageCredit: credit('Karola G'),
+    faqs: [
+      {
+        question: 'Is Anavar still a prescription medicine?',
+        answer:
+          'Not in the United States. The FDA withdrew approval of Oxandrin and of four generic oxandrolone tablets on 28 June 2023. In September 2023 it determined that Oxandrin had been withdrawn from sale for reasons of safety or effectiveness, so it will not approve a generic copy.',
+      },
+      {
+        question: 'Why was oxandrolone withdrawn?',
+        answer:
+          'The FDA said a potential problem with oxandrolone tablets was serious enough that they should be removed from the market. Its notice recalls that an FDA advisory committee found no evidence of efficacy for oxandrolone in 1984, and that the labelling warned of peliosis hepatis, liver cell tumours and blood lipid changes.',
+      },
+      {
+        question: 'How much does Anavar cost?',
+        answer:
+          'On 13 December 2026 our 30 Anavar listings ran from $55.00 to $75.00. Most are 10 mg tablets; nine are 50 mg and one is 25 mg. Tablet counts differ, so compare by price per milligram rather than per pack.',
+      },
+      {
+        question: 'How can I check an Anavar pack?',
+        answer:
+          'Check that the label names oxandrolone with its strength, and that the batch number and expiry match on the box and the blister or bottle. A prescription symbol on a pack is not an approval.',
+      },
+    ],
+    sources: [
+      { title: 'Oxandrolone (CID 5878)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/5878' },
+      {
+        title:
+          'Determination That Oxandrin (Oxandrolone) Tablets, 2.5 Milligrams and 10 Milligrams, Were Withdrawn From Sale for Reasons of Safety or Effectiveness (88 FR 62799)',
+        publisher: 'Federal Register, US Food and Drug Administration',
+        year: '2023',
+        url: 'https://www.govinfo.gov/content/pkg/FR-2023-09-13/html/2023-19796.htm',
+      },
+      {
+        title:
+          'Gemini Laboratories, LLC, et al.; Withdrawal of Approval of One New Drug Application for OXANDRIN (Oxandrolone) Tablets and Four Abbreviated New Drug Applications for Oxandrolone Tablets (88 FR 41970)',
+        publisher: 'Federal Register, US Food and Drug Administration',
+        year: '2023',
+        url: 'https://www.govinfo.gov/content/pkg/FR-2023-06-28/html/2023-13733.htm',
+      },
+      {
+        title:
+          'Fake anabolic androgenic steroids on the black market: a systematic review and meta-analysis on qualitative and quantitative analytical results found within the literature',
+        publisher: 'BMC Public Health (Magnolini R et al.)',
+        year: '2022',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9288681/',
+      },
+    ],
+  },
+
+  {
+    slug: 'testosterone-cypionate-vs-enanthate-vs-propionate',
+    title: 'Testosterone cypionate vs enanthate vs propionate: what the ester changes, and how to compare',
+    metaTitle: 'Testosterone Cypionate vs Enanthate vs Propionate',
+    excerpt:
+      'How much of each testosterone ester is testosterone, what the licensed cypionate, enanthate, undecanoate and Sustanon labels say, and how many of each we stock.',
+    metaDescription:
+      'Cypionate vs enanthate vs propionate: the share that is testosterone, from PubChem, the licensed labels compared, Aveed’s boxed warning, and our listings.',
+    category: 'Verification',
+    author: BYLINE,
+    date: '2026-12-13',
+    image: pexels(9259963),
+    imageAlt: 'A row of clear glass vials with silver crimp caps standing in the round tray of a laboratory sample changer.',
+    imageCredit: credit('Jess Loiterton'),
+    faqs: [
+      {
+        question: 'What is the difference between testosterone cypionate and enanthate?',
+        answer:
+          'Both are testosterone joined to an ester. By molecular weight, testosterone is about 70% of the cypionate and 72% of the enanthate. The licensed US products differ in their carrier oil, cottonseed for Depo-Testosterone and sesame for the enanthate injection, and only the cypionate label gives a half-life, about eight days.',
+      },
+      {
+        question: 'Which testosterone ester holds the most testosterone per milligram?',
+        answer:
+          'Propionate, the shortest of the common esters: about 84% of it is testosterone, against about 72% for enanthate, 70% for cypionate and 63% for undecanoate. Plain testosterone, with no ester, is 100%.',
+      },
+      {
+        question: 'What is in Sustanon 250?',
+        answer:
+          'Four testosterone esters in each millilitre: 30 mg propionate, 60 mg phenylpropionate, 60 mg isocaproate and 100 mg decanoate, which its product information gives as 176 mg of testosterone. It is made in arachis (peanut) oil.',
+      },
+      {
+        question: 'How much does injectable testosterone cost here?',
+        answer:
+          'On 13 December 2026 our enanthate, cypionate, propionate and plain testosterone listings ran from $50.00 to $70.00, undecanoate from $50.00 to $60.00, and blends from $50.00 to $80.00.',
+      },
+    ],
+    sources: [
+      {
+        title: 'Depo-Testosterone (testosterone cypionate) injection, prescribing information',
+        publisher: 'DailyMed, US National Library of Medicine',
+        year: '2026',
+        url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cfbb53d4-b868-4a28-8436-f9112eb01c39',
+      },
+      {
+        title: 'Testosterone Enanthate Injection, USP (Hikma), prescribing information',
+        publisher: 'DailyMed, US National Library of Medicine',
+        year: '2026',
+        url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e89d6458-428c-4256-97a3-f1fa851293c1',
+      },
+      { title: 'Testosterone (CID 6013)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/6013' },
+      { title: 'Testosterone enanthate (CID 9416)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/9416' },
+      { title: 'Testosterone cypionate (CID 441404)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/441404' },
+      { title: 'Testosterone propionate (CID 5995)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/5995' },
+      { title: 'Testosterone undecanoate (CID 65157)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/65157' },
+      {
+        title: 'Xyosted (testosterone enanthate) injection, prescribing information',
+        publisher: 'DailyMed, US National Library of Medicine',
+        year: '2026',
+        url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8a3d204c-be26-49e0-8599-0ac12a272e81',
+      },
+      {
+        title: 'Aveed (testosterone undecanoate) injection, prescribing information',
+        publisher: 'DailyMed, US National Library of Medicine',
+        year: '2026',
+        url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f80f025b-17d8-40af-8739-20ce07902045',
+      },
+      {
+        title: 'Sustanon 250, 250 mg/ml solution for injection: Summary of Product Characteristics',
+        publisher: 'electronic medicines compendium (emc)',
+        url: 'https://www.medicines.org.uk/emc/product/5373/smpc',
+      },
+      {
+        title:
+          'Fake anabolic androgenic steroids on the black market: a systematic review and meta-analysis on qualitative and quantitative analytical results found within the literature',
+        publisher: 'BMC Public Health (Magnolini R et al.)',
+        year: '2022',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9288681/',
+      },
+    ],
+  },
+
+  {
+    slug: 'turinabol-oral-turinabol-guide',
+    title: 'Turinabol (Oral-Turinabol): East Germany’s steroid, how it is detected, and every listing compared',
+    metaTitle: 'Turinabol (Oral-Turinabol): History and Listings Compared',
+    excerpt:
+      'What Turinabol (DHCMT) is, its place in East Germany’s doping programme, why anti-doping labs still find it, and all 18 listings we stock compared by price.',
+    metaDescription:
+      'Turinabol explained from PubChem and the research: what DHCMT is, East Germany’s state doping programme, its long-term M3 metabolite, and 18 listings by price.',
+    category: 'Verification',
+    author: BYLINE,
+    date: '2026-12-13',
+    image: pexels(4210607),
+    imageAlt: 'Close-up of overlapping blister packs, with pink scored tablets in silver foil and yellow tablets in orange foil.',
+    imageCredit: credit('Karola G'),
+    faqs: [
+      {
+        question: 'What is Turinabol?',
+        answer:
+          'Turinabol is 4-chlorodehydromethyltestosterone (DHCMT), an oral steroid. PubChem describes it as methandienone, the steroid sold as Dianabol, with a chlorine atom at position 4. Oral-Turinabol is the brand name it is best known by.',
+      },
+      {
+        question: 'Is Turinabol the same as Dianabol?',
+        answer:
+          'No, though they are close relatives: Turinabol is Dianabol’s compound, methandienone, with a chlorine atom added at position 4, so the two have different formulas.',
+      },
+      {
+        question: 'Why is Turinabol linked to East Germany?',
+        answer:
+          'It was made by the state-owned drug company VEB Jenapharm. A 1997 study of East Germany’s secret doping programme, drawn from its own documents, found that Oral-Turinabol was the compound most frequently used.',
+      },
+      {
+        question: 'How much does Turinabol cost?',
+        answer:
+          'On 13 December 2026 our 18 Turinabol listings ran from $40.00 to $60.00. Almost all are 10 mg tablets, and tablet counts differ, so compare by price per milligram rather than per pack.',
+      },
+    ],
+    sources: [
+      { title: 'Oral-Turinabol (CID 98521)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/98521' },
+      { title: 'Methandrostenolone (CID 6300)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/6300' },
+      {
+        title: 'Hormonal doping and androgenization of athletes: a secret program of the German Democratic Republic government',
+        publisher: 'Clinical Chemistry (Franke WW, Berendonk B)',
+        year: '1997',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/9216474/',
+      },
+      {
+        title: 'Detection and mass spectrometric characterization of novel long-term dehydrochloromethyltestosterone metabolites in human urine',
+        publisher: 'Journal of Steroid Biochemistry and Molecular Biology (Sobolevsky T, Rodchenkov G)',
+        year: '2012',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/22142641/',
+      },
+      {
+        title: 'Independent Arbitrator Imposes 15-Month Sanction for Jon Jones',
+        publisher: 'US Anti-Doping Agency',
+        year: '2018',
+        url: 'https://www.usada.org/sanction/independent-arbitrator-imposes-15-month-sanction-for-jon-jones/',
+      },
+      {
+        title:
+          'Fake anabolic androgenic steroids on the black market: a systematic review and meta-analysis on qualitative and quantitative analytical results found within the literature',
+        publisher: 'BMC Public Health (Magnolini R et al.)',
+        year: '2022',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9288681/',
+      },
+    ],
+  },
+
+  {
+    slug: 'anadrol-oxymetholone-guide',
+    title: 'Anadrol (oxymetholone): what its FDA label says, and every listing we stock compared',
+    metaTitle: 'Anadrol (Oxymetholone): FDA Label and Listings Compared',
+    excerpt:
+      'What oxymetholone is, what the Anadrol-50 label says it was for and warns of, and all 17 Anadrol listings we stock compared by strength and price.',
+    metaDescription:
+      'Anadrol-50 explained from its FDA label: oxymetholone, its use in anaemias, its liver and lipid warnings, its discontinued status, and 17 listings by price.',
+    category: 'Verification',
+    author: BYLINE,
+    date: '2026-12-13',
+    image: pexels(4210607),
+    imageAlt: 'Close-up of overlapping blister packs, with pink scored tablets in silver foil and yellow tablets in orange foil.',
+    imageCredit: credit('Karola G'),
+    faqs: [
+      {
+        question: 'What was Anadrol approved for?',
+        answer:
+          'Its FDA label states that Anadrol-50 "is indicated in the treatment of anemias caused by deficient red cell production", including acquired and congenital aplastic anaemia, myelofibrosis and anaemias caused by drugs that damage the bone marrow.',
+      },
+      {
+        question: 'Is Anadrol-50 still available as a medicine?',
+        answer:
+          'The FDA’s drug database lists Anadrol-50 50 mg tablets (NDA 016848) as discontinued. Its label, last revised in August 2004, remains on the FDA’s site.',
+      },
+      {
+        question: 'What does the Anadrol label warn about?',
+        answer:
+          'For anabolic steroids as a class it warns of peliosis hepatis, liver cell tumours (most often benign, but fatal malignant ones have been reported) and blood lipid changes linked to a higher risk of atherosclerosis, and it tells doctors to check liver function periodically.',
+      },
+      {
+        question: 'How much does Anadrol cost?',
+        answer:
+          'On 13 December 2026 our 17 Anadrol listings ran from $40.00 to $60.00. All but one are 50 mg tablets, the strength of the original Anadrol-50; one is 25 mg.',
+      },
+    ],
+    sources: [
+      { title: 'Oxymetholone (CID 5281034)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/5281034' },
+      {
+        title: 'Anadrol-50 (oxymetholone) tablets, label',
+        publisher: 'US Food and Drug Administration',
+        year: '2004',
+        url: 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2004/16848s021lbl.pdf',
+      },
+      { title: 'Stanozolol (CID 25249)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/25249' },
+      {
+        title: 'Drugs@FDA: Anadrol-50, NDA 016848',
+        publisher: 'US Food and Drug Administration',
+        url: 'https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=016848',
+      },
+      {
+        title:
+          'Fake anabolic androgenic steroids on the black market: a systematic review and meta-analysis on qualitative and quantitative analytical results found within the literature',
+        publisher: 'BMC Public Health (Magnolini R et al.)',
+        year: '2022',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9288681/',
+      },
+    ],
+  },
+
+  {
+    slug: 'primobolan-methenolone-acetate-enanthate-guide',
+    title: 'Primobolan (methenolone): acetate tablets vs enanthate injection, and every listing compared',
+    metaTitle: 'Primobolan: Methenolone Acetate vs Enanthate Compared',
+    excerpt:
+      'Why Primobolan is two products, how much methenolone the acetate tablets and the enanthate injection hold per labelled milligram, and all 24 listings by price.',
+    metaDescription:
+      'Primobolan tablets vs Primobolan Depot: methenolone acetate and enanthate from PubChem, how much of each is methenolone, and 24 listings compared by price.',
+    category: 'Verification',
+    author: BYLINE,
+    date: '2026-12-13',
+    image: pexels(9259963),
+    imageAlt: 'A row of clear glass vials with silver crimp caps standing in the round tray of a laboratory sample changer.',
+    imageCredit: credit('Jess Loiterton'),
+    faqs: [
+      {
+        question: 'What is the difference between Primobolan tablets and Primobolan Depot?',
+        answer:
+          'Both are methenolone with an ester attached. The tablets are methenolone acetate; the injection, Primobolan Depot, is methenolone enanthate. By molecular weight, methenolone is about 88% of the acetate and about 73% of the enanthate.',
+      },
+      {
+        question: 'How much methenolone is in a 25 mg Primobolan tablet?',
+        answer:
+          'About 22 mg, because methenolone is about 88% of methenolone acetate by molecular weight. Each millilitre of a 100 mg/mL enanthate injection holds about 73 mg.',
+      },
+      {
+        question: 'How much does Primobolan cost?',
+        answer:
+          'On 13 December 2026 our 11 Primobolan tablet listings ran from $65.00 to $85.00, and our 13 injectable listings from $70.00 to $95.00.',
+      },
+    ],
+    sources: [
+      { title: 'Methenolone (CID 3037705)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/3037705' },
+      { title: 'Methenolone acetate (CID 252372)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/252372' },
+      { title: 'Methenolone enanthate (CID 248271)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/248271' },
+      {
+        title:
+          'Fake anabolic androgenic steroids on the black market: a systematic review and meta-analysis on qualitative and quantitative analytical results found within the literature',
+        publisher: 'BMC Public Health (Magnolini R et al.)',
+        year: '2022',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9288681/',
+      },
+    ],
+  },
+
+  {
+    slug: 'boldenone-undecylenate-equipoise-guide',
+    title: 'Boldenone undecylenate (Equipoise): what it is, where the name comes from, and every listing compared',
+    metaTitle: 'Boldenone Undecylenate (Equipoise): Listings Compared',
+    excerpt:
+      'What boldenone is, why the Equipoise name belongs to a horse injection, how much boldenone the undecylenate holds, and all 13 listings we stock by price.',
+    metaDescription:
+      'Equipoise explained: boldenone undecylenate from PubChem, its US approval as a horse injection, how much of the label is boldenone, and 13 listings by price.',
+    category: 'Verification',
+    author: BYLINE,
+    date: '2026-12-13',
+    image: pexels(9259963),
+    imageAlt: 'A row of clear glass vials with silver crimp caps standing in the round tray of a laboratory sample changer.',
+    imageCredit: credit('Jess Loiterton'),
+    faqs: [
+      {
+        question: 'What is Equipoise?',
+        answer:
+          'Equipoise is a name for boldenone undecylenate. The approved product behind it is an injection for horses: the US regulation specifies 25 or 50 mg of boldenone undecylenate per millilitre, as an aid for treating debilitated horses.',
+      },
+      {
+        question: 'How much of boldenone undecylenate is boldenone?',
+        answer: 'About 63%, by molecular weight. So each millilitre of a 250 mg/mL injection holds about 158 mg of boldenone.',
+      },
+      {
+        question: 'How much does boldenone cost?',
+        answer:
+          'On 13 December 2026 our 13 boldenone listings ran from $50.00 to $70.00, at strengths from 200 to 500 mg/mL, so compare by price per milligram rather than per vial.',
+      },
+    ],
+    sources: [
+      { title: 'Boldenone (CID 13308)', publisher: 'PubChem, US National Library of Medicine', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/13308' },
+      {
+        title: 'Boldenone undecylenate (CID 11954310)',
+        publisher: 'PubChem, US National Library of Medicine',
+        url: 'https://pubchem.ncbi.nlm.nih.gov/compound/11954310',
+      },
+      { title: '21 CFR 522.204: Boldenone', publisher: 'eCFR', year: '2026', url: 'https://www.ecfr.gov/current/title-21/section-522.204' },
+      {
+        title:
+          'Fake anabolic androgenic steroids on the black market: a systematic review and meta-analysis on qualitative and quantitative analytical results found within the literature',
+        publisher: 'BMC Public Health (Magnolini R et al.)',
+        year: '2022',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9288681/',
       },
     ],
   },

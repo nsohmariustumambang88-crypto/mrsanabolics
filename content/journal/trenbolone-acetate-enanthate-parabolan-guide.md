@@ -114,7 +114,7 @@ In sport, WADA's 2026 Prohibited List names trenbolone and metribolone among the
 - **Europe** (the UK, Ireland, France, Germany, Spain, Italy, the Netherlands, Belgium, Portugal, Austria, Sweden, Denmark and Poland): standard tracked is $14.00 (5 to 9 working days), free from $200.00 of goods. Express tracked is $32.00 (2 to 4 working days).
 - **Everywhere else:** international tracked is $22.00 (7 to 16 working days).
 - **Delivery:** once you have placed your order, we pack it in plain, unmarked packaging and send it tracked and insured, as we do every order. Orders are processed within 1 to 2 working days, and the tracking number is emailed to you when your parcel is dispatched.
-- **Payment:** checkout lists cryptocurrency (Bitcoin or Ethereum), bank transfer and Cash App. For bank transfer, the payment details are emailed to you after you order. For Cash App, checkout shows our $Cashtag; once you have placed the order, you send the total in Cash App and upload a screenshot of the payment.
+- **Payment:** checkout takes cryptocurrency, Bitcoin or Ethereum, paid on our own payment page and charged in US dollars. Your order is confirmed as soon as the payment arrives.
 
 The working-day estimates are the rates' stated ranges, not a guarantee. Our [shipping policy](/legal/shipping) lists every delivery zone and rate, and the [frequently asked questions](/faq) cover packaging, payment, returns and how to reach us.
 
