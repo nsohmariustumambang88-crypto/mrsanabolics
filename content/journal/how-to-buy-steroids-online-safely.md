@@ -47,7 +47,7 @@ How you pay decides what you can do when something goes wrong. The Federal Trade
 The UK's medicines regulator, the MHRA, lists "Payment accepted in crypto currencies" among its ten signs of a dodgy website. Another sign on the same list: "You are asked not to name the medicine or website in your banking transaction reference".[^11]
 
 > **Read this honestly**
-> Our own checkout takes only cryptocurrency, Bitcoin or Ethereum, and no cards. By the regulators' checklists that is a warning sign in itself. Before you pay us, or any shop like us, this way, know what recourse you have if something goes wrong.
+> Our own checkout takes only cryptocurrency, Bitcoin or Ethereum, and no cards. Its Cash App option is the same thing: you buy Bitcoin in a payment app and send it to us. By the regulators' checklists that is a warning sign in itself. Before you pay us, or any shop like us, this way, know what recourse you have if something goes wrong.
 
 ## What you can check about any seller
 

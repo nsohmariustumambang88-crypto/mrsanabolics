@@ -1,10 +1,11 @@
 'use client';
 
 import * as React from 'react';
-import { Bitcoin, Lock, Info, Landmark } from 'lucide-react';
+import { Bitcoin, Lock, Info, Landmark, Smartphone } from 'lucide-react';
 import { formatPrice } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { CashtagRow } from '@/components/checkout/cash-app-payment';
+import { cashAppBuyAmount } from '@/lib/checkout/cashapp-bitcoin';
 
 /*
   The payment methods the admin lists (crypto through NOWPayments, Cash App, bank transfer), as
@@ -12,7 +13,8 @@ import { CashtagRow } from '@/components/checkout/cash-app-payment';
   the method and coin chosen and opens its payment page, where the 60-minute countdown runs.
 */
 
-export type PaymentMethod = 'cashapp' | 'bank_transfer' | 'crypto';
+/** `cashapp_bitcoin`: Bitcoin bought in Cash App, paid as a BTC order (lib/checkout/cashapp-bitcoin.ts). */
+export type PaymentMethod = 'cashapp' | 'cashapp_bitcoin' | 'bank_transfer' | 'crypto';
 export type CryptoAsset = 'BTC' | 'ETH';
 
 /**
@@ -31,6 +33,7 @@ export type PaymentMethodOption = {
 
 const PRESENTATION: Record<string, { hint: string; icon: typeof Landmark }> = {
   cashapp: { hint: 'Send to our $Cashtag', icon: Landmark },
+  cashapp_bitcoin: { hint: 'Buy Bitcoin in Cash App and send it', icon: Smartphone },
   bank_transfer: { hint: 'Bank transfer', icon: Landmark },
   crypto: { hint: 'Bitcoin or Ethereum', icon: Bitcoin },
 };
@@ -121,6 +124,7 @@ export function PaymentMethods({
             name={current?.accountName?.trim() || null}
           />
         )}
+        {method === 'cashapp_bitcoin' && <CashAppBitcoinPanel total={total} notice={notice} />}
         {method === 'bank_transfer' && <BankTransferPanel notice={notice} />}
         {method === 'crypto' && (
           <CryptoPanel
@@ -204,6 +208,76 @@ function CashAppPanel({
 
       <NotConnected>{notice}</NotConnected>
     </div>
+  );
+}
+
+/* ------------------------------------------------------- cash app (bitcoin) */
+
+/*
+  The owner's request (14 December 2026): a short, exact path anyone can follow. Cash App sells
+  and sends Bitcoin only, so this is always a BTC order; the steps after "Proceed to payment" are
+  repeated on the payment page, next to the amount and address they need.
+*/
+function CashAppBitcoinPanel({ total, notice }: { total: number; notice: string }) {
+  const buy = cashAppBuyAmount(total);
+  return (
+    <div className="space-y-4">
+      <div className="border border-rule bg-paper-sunk p-4">
+        <p className="font-mono text-2xs uppercase tracking-[0.14em] text-ink-faint">
+          Total amount
+        </p>
+        <p className="mt-1 font-display text-2xl font-semibold tabular">{formatPrice(total)}</p>
+        <p className="mt-1 text-xs leading-relaxed text-ink-soft">Paid in Bitcoin from your Cash App.</p>
+      </div>
+
+      <div>
+        <p className="text-sm font-medium text-ink">Pay with Cash App in 4 steps</p>
+        <ol className="mt-3 space-y-3 text-sm leading-relaxed text-ink-soft">
+          <Step n={1}>
+            <strong className="font-medium text-ink">Buy Bitcoin.</strong> In Cash App, tap the
+            Money tab, then <strong className="font-medium text-ink">Bitcoin</strong>, then{' '}
+            <strong className="font-medium text-ink">Buy</strong>. Buy{' '}
+            <strong className="font-medium text-ink tabular">{formatPrice(buy)}</strong>: your total
+            plus a little for Cash App&rsquo;s fees. Anything left over stays in your Cash App. The
+            first time, Cash App asks you to verify your identity.
+          </Step>
+          <Step n={2}>
+            <strong className="font-medium text-ink">Press Proceed to payment</strong> below. The
+            next page shows the exact Bitcoin amount and our Bitcoin address.
+          </Step>
+          <Step n={3}>
+            <strong className="font-medium text-ink">Send it.</strong> In Cash App, open Bitcoin and
+            tap <strong className="font-medium text-ink">Send</strong> (it may say Withdraw). Tap{' '}
+            <strong className="font-medium text-ink">USD</strong> to switch to BTC, enter the exact
+            BTC amount, and paste our address when it asks for one.
+          </Step>
+          <Step n={4}>
+            <strong className="font-medium text-ink">Choose Priority and confirm.</strong> It arrives
+            in about 10 minutes for a small fee. Your order is confirmed automatically when it
+            arrives.
+          </Step>
+        </ol>
+      </div>
+
+      <NotConnected>{notice}</NotConnected>
+    </div>
+  );
+}
+
+function Step({ n, children }: { n: number; children: React.ReactNode }) {
+  return (
+    <li className="flex gap-3">
+      <span
+        aria-hidden="true"
+        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-pigment-indigo font-mono text-xs text-primary-foreground"
+      >
+        {n}
+      </span>
+      <span>
+        <span className="sr-only">Step {n}: </span>
+        {children}
+      </span>
+    </li>
   );
 }
 

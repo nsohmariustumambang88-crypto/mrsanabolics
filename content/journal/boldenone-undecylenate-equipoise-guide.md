@@ -74,7 +74,7 @@ Every batch we sell is tested by an independent laboratory, and the certificate 
 - **Europe** (the UK, Ireland, France, Germany, Spain, Italy, the Netherlands, Belgium, Portugal, Austria, Sweden, Denmark and Poland): standard tracked is $14.00 (5 to 9 working days), free from $200.00 of goods. Express tracked is $32.00 (2 to 4 working days).
 - **Everywhere else:** international tracked is $22.00 (7 to 16 working days).
 - **Delivery:** we pack every order in plain, unmarked packaging and send it tracked and insured. Orders are processed within 1 to 2 working days, and the tracking number is emailed to you when your parcel is dispatched.
-- **Payment:** checkout takes cryptocurrency, Bitcoin or Ethereum, paid on our own payment page and charged in US dollars. Your order is confirmed as soon as the payment arrives.
+- **Payment:** checkout takes cryptocurrency, Bitcoin or Ethereum, or Cash App, where you buy Bitcoin in the app and send it; checkout shows the steps. Either way you pay on our own payment page, charged in US dollars, and your order is confirmed as soon as the payment arrives.
 
 The working-day estimates are the rates' stated ranges, not a guarantee. Our [shipping policy](/legal/shipping) lists every delivery zone and rate, and the [frequently asked questions](/faq) cover packaging, payment, returns and how to reach us.
 

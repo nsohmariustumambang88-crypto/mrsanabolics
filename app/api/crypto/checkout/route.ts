@@ -4,6 +4,7 @@ import { createPayment } from '@/lib/crypto/nowpayments';
 import { SITE } from '@/lib/site';
 import { placeCheckoutOrder, type CheckoutSubmitInput } from '@/lib/checkout/place-order';
 import { formatCryptoNote } from '@/lib/checkout/order-notes';
+import { CASHAPP_BITCOIN_EVENT, CASHAPP_BITCOIN_KEY } from '@/lib/checkout/cashapp-bitcoin';
 
 const SUPPORTED = ['btc', 'eth'];
 
@@ -15,7 +16,7 @@ const SUPPORTED = ['btc', 'eth'];
 */
 export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => null)) as
-    | (CheckoutSubmitInput & { pay_currency?: string })
+    | (CheckoutSubmitInput & { pay_currency?: string; via?: string })
     | null;
   if (!body) {
     return NextResponse.json({ error: 'That order could not be read.' }, { status: 400 });
@@ -29,12 +30,29 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  /*
+    The Cash App choice (lib/checkout/cashapp-bitcoin.ts): a Bitcoin payment like any other, but
+    only while the admin lists it, and always in BTC, because Cash App cannot send Ethereum.
+  */
+  const viaCashApp = body.via === 'cashapp';
+  if (viaCashApp) {
+    const listed = await prisma.paymentMethod
+      .findFirst({ where: { key: CASHAPP_BITCOIN_KEY, enabled: true }, select: { label: true } })
+      .catch(() => null);
+    if (!listed || payCurrency !== 'btc') {
+      return NextResponse.json({ error: 'Choose a payment method.' }, { status: 400 });
+    }
+  }
+
   try {
-    const placed = await placeCheckoutOrder({
-      ...body,
-      paymentMethod: 'crypto',
-      cryptoAsset: payCurrency.toUpperCase(),
-    });
+    const placed = await placeCheckoutOrder(
+      {
+        ...body,
+        paymentMethod: 'crypto',
+        cryptoAsset: payCurrency.toUpperCase(),
+      },
+      viaCashApp ? { paymentLabel: 'Cash App (Bitcoin)' } : {}
+    );
     if (!placed.ok) {
       return NextResponse.json({ error: placed.error }, { status: 400 });
     }
@@ -45,6 +63,13 @@ export async function POST(request: NextRequest) {
     });
     if (!order) {
       return NextResponse.json({ error: 'The order could not be found.' }, { status: 500 });
+    }
+
+    /* Marks the order so its payment page shows Cash App's steps (and staff can see why). */
+    if (viaCashApp) {
+      await prisma.orderEvent
+        .create({ data: { orderId: order.id, summary: CASHAPP_BITCOIN_EVENT } })
+        .catch((error) => console.error(`[Crypto Checkout] Cash App mark failed for ${order.reference}:`, error));
     }
 
     let payment;

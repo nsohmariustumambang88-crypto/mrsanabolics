@@ -6,6 +6,7 @@ import { PaymentConfirmationClient } from '@/components/checkout/payment-confirm
 import { PaymentHelp } from '@/components/checkout/payment-help';
 import { CashAppPayment } from '@/components/checkout/cash-app-payment';
 import { cashAppDetails, proofTokenMatches } from '@/lib/checkout/cashapp';
+import { CASHAPP_BITCOIN_EVENT } from '@/lib/checkout/cashapp-bitcoin';
 import {
   PAYMENT_METHOD_LABEL,
   parseCryptoNote,
@@ -42,6 +43,8 @@ async function getOrderDetails(orderReference: string) {
             { summary: { startsWith: PAYMENT_DEADLINE_EVENT_PREFIX } },
             { summary: UNPAID_CANCEL_EVENT },
             { summary: CRYPTO_DETECTED_EVENT },
+            /* Paid as Bitcoin from Cash App: the page shows Cash App's own steps. */
+            { summary: CASHAPP_BITCOIN_EVENT },
           ],
         },
         select: { summary: true, detail: true },
@@ -173,6 +176,7 @@ export default async function PaymentConfirmationPage({
         dueAt={(dueAt ?? legacyCryptoDueAt(order.createdAt)).toISOString()}
         softDeadline={Boolean(dueAt)}
         paymentDetected={order.events.some((e) => e.summary === CRYPTO_DETECTED_EVENT)}
+        viaCashApp={order.events.some((e) => e.summary === CASHAPP_BITCOIN_EVENT)}
       />
     </Suspense>
   );

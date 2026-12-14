@@ -340,12 +340,17 @@ export function CheckoutFlow({
     paymentMethod,
   });
 
-  const payWithCrypto = async (asset: CryptoAsset): Promise<CryptoPayResult> => {
+  /* `viaCashApp`: the Cash App choice, which is a Bitcoin payment with Cash App's steps beside it. */
+  const payWithCrypto = async (asset: CryptoAsset, viaCashApp = false): Promise<CryptoPayResult> => {
     try {
       const response = await fetch('/api/crypto/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...checkoutInput('crypto'), pay_currency: asset.toLowerCase() }),
+        body: JSON.stringify({
+          ...checkoutInput('crypto'),
+          pay_currency: asset.toLowerCase(),
+          ...(viaCashApp ? { via: 'cashapp' } : {}),
+        }),
       });
       const data = (await response.json().catch(() => ({}))) as { error?: string; payment_url?: string };
       if (!response.ok || !data.payment_url) {
@@ -370,8 +375,10 @@ export function CheckoutFlow({
     let leaving = false;
 
     try {
-      if (method === 'crypto') {
-        const paid = await payWithCrypto(cryptoAsset);
+      /* Cash App sells and sends Bitcoin only, so its choice is always a BTC payment. */
+      if (method === 'crypto' || method === 'cashapp_bitcoin') {
+        const viaCashApp = method === 'cashapp_bitcoin';
+        const paid = await payWithCrypto(viaCashApp ? 'BTC' : cryptoAsset, viaCashApp);
         if (paid.ok) {
           leaving = true;
           window.location.assign(paid.paymentUrl);

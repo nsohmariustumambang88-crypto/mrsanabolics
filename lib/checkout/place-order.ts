@@ -85,7 +85,14 @@ const MAX_QUANTITY = 100;
 const BUSY =
   'We are receiving a lot of orders right now. Please try again in a few minutes, or message us on WhatsApp or Telegram.';
 
-export async function placeCheckoutOrder(input: CheckoutSubmitInput): Promise<CheckoutResult> {
+/**
+ * `paymentLabel`: set only by a route, never from the browser's input, for a method that rides on
+ * another's payment: the Cash App choice is a Bitcoin payment, and the shop's alert should say so.
+ */
+export async function placeCheckoutOrder(
+  input: CheckoutSubmitInput,
+  options: { paymentLabel?: string } = {}
+): Promise<CheckoutResult> {
   if (overLimit('checkout', ipFromHeaders(headers()) ?? 'unknown', PER_IP_MAX, PER_IP_WINDOW_MS)) {
     return { ok: false, error: BUSY };
   }
@@ -240,7 +247,7 @@ export async function placeCheckoutOrder(input: CheckoutSubmitInput): Promise<Ch
       expectWeeklyOffer: input.fridayExpected === true,
       notes: formatCheckoutNote(method.key, input.cryptoAsset),
       payment: {
-        label: method.label || PAYMENT_METHOD_LABEL[method.key] || method.key,
+        label: options.paymentLabel || method.label || PAYMENT_METHOD_LABEL[method.key] || method.key,
         dueAt,
       },
     });

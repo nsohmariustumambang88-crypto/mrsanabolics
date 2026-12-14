@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Check, Clock, Copy } from 'lucide-react';
 import { PaymentHelp } from '@/components/checkout/payment-help';
 import { PaymentCountdown } from '@/components/checkout/payment-countdown';
+import { cashAppBuyAmount } from '@/lib/checkout/cashapp-bitcoin';
 
 interface PaymentDetails {
   pay_amount: number;
@@ -32,6 +33,8 @@ interface PaymentConfirmationClientProps {
   softDeadline: boolean;
   /** NOWPayments has seen the coins arrive; the order is waiting for them to confirm. */
   paymentDetected: boolean;
+  /** Chosen as "Cash App" at checkout (lib/checkout/cashapp-bitcoin.ts): show Cash App's steps. */
+  viaCashApp?: boolean;
 }
 
 const ATTEMPTS = 3;
@@ -58,6 +61,7 @@ export function PaymentConfirmationClient({
   dueAt,
   softDeadline,
   paymentDetected: initialDetected,
+  viaCashApp = false,
 }: PaymentConfirmationClientProps) {
   /*
     Only a real deadline hides the address: an old order's NOWPayments payment, which stops
@@ -215,7 +219,7 @@ export function PaymentConfirmationClient({
         {/* Header */}
         <div>
           <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] text-ink">
-            {isConfirmed ? 'Payment Received!' : 'Complete Your Payment'}
+            {isConfirmed ? 'Payment Received!' : viaCashApp ? 'Pay with Cash App' : 'Complete Your Payment'}
           </h1>
           <p className="mt-2 text-sm text-ink-soft">Order {orderReference}</p>
         </div>
@@ -292,6 +296,12 @@ export function PaymentConfirmationClient({
                 <p className="mt-3 font-display text-3xl font-semibold text-ink">
                   {paymentDetails.pay_amount} {paymentDetails.pay_currency.toUpperCase()}
                 </p>
+                {/* Cash App can show Bitcoin in sats (1 BTC = 100,000,000 sats). */}
+                {viaCashApp && paymentDetails.pay_currency.toLowerCase() === 'btc' && (
+                  <p className="mt-1 text-sm text-ink-soft tabular">
+                    = {sats(paymentDetails.pay_amount)} sats, if your Cash App shows sats
+                  </p>
+                )}
               </div>
 
               {/* Wallet Address */}
@@ -315,17 +325,24 @@ export function PaymentConfirmationClient({
               </div>
 
               {/* Instructions */}
-              <div className="border-t border-rule pt-6">
-                <h3 className="font-mono text-2xs uppercase tracking-[0.18em] text-ink-faint">
-                  Instructions
-                </h3>
-                <ol className="mt-4 space-y-2 text-sm text-ink-soft">
-                  <li>1. Open your crypto wallet or exchange</li>
-                  <li>2. Send <strong>{paymentDetails.pay_amount} {paymentDetails.pay_currency.toUpperCase()}</strong> to the address above</li>
-                  <li>3. Confirm the transaction</li>
-                  <li>4. This page will automatically update when payment is received</li>
-                </ol>
-              </div>
+              {viaCashApp ? (
+                <CashAppSteps
+                  amount={`${paymentDetails.pay_amount} ${paymentDetails.pay_currency.toUpperCase()}`}
+                  buy={cashAppBuyAmount(orderTotal)}
+                />
+              ) : (
+                <div className="border-t border-rule pt-6">
+                  <h3 className="font-mono text-2xs uppercase tracking-[0.18em] text-ink-faint">
+                    Instructions
+                  </h3>
+                  <ol className="mt-4 space-y-2 text-sm text-ink-soft">
+                    <li>1. Open your crypto wallet or exchange</li>
+                    <li>2. Send <strong>{paymentDetails.pay_amount} {paymentDetails.pay_currency.toUpperCase()}</strong> to the address above</li>
+                    <li>3. Confirm the transaction</li>
+                    <li>4. This page will automatically update when payment is received</li>
+                  </ol>
+                </div>
+              )}
 
             </div>
           </>
@@ -355,6 +372,70 @@ export function PaymentConfirmationClient({
         </div>
       </div>
     </main>
+  );
+}
+
+/** 0.00123456 BTC → "123,456". */
+function sats(btc: number): string {
+  return Math.round(btc * 100_000_000).toLocaleString('en-US');
+}
+
+/*
+  The payment page's half of the Cash App guide (the checkout panel has the other). Cash App's
+  own help pages, read 14 December 2026: Bitcoin is bought and sent from the Money tab; a send
+  asks for an amount (USD or BTC) and an address, in either order; Priority arrives in about ten
+  minutes for a small fee, Standard is free but can take a day and needs at least 0.001 BTC.
+*/
+function CashAppSteps({ amount, buy }: { amount: string; buy: number }) {
+  const steps: ReactNode[] = [
+    <>
+      <strong className="font-medium text-ink">Copy our address</strong> with the Copy button above.
+    </>,
+    <>
+      In Cash App, tap the <strong className="font-medium text-ink">Money</strong> tab, then{' '}
+      <strong className="font-medium text-ink">Bitcoin</strong>, then{' '}
+      <strong className="font-medium text-ink">Send</strong> (it may say Withdraw).
+    </>,
+    <>
+      Tap <strong className="font-medium text-ink">USD</strong> to switch to BTC and enter exactly{' '}
+      <strong className="font-medium text-ink tabular">{amount}</strong>.
+    </>,
+    <>
+      <strong className="font-medium text-ink">Paste our address</strong> when Cash App asks for
+      one, and check it matches.
+    </>,
+    <>
+      Choose <strong className="font-medium text-ink">Priority</strong> (about 10 minutes, small
+      fee) and confirm. This page updates by itself when your payment arrives.
+    </>,
+  ];
+  return (
+    <div className="border-t border-rule pt-6">
+      <h3 className="font-mono text-2xs uppercase tracking-[0.18em] text-ink-faint">
+        Pay from Cash App
+      </h3>
+      <ol className="mt-4 space-y-3 text-sm leading-relaxed text-ink-soft">
+        {steps.map((step, i) => (
+          <li key={i} className="flex gap-3">
+            <span
+              aria-hidden="true"
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-pigment-indigo font-mono text-xs text-primary-foreground"
+            >
+              {i + 1}
+            </span>
+            <span>
+              <span className="sr-only">Step {i + 1}: </span>
+              {step}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-4 text-xs leading-relaxed text-ink-faint">
+        No Bitcoin in your Cash App yet? Tap Money, then Bitcoin, then Buy, and buy about $
+        {buy}. The first time, Cash App asks you to verify your identity. Send Bitcoin only.
+        Sends cannot be reversed, so check the amount and address before you confirm.
+      </p>
+    </div>
   );
 }
 

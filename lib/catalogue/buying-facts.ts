@@ -7,6 +7,7 @@ import { MINIMUM_ORDER } from '@/lib/orders/minimum';
 import { FRIDAY_NAME, FRIDAY_PERCENT } from '@/lib/offers/friday';
 import type { ZoneSummary } from '@/lib/delivery/summary';
 import type { Product } from '@/lib/types';
+import { CASHAPP_BITCOIN_KEY } from '@/lib/checkout/cashapp-bitcoin';
 
 /*
   The questions a buyer asks on a product page, answered from the data (SEO plan step 5).
@@ -131,6 +132,8 @@ export function storeFaqs(opts: {
     const manual = opts.paymentMethods.filter((m) => m.key === 'bank_transfer');
     /* Paid to the $Cashtag shown at checkout since November 2026 (lib/checkout/cashapp.ts). */
     const cashApp = opts.paymentMethods.find((m) => m.key === 'cashapp');
+    /* Bitcoin bought in Cash App and sent to the order's address (lib/checkout/cashapp-bitcoin.ts). */
+    const cashAppBitcoin = opts.paymentMethods.find((m) => m.key === CASHAPP_BITCOIN_KEY);
     faqs.push({
       question: 'What payment methods do you accept?',
       answer: [
@@ -143,6 +146,9 @@ export function storeFaqs(opts: {
           : '',
         cashApp
           ? `For ${cashApp.label}, checkout shows our $Cashtag: you send the total in Cash App, upload a screenshot of the payment, and we confirm the order once we have checked it.`
+          : '',
+        cashAppBitcoin
+          ? `With ${cashAppBitcoin.label}, you buy Bitcoin in the Cash App app and send it to the address on your payment page; checkout shows the steps, and the order is confirmed as soon as the payment arrives.`
           : '',
       ]
         .filter(Boolean)
