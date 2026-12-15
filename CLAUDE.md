@@ -29,7 +29,7 @@ A Next.js 13.5 App Router storefront, originally scaffolded from the Bolt `nextj
 - The database is **Supabase** (it was Neon — see "The database moved from Neon to Supabase"). Where a section below says "Neon" about live behaviour, read Supabase; the build-time lessons still hold.
 - **Payments are connected** and the storefront checkout **creates real orders** — see "Payments and checkout, as built".
 - **Email is sent** through Resend ([lib/email/resend.ts](lib/email/resend.ts)) — see "Email, as built".
-- The live chat widget is **unmounted**; the storefront shows Telegram and WhatsApp buttons instead — see "Live chat".
+- The in-house live chat is **unmounted**; since 16 December 2026 the storefront shows a **Chatwoot** live chat button (where the Telegram one was) and the WhatsApp button — see "Live chat".
 - Storefront pages are kept for a **week** (`revalidate = 604800`) and refreshed on demand by admin saves; account, payment pages and admin are dynamic. See "Staying inside Vercel's free allowance".
 - The storefront is in **five languages** with a country selector — see "Countries and languages".
 - Reviews have **no rate limit**, and the admin can **edit** them — see "Reviews".
@@ -778,7 +778,20 @@ The announcement bar setting still reads "Certificates of analysis now published
 
 ## Live chat
 
-**Not mounted any more.** At the owner's direction the storefront layout renders
+**Chatwoot replaces the Telegram bubble (16 December 2026, the owner's request: "it should be a
+live chat, replace the telegram chat bubble").** [components/chat/chatwoot-widget.tsx](components/chat/chatwoot-widget.tsx)
+is mounted in the storefront layout in TelegramWidget's place (bottom right; WhatsApp stays bottom
+left). People answer it from Chatwoot's inbox or phone app; there is no bot. The button is ours
+(`hideMessageBubble`), so it keeps `data-float-widget` and sits above the tab bar and buy bar.
+Chatwoot's script loads only when the button is pressed, or on page load for a browser holding
+Chatwoot's `cw_conversation` cookie (so replies reach a returning chatter): nothing calls our
+server, and crawlers never create Chatwoot contacts. The website token (`CHATWOOT_WEBSITE_TOKEN`,
+public by design, not the API key) is a constant in that file; while it is empty, or if
+Chatwoot's script fails to load, the Telegram button shows instead. The translated pages set the
+chat's language. The privacy page names Chatwoot. Telegram stays on the payment pages, checkout
+and emails.
+
+**The in-house chat below is not mounted any more.** At the owner's direction the storefront layout renders
 [components/chat/telegram-widget.tsx](components/chat/telegram-widget.tsx) (bottom right, links
 `https://t.me/mrsanabolics`) and [components/chat/whatsapp-widget.tsx](components/chat/whatsapp-widget.tsx)
 (bottom left) instead. The chat code, its routes and `/admin/chat` remain and still work if the

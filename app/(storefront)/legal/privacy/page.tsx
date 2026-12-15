@@ -63,6 +63,9 @@ export default async function PrivacyPage() {
         <p className="text-sm leading-relaxed text-ink-soft">
           We may share your information with third-party service providers who assist us in operating our website and conducting our business, subject to confidentiality agreements.
         </p>
+        <p className="text-sm leading-relaxed text-ink-soft">
+          Our live chat is provided by Chatwoot. When you open the chat, your messages, the name and email you give, and a cookie that keeps your conversation are handled by Chatwoot so that our team can reply. Nothing from Chatwoot is loaded until you first open the chat.
+        </p>
       </section>
 
       <section className="space-y-4">

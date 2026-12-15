@@ -1,3 +1,7 @@
+# Pages to ask Google to index, most important first.
+# Search Console > URL Inspection: paste one address, then press Request indexing. About 10 a day.
+
+# NEW GUIDES, added 14 December 2026 (7)
 https://www.mrsanabolics.com/blog/winstrol-stanozolol-tablets-injectable-guide
 https://www.mrsanabolics.com/blog/anavar-oxandrolone-guide
 https://www.mrsanabolics.com/blog/turinabol-oral-turinabol-guide
@@ -5,21 +9,68 @@ https://www.mrsanabolics.com/blog/primobolan-methenolone-acetate-enanthate-guide
 https://www.mrsanabolics.com/blog/anadrol-oxymetholone-guide
 https://www.mrsanabolics.com/blog/testosterone-cypionate-vs-enanthate-vs-propionate
 https://www.mrsanabolics.com/blog/boldenone-undecylenate-equipoise-guide
-https://www.mrsanabolics.com/shop/injectables/trenbolone
+
+# ARTICLES AND FAQ, changed 14 December (5)
+https://www.mrsanabolics.com/blog/testosterone-enanthate-for-sale-buying-guide
+https://www.mrsanabolics.com/blog/nandrolone-decanoate-deca-npp-guide
+https://www.mrsanabolics.com/blog/trenbolone-acetate-enanthate-parabolan-guide
+https://www.mrsanabolics.com/blog/how-to-buy-steroids-online-safely
+https://www.mrsanabolics.com/faq
+
+# SHOP PAGES, changed 14 December (guide links, listings moved) (17)
+https://www.mrsanabolics.com/shop/injectables/testosterone-enanthate
+https://www.mrsanabolics.com/shop/injectables/testosterone-cypionate
+https://www.mrsanabolics.com/shop/injectables/testosterone-propionate
+https://www.mrsanabolics.com/shop/injectables/testosterone-blends
+https://www.mrsanabolics.com/shop/injectables/testosterone-undecanoate
+https://www.mrsanabolics.com/shop/injectables/testosterone-base
+https://www.mrsanabolics.com/shop/injectables/blends
+https://www.mrsanabolics.com/shop/injectables/winstrol-stanozolol
+https://www.mrsanabolics.com/shop/orals/winstrol-stanozolol
 https://www.mrsanabolics.com/shop/orals/anavar-oxandrolone
 https://www.mrsanabolics.com/shop/orals/anadrol-oxymetholone
+https://www.mrsanabolics.com/shop/orals/turinabol
 https://www.mrsanabolics.com/shop/orals/primobolan-methenolone-acetate
-https://www.mrsanabolics.com/shop/injectables/winstrol-stanozolol
+https://www.mrsanabolics.com/shop/injectables/methenolone-primobolan
+https://www.mrsanabolics.com/shop/injectables/boldenone
 https://www.mrsanabolics.com/shop/injectables/trestolone-acetate-ment
-https://www.mrsanabolics.com/shop/injectables/testosterone-propionate
+https://www.mrsanabolics.com/shop/post-cycle/arimidex-anastrozole
+
+# HOME AND SHOP (2)
+https://www.mrsanabolics.com
+https://www.mrsanabolics.com/shop
+
+# OTHER COMPOUND PAGES (10)
+https://www.mrsanabolics.com/shop/injectables/trenbolone
 https://www.mrsanabolics.com/shop/post-cycle/aromasin-exemestane
 https://www.mrsanabolics.com/shop/injectables/nandrolone
 https://www.mrsanabolics.com/shop/orals/methyltestosterone
 https://www.mrsanabolics.com/shop/post-cycle/proviron-mesterolone
-https://www.mrsanabolics.com/shop/orals/winstrol-stanozolol
-https://www.mrsanabolics.com
-https://www.mrsanabolics.com/shop
 https://www.mrsanabolics.com/shop/peptides/glp-1-semaglutide-tirzepatide-retatrutide
+https://www.mrsanabolics.com/shop/orals/superdrol-methasterone
+https://www.mrsanabolics.com/shop/post-cycle/raloxifene-evista
+https://www.mrsanabolics.com/shop/peptides/peptides
+https://www.mrsanabolics.com/shop/post-cycle/clomid-clomiphene
+
+# CATEGORY PAGES (4)
+https://www.mrsanabolics.com/shop/peptides
+https://www.mrsanabolics.com/shop/orals
+https://www.mrsanabolics.com/shop/post-cycle
+https://www.mrsanabolics.com/shop/immune-boosters
+
+# PRODUCTS, changed 14 December (corrected, or took over from a removed duplicate) (10)
+https://www.mrsanabolics.com/product/multi-ester-test-400-pharmaqo-us
+https://www.mrsanabolics.com/product/trt-formula-pharmaqo-us
+https://www.mrsanabolics.com/product/rip-200-intex-pharma-trestolone-acetate
+https://www.mrsanabolics.com/product/tbolrow-crowx-labs
+https://www.mrsanabolics.com/product/stanoil-100-omega-lab
+https://www.mrsanabolics.com/product/alphastan-10-omega-lab-stanozolol-winstrol
+https://www.mrsanabolics.com/product/stanobull-10-bull-pharma-stanozolol-winstrol
+https://www.mrsanabolics.com/product/primobull-25-bull-pharma-primobolan-methenolone
+https://www.mrsanabolics.com/product/mast-p-100-intex-pharma
+https://www.mrsanabolics.com/product/sustamed-250-deus-medical
+
+# PRODUCTS, added 6 December (22)
 https://www.mrsanabolics.com/product/retatrutide-10-deus-medical
 https://www.mrsanabolics.com/product/tirzepatide-10-hilma-biocare
 https://www.mrsanabolics.com/product/tirzepatide-10-deus-medical
@@ -27,8 +78,6 @@ https://www.mrsanabolics.com/product/tirzepatide-pen-10-hilma-biocare
 https://www.mrsanabolics.com/product/semaglutide-2-hilma-biocare
 https://www.mrsanabolics.com/product/semaglutide-pen-5-hilma-biocare
 https://www.mrsanabolics.com/product/semaglutide-2-driada-medical
-https://www.mrsanabolics.com/shop/orals/superdrol-methasterone
-https://www.mrsanabolics.com/shop/post-cycle/raloxifene-evista
 https://www.mrsanabolics.com/product/ghk-cu-50-hilma-biocare
 https://www.mrsanabolics.com/product/ghk-cu-50-driada-medical
 https://www.mrsanabolics.com/product/mots-c-10-hilma-biocare
@@ -44,11 +93,8 @@ https://www.mrsanabolics.com/product/bpc-157-10-driada-medical
 https://www.mrsanabolics.com/product/nad-500-hilma-biocare
 https://www.mrsanabolics.com/product/ss-31-10-hilma-biocare
 https://www.mrsanabolics.com/product/hmg-75-iu-driada-medical
-https://www.mrsanabolics.com/shop/peptides
-https://www.mrsanabolics.com/shop/peptides/peptides
-https://www.mrsanabolics.com/shop/orals
-https://www.mrsanabolics.com/shop/post-cycle
-https://www.mrsanabolics.com/shop/post-cycle/clomid-clomiphene
+
+# PRODUCTS, corrected 11 December from their pack photos (7)
 https://www.mrsanabolics.com/product/stanozolol-50-hilma-biocare
 https://www.mrsanabolics.com/product/mastermed-e-200-deus-medical
 https://www.mrsanabolics.com/product/evimed-60-deus-medical
@@ -56,10 +102,8 @@ https://www.mrsanabolics.com/product/stenabolic-10-unlisted-manufacturer
 https://www.mrsanabolics.com/product/andarine-25-intex-pharma
 https://www.mrsanabolics.com/product/accutane-20-beligas-pharmaceuticals
 https://www.mrsanabolics.com/product/rip-400-intex-pharma
-https://www.mrsanabolics.com/shop/post-cycle/raloxifene-evista
-https://www.mrsanabolics.com/shop/injectables/testosterone-enanthate
-https://www.mrsanabolics.com/shop/injectables/blends
-https://www.mrsanabolics.com/shop/immune-boosters
+
+# PRODUCTS, shop note added 8 December (22)
 https://www.mrsanabolics.com/product/testosterone-e-300-pharmaqo-us
 https://www.mrsanabolics.com/product/masteron-100-beligas-pharmaceuticals
 https://www.mrsanabolics.com/product/anastrozole-1-hilma-biocare

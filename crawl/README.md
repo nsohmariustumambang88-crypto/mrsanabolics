@@ -19,15 +19,20 @@ bare addresses.
 URL Inspection takes one address at a time, about 10 a day. Each live test loads the page from
 the server and counts against the Vercel allowance, so never run them in bulk.
 
-1. [`priority-urls.txt`](priority-urls.txt): 77 pages, first. The strongest compound pages that
-   Google also showed under the bare host, then the home page and the shop (14), then, added on
-   7 December 2026, the 21 products and three compound pages created on 6 December from demand
-   research, most searched first, Supermed 10 (moved to the new Superdrol page), and five
-   existing shop pages that changed with them. Added on 11 December 2026 (from line 45), to be
-   requested only once that day's deploy is live: the seven listings corrected from their pack
-   photographs, the four shop pages they moved between (Raloxifene appears a second time
-   because it changed again), then the other 22 product pages that got a note on 8 December,
-   Testosterone E 300 first.
+1. [`priority-urls.txt`](priority-urls.txt): 106 pages, first, each listed once, in ten groups
+   under `#` headings, most important first (rearranged 14 December 2026):
+   - the seven new compound guides;
+   - the four articles whose payment wording changed on 14 December, and `/faq`;
+   - the 17 shop pages that changed that day: they now link a guide, or had listings moved in
+     or out (request them again even if they were done before);
+   - the home page and `/shop`;
+   - the other compound pages and the four category pages from the earlier lists;
+   - products: the ten changed on 14 December (four corrected from their photographs, six that
+     took over from the deleted duplicates, whose old addresses redirect and are not listed),
+     the 21 added on 6 December from demand research plus Supermed 10 (refiled that day), the seven corrected on 11 December, and
+     the 22 that got a shop note on 8 December.
+
+   Translated copies of the changed pages are left to the sitemap: only a link changed.
 2. [`compound-urls.txt`](compound-urls.txt): the 38 compound pages, over the following days.
 3. [`all-urls.txt`](all-urls.txt): the 189 essential pages, in this order: standing pages (9),
    categories (9), compound pages (38), translated pages (88), journal articles (16), and the 29

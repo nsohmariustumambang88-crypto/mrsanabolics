@@ -11,7 +11,7 @@ import { PromoPopup } from '@/components/marketing/promo-popup';
 import { FridayBanner } from '@/components/offers/friday-banner';
 import { advertisedDiscount, promotedCode } from '@/lib/discounts';
 import { VisitTracker } from '@/components/analytics/visit-tracker';
-import { TelegramWidget } from '@/components/chat/telegram-widget';
+import { ChatwootWidget } from '@/components/chat/chatwoot-widget';
 import { WhatsappWidget } from '@/components/chat/whatsapp-widget';
 import { ScrollReveal } from '@/components/motion/scroll-reveal';
 import { TabBar } from '@/components/layout/tab-bar';
@@ -123,7 +123,8 @@ export default async function StorefrontLayout({
         <PromoPopup promo={promo} />
         <ExitCapture />
         <RestockAlertsModal />
-        <TelegramWidget />
+        {/* Live chat (Chatwoot); the Telegram button until its token is set. */}
+        <ChatwootWidget />
         <WhatsappWidget />
         {/* Cards rise into place as they scroll in (anything marked data-reveal). */}
         <ScrollReveal />
