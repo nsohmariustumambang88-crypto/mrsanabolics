@@ -29,6 +29,25 @@ export function popupSlotFree(name: PopupName): boolean {
   return owner === null || owner === name;
 }
 
+/** sessionStorage: when the live chat's message card last left the screen (ms). */
+export const CHAT_CARD_GONE_KEY = 'mranabolics-chat-card-gone';
+const CHAT_CARD_GAP_MS = 20_000;
+
+/**
+ * The live chat (components/chat/chatwoot-widget.tsx) is in the way: its message card is on
+ * screen or left it under 20 seconds ago, or the chat window is open. The popups wait rather than
+ * land on top of someone reading the card or typing to us, or straight after they closed it.
+ */
+export function chatInTheWay(): boolean {
+  if (document.querySelector('[data-chat-teaser], .woot-widget-holder:not(.woot--hide)')) return true;
+  try {
+    const gone = Number(window.sessionStorage.getItem(CHAT_CARD_GONE_KEY));
+    return Boolean(gone) && Date.now() - gone < CHAT_CARD_GAP_MS;
+  } catch {
+    return false;
+  }
+}
+
 /** Take the visit for `name`. Returns false when another popup already has it. */
 export function claimPopupSlot(name: PopupName): boolean {
   if (!popupSlotFree(name)) return false;

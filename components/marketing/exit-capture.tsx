@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { X, Check } from 'lucide-react';
 import { useSubscribe } from '@/components/marketing/use-subscribe';
 import { CONSENT } from '@/lib/marketing/consent';
-import { claimPopupSlot } from './popup-slot';
+import { chatInTheWay, claimPopupSlot } from './popup-slot';
 
 /*
   The last ask before someone leaves.
@@ -65,6 +65,8 @@ export function ExitCapture() {
     let fired = false;
     const show = () => {
       if (fired) return;
+      /* Not over the live chat's card or window, or just after the card closed. */
+      if (chatInTheWay()) return;
       fired = true;
       /* One popup per visit: if the promotion or restock card had it, stay closed. */
       if (claimPopupSlot('exit')) setOpen(true);

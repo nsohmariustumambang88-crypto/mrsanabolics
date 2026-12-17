@@ -5,6 +5,7 @@ import { prisma } from '@/lib/prisma';
 import { PaymentConfirmationClient } from '@/components/checkout/payment-confirmation-client';
 import { PaymentHelp } from '@/components/checkout/payment-help';
 import { CashAppPayment } from '@/components/checkout/cash-app-payment';
+import { ChatwootWidget } from '@/components/chat/chatwoot-widget';
 import { cashAppDetails, proofTokenMatches } from '@/lib/checkout/cashapp';
 import { CASHAPP_BITCOIN_EVENT } from '@/lib/checkout/cashapp-bitcoin';
 import {
@@ -21,6 +22,9 @@ import {
 } from '@/lib/orders/payment-deadline';
 
 export const dynamic = 'force-dynamic';
+
+/** The live chat's "Need help paying?" card waits this long on the payment page. */
+const PAYMENT_TEASER_MS = 120_000;
 
 export const metadata = {
   title: 'Payment Confirmation | MrsAnabolics',
@@ -71,6 +75,14 @@ export default async function PaymentConfirmationPage({
 
   const total = Number(order.total);
   const crypto = parseCryptoNote(order.notes);
+
+  /*
+    The live chat button (outside the storefront layout, so mounted here). Its "Need help paying?"
+    card shows after two minutes, and only while the order is unpaid with no payment on its way.
+  */
+  const unpaid =
+    order.status === 'NEW' && !order.events.some((e) => e.summary === CRYPTO_DETECTED_EVENT);
+  const chat = <ChatwootWidget teaser={unpaid} teaserDelayMs={PAYMENT_TEASER_MS} />;
 
   if (!crypto) {
     /*
@@ -129,12 +141,14 @@ export default async function PaymentConfirmationPage({
             )}
             <PaymentHelp reference={orderReference} intro="Questions about paying? Contact us:" />
           </div>
+          {chat}
         </main>
       );
     }
 
     return (
       <OrderNotice
+        chat={chat}
         reference={orderReference}
         total={total}
         heading={cancelled ? 'This order was cancelled' : 'Your order is saved'}
@@ -178,17 +192,20 @@ export default async function PaymentConfirmationPage({
         paymentDetected={order.events.some((e) => e.summary === CRYPTO_DETECTED_EVENT)}
         viaCashApp={order.events.some((e) => e.summary === CASHAPP_BITCOIN_EVENT)}
       />
+      {chat}
     </Suspense>
   );
 }
 
 function OrderNotice({
+  chat,
   reference,
   total,
   heading,
   body,
   help,
 }: {
+  chat: React.ReactNode;
   reference: string;
   total: number;
   heading: string;
@@ -207,6 +224,7 @@ function OrderNotice({
         <p className="text-sm leading-relaxed text-ink-soft">{body}</p>
         <PaymentHelp reference={reference} intro={help} />
       </div>
+      {chat}
     </main>
   );
 }

@@ -791,6 +791,20 @@ Chatwoot's script fails to load, the Telegram button shows instead. The translat
 chat's language. The privacy page names Chatwoot. Telegram stays on the payment pages, checkout
 and emails.
 
+**The message card (17 December 2026, the owner's request to make the chat noticeable).** A small
+card from the shop rises above the chat button (bull, "MrsAnabolics", the message, Reply, X) with
+a "1" on the button. Wording is the owner's: "Questions about a product, an order, payment or
+delivery? Message us." everywhere (translated on /es /fr /de /it), and "Need help paying with
+Bitcoin, Cash App or other modes? We'll walk you through it." on /checkout and the payment page. It shows 25
+seconds into the visit or halfway down a product page; once a visit; X keeps it away 3 days; never
+for a browser that has chatted. It never opens the chat by itself and invents no agent or
+"typing…". It waits while any `role="dialog"` is open (popups, cart, search) and 10 s after, and
+until a minute in when the promotion, restock or exit popup already had the visit
+(`popupSlotOwner`). The other way round, `chatInTheWay()` in popup-slot.ts keeps the restock and
+exit popups off the card, off an open chat window, and for 20 s after the card closes.
+**The payment page** (outside the storefront layout) mounts the chat itself, with the card after
+two minutes and only for a NEW order with no payment detected.
+
 **The in-house chat below is not mounted any more.** At the owner's direction the storefront layout renders
 [components/chat/telegram-widget.tsx](components/chat/telegram-widget.tsx) (bottom right, links
 `https://t.me/mrsanabolics`) and [components/chat/whatsapp-widget.tsx](components/chat/whatsapp-widget.tsx)

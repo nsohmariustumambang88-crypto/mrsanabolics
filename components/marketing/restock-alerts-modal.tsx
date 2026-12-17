@@ -6,7 +6,7 @@ import { X, Tag } from 'lucide-react';
 import { useSubscribe } from './use-subscribe';
 import { CONSENT } from '@/lib/marketing/consent';
 import { BullMark } from '@/components/brand/bull-mark';
-import { claimPopupSlot } from './popup-slot';
+import { chatInTheWay, claimPopupSlot } from './popup-slot';
 import { cn } from '@/lib/utils';
 
 /*
@@ -80,9 +80,12 @@ function visitStart(): number {
   return now;
 }
 
-/** The cart, search, the menu or another popup is open: wait rather than stack on it. */
+/**
+ * The cart, search, the menu or another popup is open, or the live chat is in the way (its
+ * message card or window, popup-slot.ts): wait rather than stack on it.
+ */
 function overlayOpen(): boolean {
-  return document.querySelector('[role="dialog"], [role="alertdialog"]') !== null;
+  return document.querySelector('[role="dialog"], [role="alertdialog"]') !== null || chatInTheWay();
 }
 
 export function RestockAlertsModal() {
