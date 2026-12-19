@@ -65,7 +65,7 @@ Steroids taken from outside the body suppress the body's own production. The End
 
 NIDA says they are sometimes used to treat delayed puberty and muscle loss due to disease, and low testosterone in men with an associated medical condition. They "can also improve feelings of well-being and increase bone strength", NIDA adds, "but are not approved for these purposes".[^1]
 
-In the United States, the DEA says, only a small number are approved for human or animal use. It names testosterone and several of its esters, methyltestosterone, [nandrolone decanoate](/blog/nandrolone-decanoate-deca-npp-guide) and oxandrolone as the main ones prescribed. The approved uses it lists include testosterone deficiency, delayed puberty, anaemia, breast cancer and AIDS-related tissue wasting. Three more, [trenbolone](/blog/trenbolone-acetate-enanthate-parabolan-guide), boldenone and mibolerone, are used only in veterinary medicine.[^2]
+In the United States, the DEA says, only a small number are approved for human or animal use. It names testosterone and [several of its esters](/blog/testosterone-cypionate-vs-enanthate-vs-propionate), methyltestosterone, [nandrolone decanoate](/blog/nandrolone-decanoate-deca-npp-guide) and [oxandrolone](/blog/anavar-oxandrolone-guide) as the main ones prescribed. The approved uses it lists include testosterone deficiency, delayed puberty, anaemia, breast cancer and AIDS-related tissue wasting. Three more, [trenbolone](/blog/trenbolone-acetate-enanthate-parabolan-guide), [boldenone](/blog/boldenone-undecylenate-equipoise-guide) and mibolerone, are used only in veterinary medicine.[^2]
 
 A drug label shows how narrow an approval is. The US label for testosterone enanthate injection covers replacement therapy where the body's own testosterone is deficient or absent (primary hypogonadism and hypogonadotropic hypogonadism), stimulating puberty "in carefully selected males with clearly delayed puberty", and secondary use in some women with advanced, inoperable breast cancer that has spread to the bone. It states that safety and efficacy "in men with age-related hypogonadism have not been established".[^9]
 
@@ -105,6 +105,14 @@ The DEA says the adverse effects depend on the user's age and sex, the steroid u
 NIDA warns that misuse "can lead to early heart attacks, strokes, liver tumors, kidney failure, and psychiatric problems", and that the doses people take when misusing steroids "can be 10 to 100 times higher than the doses used to treat medical conditions".[^1] The studies behind these warnings, including the heart and fertility research, are in [the health risks of anabolic steroids](/blog/anabolic-steroid-health-risks).
 
 ## Further reading
+
+Our guides to individual steroids compare every listing we stock, with the photograph, strength and price of each:
+
+- **Testosterone:** [testosterone enanthate](/blog/testosterone-enanthate-for-sale-buying-guide), and [cypionate, enanthate and propionate compared](/blog/testosterone-cypionate-vs-enanthate-vs-propionate)
+- **Other injectables:** [nandrolone (Deca and NPP)](/blog/nandrolone-decanoate-deca-npp-guide), [trenbolone](/blog/trenbolone-acetate-enanthate-parabolan-guide), [boldenone](/blog/boldenone-undecylenate-equipoise-guide) and [Primobolan](/blog/primobolan-methenolone-acetate-enanthate-guide)
+- **Tablets:** [Anavar](/blog/anavar-oxandrolone-guide), [Winstrol](/blog/winstrol-stanozolol-tablets-injectable-guide), [Turinabol](/blog/turinabol-oral-turinabol-guide) and [Anadrol](/blog/anadrol-oxymetholone-guide)
+
+The full range is in our [injectable steroids](/shop/injectables) and [oral steroids](/shop/orals) categories.
 
 What is inside a product sold outside a pharmacy is a separate question, covered here:
 

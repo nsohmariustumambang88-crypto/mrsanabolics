@@ -190,14 +190,15 @@ export const articles: JournalArticle[] = [
   {
     slug: 'hplc-mass-spectrometry-lab-testing-explained',
     title: 'What lab tests can and cannot prove: HPLC, mass spectrometry and certificates',
-    metaTitle: 'HPLC vs Mass Spectrometry: What Lab Tests Can Prove',
+    metaTitle: 'HPLC and Mass Spectrometry Testing: What Each Proves',
     excerpt:
       'Identity, assay and purity are different questions. What HPLC and mass spectrometry each measure, and why “lab tested” can mean almost nothing.',
     metaDescription:
-      'A plain-English guide to HPLC and mass spectrometry: what each test proves, why HPLC alone cannot confirm identity, and how to judge a “lab tested” claim.',
+      'HPLC testing measures how much; mass spectrometry identifies what. A plain-English guide to HPLC, mass spectrometry and HPLC-MS, and to “lab tested” claims.',
     category: 'Testing',
     author: BYLINE,
     date: PUBLISHED,
+    updated: '2026-12-19',
     image: pexels(10514991),
     imageAlt:
       'A laboratory autosampler, its robotic arm poised over a circular tray of blue-capped sample vials.',
@@ -217,6 +218,11 @@ export const articles: JournalArticle[] = [
         question: 'What does “not detected” mean on a lab report?',
         answer:
           'That the substance was not found above that method’s detection limit. It does not mean the substance is absent.',
+      },
+      {
+        question: 'What is HPLC-MS (LC-MS) testing?',
+        answer:
+          'Liquid chromatography coupled to a mass spectrometer. The chromatograph separates the compounds in a sample and the mass spectrometer identifies each one as it emerges. ICH Q6A names HPLC/MS among the combinations generally acceptable for identification.',
       },
     ],
     sources: [
@@ -973,7 +979,7 @@ export const articles: JournalArticle[] = [
     category: 'Health',
     author: BYLINE,
     date: '2026-10-05',
-    updated: '2026-10-30',
+    updated: '2026-12-19',
     image: pexels(8533016),
     imageAlt:
       'A laboratory bench with a clipboard of printed notes and diagrams, a glass flask in front and a microscope to one side.',
@@ -1108,7 +1114,7 @@ export const articles: JournalArticle[] = [
     category: 'Verification',
     author: BYLINE,
     date: '2026-10-20',
-    updated: '2026-12-14',
+    updated: '2026-12-19',
     image: pexels(9259963),
     imageAlt:
       'A row of clear glass vials with silver crimp caps standing in the round tray of a laboratory sample changer.',
@@ -1117,7 +1123,7 @@ export const articles: JournalArticle[] = [
       {
         question: 'How much does testosterone enanthate cost?',
         answer:
-          'Across the 24 listings compared in this guide, a pack costs $55.00 to $75.00 (prices on 19 October 2026). Packs differ in strength and fill, so compare price per 100 mg: from about $1.38 to $2.80 where the label shows both.',
+          'Across the 24 listings compared in this guide, a pack costs $50.00 to $70.00 (prices on 19 December 2026). Packs differ in strength and fill, so compare price per 100 mg: from $1.25 to $2.60 where the label shows both.',
       },
       {
         question: 'What strengths does testosterone enanthate come in?',
@@ -1188,7 +1194,7 @@ export const articles: JournalArticle[] = [
     category: 'Verification',
     author: BYLINE,
     date: '2026-11-10',
-    updated: '2026-12-14',
+    updated: '2026-12-19',
     image: pexels(10514991),
     imageAlt:
       'A laboratory autosampler, its robotic arm poised over a circular tray of blue-capped sample vials.',
@@ -1212,7 +1218,7 @@ export const articles: JournalArticle[] = [
       {
         question: 'How much does nandrolone decanoate cost?',
         answer:
-          'Across the 22 nandrolone listings in this guide a vial costs $55.00 to $75.00 (prices on 10 November 2026). Decanoate listings are labelled at 200 to 500 mg and NPP listings at 100 mg per mL, so compare price per milligram rather than per vial.',
+          'Across the 22 nandrolone listings in this guide a vial costs $50.00 to $70.00 (prices on 19 December 2026). Decanoate listings are labelled at 200 to 500 mg and NPP listings at 100 mg per mL, so compare price per milligram rather than per vial.',
       },
       {
         question: 'Is nandrolone banned in sport?',
@@ -1283,7 +1289,7 @@ export const articles: JournalArticle[] = [
     category: 'Verification',
     author: BYLINE,
     date: '2026-11-10',
-    updated: '2026-12-14',
+    updated: '2026-12-19',
     image: pexels(2253557),
     imageAlt: 'Two white Charolais cattle in a green pasture, each with a numbered plastic tag in its ear.',
     imageCredit: credit('Mark Stebnicki'),
@@ -1306,7 +1312,7 @@ export const articles: JournalArticle[] = [
       {
         question: 'How much does trenbolone cost?',
         answer:
-          'Across the 10 trenbolone listings in this guide, prices run from $75.00 to $109.99 (prices on 10 November 2026). Strengths run from 75 to 200 mg per mL, and packs hold different volumes, so compare price per milligram rather than per pack.',
+          'Across the 10 trenbolone listings in this guide, prices run from $70.00 to $104.99 (prices on 19 December 2026). Strengths run from 75 to 200 mg per mL, and packs hold different volumes, so compare price per milligram rather than per pack.',
       },
       {
         question: 'Is MTren the same as trenbolone?',
@@ -1918,6 +1924,158 @@ export const articles: JournalArticle[] = [
         publisher: 'BMC Public Health (Magnolini R et al.)',
         year: '2022',
         url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9288681/',
+      },
+    ],
+  },
+  {
+    slug: 'bpc-157-peptides-fda-hhs-wada-2026',
+    title: 'BPC-157, TB-500 and other peptides: what the FDA, HHS and WADA decided in 2026',
+    metaTitle: 'BPC-157 and Peptides: FDA, HHS and WADA in 2026',
+    excerpt:
+      'BPC-157, TB-500, MOTS-c, CJC-1295, ipamorelin and MK-677: what the FDA, HHS and WADA decided about each peptide in 2026, from their own documents.',
+    metaDescription:
+      'What changed for BPC-157, TB-500, MOTS-c, CJC-1295, ipamorelin and MK-677 in 2026: the FDA list, the HHS policy, the proposed rule and the 2027 WADA List.',
+    category: 'Health',
+    author: BYLINE,
+    date: '2026-12-19',
+    image: pexels(10514991),
+    imageAlt: 'A laboratory autosampler, its robotic arm poised over a circular tray of blue-capped sample vials.',
+    imageCredit: credit('Yuri Shkoda'),
+    faqs: [
+      {
+        question: 'Is BPC-157 FDA-approved?',
+        answer:
+          'No. In April 2026 it left the FDA list of compounding substances that may present significant safety risks, and in October 2026 HHS said it would not act against licensed US pharmacies compounding it for individual patients under ten conditions. Compounded drugs are not FDA-approved.',
+      },
+      {
+        question: 'Which peptides does the HHS policy cover?',
+        answer:
+          'Six: BPC-157, epitalon, KPV, MOTS-c, semax and TB-500, each for set routes of administration, and only when compounded by a state-licensed pharmacy, federal facility or licensed physician for an individual patient.',
+      },
+      {
+        question: 'What did the FDA propose for CJC-1295, ipamorelin and MK-677?',
+        answer:
+          'In December 2026 it proposed not including them on the list of substances US pharmacies may compound, together with AOD-9604, kisspeptin-10, thymosin alpha-1 and enclomiphene. Comments close on 16 February 2027.',
+      },
+      {
+        question: 'Are peptides banned in sport?',
+        answer:
+          'On the 2027 WADA Prohibited List, in force from 1 January 2027, peptides in general are named in the S0 class, which is prohibited at all times. USADA lists BPC-157 under S0, and TB-500, ipamorelin and MK-677 under S2.',
+      },
+    ],
+    sources: [
+      {
+        title: 'Certain bulk drug substances for use in compounding that may present significant safety risks',
+        publisher: 'US Food and Drug Administration',
+        year: '2026',
+        url: 'https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks',
+      },
+      {
+        title: 'HHS Enforcement Discretion Policy Regarding 503A Compounding Using Certain Peptide Bulk Drug Substances',
+        publisher: 'US Department of Health and Human Services',
+        year: '2026',
+        url: 'https://www.hhs.gov/sites/default/files/hhs-503a-peptide-enforcement-discretion-policy-appendix-b.pdf',
+      },
+      {
+        title: 'Enforcement Discretion Policy Regarding 503A Compounding Using Certain Peptide Bulk Drug Substances (91 FR 68526)',
+        publisher: 'Federal Register',
+        year: '2026',
+        url: 'https://www.federalregister.gov/documents/2026/10/30/2026-22192/enforcement-discretion-policy-regarding-503a-compounding-using-certain-peptide-bulk-drug-substances',
+      },
+      {
+        title:
+          'Amendments to the Final Rule Regarding the List of Bulk Drug Substances That Can Be Used To Compound Drug Products in Accordance With Section 503A (proposed rule, 91 FR 82916)',
+        publisher: 'Federal Register',
+        year: '2026',
+        url: 'https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound',
+      },
+      {
+        title: 'Athlete advisory: 2027 Prohibited List',
+        publisher: 'US Anti-Doping Agency (USADA)',
+        year: '2026',
+        url: 'https://www.usada.org/spirit-of-sport/athlete-advisory-2027-prohibited-list/',
+      },
+      {
+        title: 'Bulk drug substances used in compounding under section 503A of the FD&C Act',
+        publisher: 'US Food and Drug Administration',
+        year: '2026',
+        url: 'https://www.fda.gov/drugs/human-drug-compounding/bulk-drug-substances-used-compounding-under-section-503a-fdc-act',
+      },
+      {
+        title: 'TGA testing finds unapproved peptides do not contain what their labels claim',
+        publisher: 'Therapeutic Goods Administration (Australia)',
+        year: '2026',
+        url: 'https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/tga-testing-finds-unapproved-peptides-do-not-contain-what-their-labels-claim-0',
+      },
+      {
+        title: 'Concerns regarding the public health risks associated with unapproved peptide products',
+        publisher: 'Therapeutic Goods Administration and Chief Medical Officer (Australia)',
+        year: '2026',
+        url: 'https://www.tga.gov.au/news/media-releases/concerns-regarding-public-health-risks-associated-unapproved-peptide-products',
+      },
+    ],
+  },
+  {
+    slug: 'testosterone-therapy-fda-label-changes-2026',
+    title: 'Testosterone therapy in 2026: what the FDA changed, from the boxed warning to age-related low testosterone',
+    metaTitle: 'Testosterone Therapy in 2026: What the FDA Changed',
+    excerpt:
+      'Heart-risk wording taken out of the boxed warning, a blood pressure warning added, a possible low-libido use and the June 2026 label requests, from the FDA and HHS.',
+    metaDescription:
+      'TRAVERSE, the 2025 boxed warning change, blood pressure warnings, the low-libido invitation and the June 2026 label requests, from the FDA and HHS themselves.',
+    category: 'Health',
+    author: BYLINE,
+    date: '2026-12-19',
+    image: pexels(28585011),
+    imageAlt: 'Grey ECG lead cables with coloured electrode clips lying across a printed 12-lead electrocardiogram trace.',
+    imageCredit: credit('Marta Branco'),
+    faqs: [
+      {
+        question: 'Did the FDA remove the heart warning from testosterone?',
+        answer:
+          'In February 2025 the FDA told makers to remove the boxed-warning language on increased cardiovascular risk, after the TRAVERSE trial, and to add the trial results to every label. It also required a warning about raised blood pressure.',
+      },
+      {
+        question: 'What did the TRAVERSE trial find?',
+        answer:
+          'In 5,246 men aged 45 to 80 with heart disease or a high risk of it, heart attack, stroke or cardiovascular death occurred in 7.0% on testosterone gel and 7.3% on placebo. Atrial fibrillation, acute kidney injury and pulmonary embolism were more common with testosterone.',
+      },
+      {
+        question: 'Is testosterone now approved for age-related low testosterone?',
+        answer:
+          'In June 2026 HHS announced that the FDA is asking makers to remove the limitation of use for age-related hypogonadism from their labels. That is a requested label update, made product by product by the makers.',
+      },
+    ],
+    sources: [
+      {
+        title: 'FDA issues class-wide labeling changes for testosterone products',
+        publisher: 'US Food and Drug Administration',
+        year: '2025',
+        url: 'https://www.fda.gov/drugs/drug-alerts-and-statements/fda-issues-class-wide-labeling-changes-testosterone-products',
+      },
+      {
+        title: 'Cardiovascular Safety of Testosterone-Replacement Therapy (TRAVERSE)',
+        publisher: 'New England Journal of Medicine (Lincoff AM et al.)',
+        year: '2023',
+        url: 'https://doi.org/10.1056/NEJMoa2215025',
+      },
+      {
+        title: 'FDA Expert Panel on Testosterone Replacement Therapy for Men, 12/10/2025',
+        publisher: 'US Food and Drug Administration',
+        year: '2025',
+        url: 'https://www.fda.gov/patients/fda-expert-panels/fda-expert-panel-testosterone-replacement-therapy-men-12102025',
+      },
+      {
+        title: 'FDA takes step forward on testosterone therapy for men',
+        publisher: 'US Food and Drug Administration',
+        year: '2026',
+        url: 'https://www.fda.gov/news-events/press-announcements/fda-takes-step-forward-testosterone-therapy-men',
+      },
+      {
+        title: 'HHS Announces Requested Updates to Testosterone Therapy Product Labels',
+        publisher: 'US Department of Health and Human Services',
+        year: '2026',
+        url: 'https://www.hhs.gov/press-room/fda-requests-updates-testosterone-therapy-labeling.html',
       },
     ],
   },

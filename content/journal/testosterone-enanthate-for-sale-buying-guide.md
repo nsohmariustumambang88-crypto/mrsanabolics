@@ -13,38 +13,38 @@ In the United States it is an approved prescription medicine. The generic label 
 
 ## Every listing we stock, compared
 
-Our testosterone enanthate page lists 29 products. The table below compares the 24 that are testosterone enanthate on its own, from 22 manufacturers. Of the other five, two are blends (explained under the table) and three are listings whose strength we could not confirm from the label in the photograph. Each of the 24 is labelled at 250, 300 or 400 mg per mL, and prices run from $55.00 to $75.00 a pack. None of them is the US licensed product described above, which is 200 mg per mL.[^1]
+Our testosterone enanthate page lists 27 products. The table below compares the 24 that are testosterone enanthate on its own, from 22 manufacturers. The other three are listings whose strength we could not confirm from the label in the photograph. Each of the 24 is labelled at 250, 300 or 400 mg per mL, and prices run from $50.00 to $70.00 a pack. None of them is the US licensed product described above, which is 200 mg per mL.[^1]
 
 Two manufacturers list it at two strengths: [Ultima Pharma](/brands/ultima-pharma) and [Nakon Medical](/brands/nakon-medical) each have a 250 and a 400. [Pharmaqo](/brands/pharmaqo) and Pharmaqo US are filed as separate manufacturers, with a 300 mg per mL listing each.
 
-Prices below are exactly as listed on 19 October 2026. The product page is always the current price. The pack column is what the label in our listing photograph shows. The last column divides the price by the total milligrams in the pack, at the labelled strength, where the photograph shows both the strength and the fill.
+Prices below are exactly as listed on 19 December 2026. The product page is always the current price. The pack column is what the label in our listing photograph shows. The last column divides the price by the total milligrams in the pack, at the labelled strength, where the photograph shows both the strength and the fill.
 
 | Product | Manufacturer | Strength | Pack shown on label | Price | Per 100 mg |
 |---|---|---|---|---|---|
-| [Testo E 250 mg](/product/testo-e-250-mg-aburaihan) | Aburaihan | 250 mg/mL | 10 × 1 mL ampoules | $55.00 | $2.20 |
-| [Testomed E 250](/product/testomed-e-250-deus-medical) | Deus Medical | 250 mg/mL | 10 × 1 mL ampoules | $55.00 | $2.20 |
-| [Testos 250](/product/testos-250-driada-medical) | Driada Medical | 250 mg/mL | Ampoules, count not shown | $55.00 | n/a |
-| [Ena Test 250](/product/ena-test-250-omega-lab) | Omega Lab | 250 mg/mL | 10 mL vial | $60.00 | $2.40 |
-| [Testobol E 250](/product/testobol-e-250-aslan-pharma) | Aslan Pharma | 250 mg/mL | 10 mL vial | $60.00 | $2.40 |
-| [Testosterone Enanthate 250 mg](/product/testosterone-enanthate-250-mg-gomeisa-labs) | Gomeisa Labs | 250 mg/mL | 10 × 1 mL ampoules | $60.00 | $2.40 |
-| [Enantat 250](/product/enantat-250-dragon-pharma) | Dragon Pharma | 250 mg/mL | 10 mL vial | $65.00 | $2.60 |
-| [Enantat 250](/product/enantat-250-hutech-labs) | Hutech Labs | 250 mg/mL | 10 mL vial | $65.00 | $2.60 |
-| [Testabol 250](/product/testabol-250-british-dragon) | British Dragon | 250 mg/mL | 10 mL vial | $65.00 | $2.60 |
-| [Testosterone Enanthate 250](/product/testosterone-enanthate-250-hilma-biocare) | Hilma Biocare | 250 mg/mL | 10 mL vial | $65.00 | $2.60 |
-| [Testoxyl E 250](/product/testoxyl-e-250-kalpa-pharmaceuticals) | Kalpa Pharmaceuticals | 250 mg/mL | 10 mL vial | $65.00 | $2.60 |
-| [Enan 250](/product/enan-250-ultima-pharma) | Ultima Pharma | 250 mg/mL | 10 mL vial | $70.00 | $2.80 |
-| [Test-E 250](/product/test-e-250-nakon-medical) | Nakon Medical | 250 mg/mL | 10 mL vial | $70.00 | $2.80 |
-| [Testosterone E 300](/product/testosterone-e-300-saxon-pharmaceuticals) | Saxon Pharmaceuticals | 300 mg/mL | Vial, fill not shown | $55.00 | n/a |
-| [Test E 300](/product/test-e-300-beligas-pharmaceuticals) | Beligas Pharmaceuticals | 300 mg/mL | 10 mL vial | $60.00 | $2.00 |
-| [Testosterone E 300](/product/testosterone-e-300-pharmaqo-us) | Pharmaqo US | 300 mg/mL | 10 mL vial | $65.00 | $2.17 |
-| [TestoPlex E 300](/product/testoplex-e-300-xt-labs) | XT Labs | 300 mg/mL | 10 mL vial | $70.00 | $2.33 |
-| [Testosterone Enanthate 300](/product/testosterone-enanthate-300-hemi-pharma) | Hemi Pharma | 300 mg/mL | Vial, fill not shown | $70.00 | n/a |
-| [TE 300](/product/te-300-intex-pharma) | Intex Pharma | 300 mg/mL | 10 mL vial | $75.00 | $2.50 |
-| [TestErow 300](/product/testerow-300-crowx-labs) | Crowx Labs | 300 mg/mL | 10 mL vial | $75.00 | $2.50 |
-| [Testosterone E 300](/product/testosterone-e-300-pharmaqo) | Pharmaqo | 300 mg/mL | 10 mL vial | $75.00 | $2.50 |
-| [Enan 400](/product/enan-400-ultima-pharma) | Ultima Pharma | 400 mg/mL | 10 mL vial | $55.00 | $1.38 |
-| [Test-E 400](/product/test-e-400-nakon-medical) | Nakon Medical | 400 mg/mL | 10 mL vial | $60.00 | $1.50 |
-| [Super Test E 400](/product/super-test-e-400-ryzen-pharmaceuticals) | Ryzen Pharmaceuticals | 400 mg/mL | 10 mL vial | $75.00 | $1.88 |
+| [Testo E 250 mg](/product/testo-e-250-mg-aburaihan) | Aburaihan | 250 mg/mL | 10 × 1 mL ampoules | $50.00 | $2.00 |
+| [Testomed E 250](/product/testomed-e-250-deus-medical) | Deus Medical | 250 mg/mL | 10 × 1 mL ampoules | $50.00 | $2.00 |
+| [Testos 250](/product/testos-250-driada-medical) | Driada Medical | 250 mg/mL | Ampoules, count not shown | $50.00 | n/a |
+| [Ena Test 250](/product/ena-test-250-omega-lab) | Omega Lab | 250 mg/mL | 10 mL vial | $55.00 | $2.20 |
+| [Testobol E 250](/product/testobol-e-250-aslan-pharma) | Aslan Pharma | 250 mg/mL | 10 mL vial | $55.00 | $2.20 |
+| [Testosterone Enanthate 250 mg](/product/testosterone-enanthate-250-mg-gomeisa-labs) | Gomeisa Labs | 250 mg/mL | 10 × 1 mL ampoules | $55.00 | $2.20 |
+| [Enantat 250](/product/enantat-250-dragon-pharma) | Dragon Pharma | 250 mg/mL | 10 mL vial | $60.00 | $2.40 |
+| [Enantat 250](/product/enantat-250-hutech-labs) | Hutech Labs | 250 mg/mL | 10 mL vial | $60.00 | $2.40 |
+| [Testabol 250](/product/testabol-250-british-dragon) | British Dragon | 250 mg/mL | 10 mL vial | $60.00 | $2.40 |
+| [Testosterone Enanthate 250](/product/testosterone-enanthate-250-hilma-biocare) | Hilma Biocare | 250 mg/mL | 10 mL vial | $60.00 | $2.40 |
+| [Testoxyl E 250](/product/testoxyl-e-250-kalpa-pharmaceuticals) | Kalpa Pharmaceuticals | 250 mg/mL | 10 mL vial | $60.00 | $2.40 |
+| [Enan 250](/product/enan-250-ultima-pharma) | Ultima Pharma | 250 mg/mL | 10 mL vial | $65.00 | $2.60 |
+| [Test-E 250](/product/test-e-250-nakon-medical) | Nakon Medical | 250 mg/mL | 10 mL vial | $65.00 | $2.60 |
+| [Testosterone E 300](/product/testosterone-e-300-saxon-pharmaceuticals) | Saxon Pharmaceuticals | 300 mg/mL | Vial, fill not shown | $50.00 | n/a |
+| [Test E 300](/product/test-e-300-beligas-pharmaceuticals) | Beligas Pharmaceuticals | 300 mg/mL | 10 mL vial | $55.00 | $1.83 |
+| [Testosterone E 300](/product/testosterone-e-300-pharmaqo-us) | Pharmaqo US | 300 mg/mL | 10 mL vial | $60.00 | $2.00 |
+| [TestoPlex E 300](/product/testoplex-e-300-xt-labs) | XT Labs | 300 mg/mL | 10 mL vial | $65.00 | $2.17 |
+| [Testosterone Enanthate 300](/product/testosterone-enanthate-300-hemi-pharma) | Hemi Pharma | 300 mg/mL | Vial, fill not shown | $65.00 | n/a |
+| [TE 300](/product/te-300-intex-pharma) | Intex Pharma | 300 mg/mL | 10 mL vial | $70.00 | $2.33 |
+| [TestErow 300](/product/testerow-300-crowx-labs) | Crowx Labs | 300 mg/mL | 10 mL vial | $70.00 | $2.33 |
+| [Testosterone E 300](/product/testosterone-e-300-pharmaqo) | Pharmaqo | 300 mg/mL | 10 mL vial | $70.00 | $2.33 |
+| [Enan 400](/product/enan-400-ultima-pharma) | Ultima Pharma | 400 mg/mL | 10 mL vial | $50.00 | $1.25 |
+| [Test-E 400](/product/test-e-400-nakon-medical) | Nakon Medical | 400 mg/mL | 10 mL vial | $55.00 | $1.38 |
+| [Super Test E 400](/product/super-test-e-400-ryzen-pharmaceuticals) | Ryzen Pharmaceuticals | 400 mg/mL | 10 mL vial | $70.00 | $1.75 |
 
 Two products once filed with these are not testosterone enanthate alone: [Multi Ester Test 400](/product/multi-ester-test-400-pharmaqo-us) is labelled "Testosterone Blend", and [RIP 400](/product/rip-400-intex-pharma) is labelled "Rip Mix". They are left out of the table because they are different products, not cheaper versions of the same one, and both are now filed with the blends. Mixed testosterone esters have their own page, [testosterone blends](/shop/injectables/testosterone-blends).
 
@@ -52,7 +52,7 @@ Two products once filed with these are not testosterone enanthate alone: [Multi 
 
 ### Price per milligram, not price per pack
 
-Two packs at the same price can hold very different amounts. Enan 400 from Ultima Pharma is a 10 mL vial at 400 mg per mL: 4,000 mg for $55.00, or about $1.38 per 100 mg. Testomed E 250 from Deus Medical is ten 1 mL ampoules at 250 mg each: 2,500 mg for the same $55.00, or $2.20 per 100 mg. To compare any two listings, multiply the strength by the fill, then divide the price by the result.
+Two packs at the same price can hold very different amounts. Enan 400 from Ultima Pharma is a 10 mL vial at 400 mg per mL: 4,000 mg for $50.00, or $1.25 per 100 mg. Testomed E 250 from Deus Medical is ten 1 mL ampoules at 250 mg each: 2,500 mg for the same $50.00, or $2.00 per 100 mg. To compare any two listings, multiply the strength by the fill, then divide the price by the result.
 
 ### The label should name one compound, one strength, one fill
 

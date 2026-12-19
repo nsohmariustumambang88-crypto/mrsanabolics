@@ -42,43 +42,43 @@ These warnings describe the licensed medicine used under supervision. What is kn
 
 ## Every nandrolone listing we stock, compared
 
-Our [nandrolone page](/shop/injectables/nandrolone) lists 22 products from 13 manufacturers. Seventeen are nandrolone decanoate. Five are named as NPP or phenylpropionate (NPP, "PP", "Nanphenylos"), and all five are labelled at 100 mg per mL. Prices run from $55.00 to $75.00 a vial.
+Our [nandrolone page](/shop/injectables/nandrolone) lists 22 products from 13 manufacturers. Seventeen are nandrolone decanoate. Five are named as NPP or phenylpropionate (NPP, "PP", "Nanphenylos"), and all five are labelled at 100 mg per mL. Prices run from $50.00 to $70.00 a vial.
 
 None of these is the licensed Deca-Durabolin described above. Two listings use the name "Deca Durabolin", but they are made by Ryzen Pharmaceuticals and Gomeisa Labs, not by Organon. Every decanoate listing is labelled at 200 mg or more; the licensed product in the Irish product information is 100 mg per mL.[^1]
 
-Prices below are as listed on 10 November 2026; the product page always shows the current price. The strength is as stated in our listing.
+Prices below are as listed on 19 December 2026; the product page always shows the current price. The strength is as stated in our listing.
 
 ### Nandrolone decanoate
 
 | Product | Manufacturer | Strength | Price |
 |---|---|---|---|
-| [Deca Durabolin 200](/product/deca-durabolin-200-ryzen-pharmaceuticals) | Ryzen Pharmaceuticals | 200 mg/mL | $55.00 |
-| [Nandecos 200](/product/nandecos-200-driada-medical) | Driada Medical | 200 mg/mL | $60.00 |
-| [Deca Durabolin 200 mg](/product/deca-durabolin-200-mg-gomeisa-labs) | Gomeisa Labs | 200 mg | $65.00 |
-| [Decabold 200](/product/decabold-200-omega-lab) | Omega Lab | 200 mg/mL | $75.00 |
-| [Deca 250](/product/deca-250-ultima-pharma) | Ultima Pharma | 250 mg/mL | $55.00 |
-| [Deca 250](/product/deca-250-nakon-medical) | Nakon Medical | 250 mg/mL | $60.00 |
-| [Decamed 250](/product/decamed-250-deus-medical) | Deus Medical | 250 mg/mL | $70.00 |
-| [Deca 300](/product/deca-300-hemi-pharma) | Hemi Pharma | 300 mg/mL | $55.00 |
-| [Deca 300](/product/deca-300-beligas-pharmaceuticals) | Beligas Pharmaceuticals | 300 mg/mL | $65.00 |
-| [Decabold 300](/product/decabold-300-omega-lab) | Omega Lab | 300 mg/mL | $65.00 |
-| [ND 300](/product/nd-300-intex-pharma) | Intex Pharma | 300 mg/mL | $65.00 |
-| [Decabull 300](/product/decabull-300-bull-pharma) | Bull Pharma | 300 mg/mL | $70.00 |
-| [DecaPlex 300](/product/decaplex-300-xt-labs) | XT Labs | 300 mg/mL | $70.00 |
-| [Deca 300](/product/deca-300-hutech-labs) | Hutech Labs | 300 mg/mL | $75.00 |
-| [Deca 500](/product/deca-500-nakon-medical) | Nakon Medical | 500 mg/mL | $55.00 |
-| [Deca 500](/product/deca-500-ultima-pharma) | Ultima Pharma | 500 mg/mL | $55.00 |
-| [Deca 500](/product/deca-500-beligas-pharmaceuticals) | Beligas Pharmaceuticals | 500 mg/mL | $60.00 |
+| [Deca Durabolin 200](/product/deca-durabolin-200-ryzen-pharmaceuticals) | Ryzen Pharmaceuticals | 200 mg/mL | $50.00 |
+| [Nandecos 200](/product/nandecos-200-driada-medical) | Driada Medical | 200 mg/mL | $55.00 |
+| [Deca Durabolin 200 mg](/product/deca-durabolin-200-mg-gomeisa-labs) | Gomeisa Labs | 200 mg | $60.00 |
+| [Decabold 200](/product/decabold-200-omega-lab) | Omega Lab | 200 mg/mL | $70.00 |
+| [Deca 250](/product/deca-250-ultima-pharma) | Ultima Pharma | 250 mg/mL | $50.00 |
+| [Deca 250](/product/deca-250-nakon-medical) | Nakon Medical | 250 mg/mL | $55.00 |
+| [Decamed 250](/product/decamed-250-deus-medical) | Deus Medical | 250 mg/mL | $65.00 |
+| [Deca 300](/product/deca-300-hemi-pharma) | Hemi Pharma | 300 mg/mL | $50.00 |
+| [Deca 300](/product/deca-300-beligas-pharmaceuticals) | Beligas Pharmaceuticals | 300 mg/mL | $60.00 |
+| [Decabold 300](/product/decabold-300-omega-lab) | Omega Lab | 300 mg/mL | $60.00 |
+| [ND 300](/product/nd-300-intex-pharma) | Intex Pharma | 300 mg/mL | $60.00 |
+| [Decabull 300](/product/decabull-300-bull-pharma) | Bull Pharma | 300 mg/mL | $65.00 |
+| [DecaPlex 300](/product/decaplex-300-xt-labs) | XT Labs | 300 mg/mL | $65.00 |
+| [Deca 300](/product/deca-300-hutech-labs) | Hutech Labs | 300 mg/mL | $70.00 |
+| [Deca 500](/product/deca-500-nakon-medical) | Nakon Medical | 500 mg/mL | $50.00 |
+| [Deca 500](/product/deca-500-ultima-pharma) | Ultima Pharma | 500 mg/mL | $50.00 |
+| [Deca 500](/product/deca-500-beligas-pharmaceuticals) | Beligas Pharmaceuticals | 500 mg/mL | $55.00 |
 
 ### Nandrolone phenylpropionate (NPP)
 
 | Product | Manufacturer | Strength | Price |
 |---|---|---|---|
-| [Decamed PP 100](/product/decamed-pp-100-deus-medical) | Deus Medical | 100 mg/mL | $55.00 |
-| [NPP 100](/product/npp-100-intex-pharma) | Intex Pharma | 100 mg/mL | $70.00 |
-| [Nanphenylos 100](/product/nanphenylos-100-driada-medical) | Driada Medical | 100 mg/mL | $75.00 |
-| [Npp 100](/product/npp-100-ryzen-pharmaceuticals) | Ryzen Pharmaceuticals | 100 mg/mL | $75.00 |
-| [Npp 100](/product/npp-100-beligas-pharmaceuticals) | Beligas Pharmaceuticals | 100 mg/mL | $75.00 |
+| [Decamed PP 100](/product/decamed-pp-100-deus-medical) | Deus Medical | 100 mg/mL | $50.00 |
+| [NPP 100](/product/npp-100-intex-pharma) | Intex Pharma | 100 mg/mL | $65.00 |
+| [Nanphenylos 100](/product/nanphenylos-100-driada-medical) | Driada Medical | 100 mg/mL | $70.00 |
+| [Npp 100](/product/npp-100-ryzen-pharmaceuticals) | Ryzen Pharmaceuticals | 100 mg/mL | $70.00 |
+| [Npp 100](/product/npp-100-beligas-pharmaceuticals) | Beligas Pharmaceuticals | 100 mg/mL | $70.00 |
 
 ## How to compare listings honestly
 

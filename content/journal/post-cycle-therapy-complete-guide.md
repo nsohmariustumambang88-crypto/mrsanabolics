@@ -81,6 +81,17 @@ Because hCG does not stimulate the pituitary, the 2020 review warns that "It may
 
 Anastrozole is licensed only for breast cancer in postmenopausal women.[^12] Its label warns of ischaemic cardiovascular events in women with pre-existing ischaemic heart disease, of reduced bone mineral density, and of raised cholesterol.[^12] The 2019 review notes that many men take an aromatase inhibitor alongside steroids to try to prevent breast growth, and that this has not been shown to be effective.[^3]
 
+### What our post-cycle category lists
+
+On 19 December 2026 our [post-cycle category](/shop/post-cycle) listed all four, each on its own page with a photograph of every pack:
+
+- [Clomid (clomiphene)](/shop/post-cycle/clomid-clomiphene): 22 listings, $30.00 to $55.00.
+- [Nolvadex (tamoxifen)](/shop/post-cycle/nolvadex-tamoxifen): 18 listings, $30.00 to $50.00.
+- [hCG](/shop/post-cycle/hcg): 9 listings, $55.00 to $75.00.
+- [Arimidex (anastrozole)](/shop/post-cycle/arimidex-anastrozole): 24 listings, $30.00 to $50.00.
+
+Listing a medicine is not advice to take it, and everything above about the evidence applies to what we sell. Check the active ingredient and the strength on the label in each photograph before you order.
+
 ## What a doctor can do
 
 The most useful step is to tell a doctor what you have taken, because tests show where recovery stands. The *Fertility and Sterility* review calls for a complete endocrine and metabolic assessment.[^8] The 2019 review describes confirming the diagnosis with "an early morning serum testosterone and gonadotropins" and, for men concerned about fertility, semen analysis for "sperm concentration, motility, and morphology".[^3]

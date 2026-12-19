@@ -35,22 +35,22 @@ In the sources above, the only approved trenbolone products are the FDA's cattle
 
 ## Every trenbolone listing we stock, compared
 
-On 10 November 2026 our [trenbolone page](/shop/injectables/trenbolone) listed 12 products from 7 manufacturers. Ten are sold as trenbolone: two acetate, one enanthate, three hexahydrobenzylcarbonate, three mixes of esters, and one whose esters cannot be read in our photograph. They cost $75.00 to $109.99. The other two, both called MTren 5, are a different steroid, covered below.
+On 19 December 2026 our [trenbolone page](/shop/injectables/trenbolone) listed 12 products from 7 manufacturers. Ten are sold as trenbolone: two acetate, one enanthate, three hexahydrobenzylcarbonate, three mixes of esters, and one whose esters cannot be read in our photograph. They cost $70.00 to $104.99. The other two, both called MTren 5, are a different steroid, covered below.
 
-Prices are as listed on 10 November 2026; the product page always shows the current price. The strength is as stated in our listing. The ester is as named on the pack in the listing's photograph.
+Prices are as listed on 19 December 2026; the product page always shows the current price. The strength is as stated in our listing. The ester is as named on the pack in the listing's photograph.
 
 | Product | Manufacturer | Ester named on the pack | Strength | Price |
 |---|---|---|---|---|
-| [Tren 100](/product/tren-100-ultima-pharma) | Ultima Pharma | Acetate | 100 mg/mL | $75.00 |
-| [Tren Ace 100](/product/tren-ace-100-intex-pharma) | Intex Pharma | Acetate | 100 mg/mL | $75.00 |
-| [Tren E 200](/product/tren-e-200-intex-pharma) | Intex Pharma | Enanthate | 200 mg/mL | $95.00 |
-| [ParaPLex 76.5](/product/paraplex-76-5-xt-labs) | XT Labs | Hexahydrobenzylcarbonate | 76.5 mg/mL | $75.00 |
-| [Paramed 76.5](/product/paramed-76-5-deus-medical) | Deus Medical | Hexahydrobenzylcarbonate | 76.5 mg/mL | $80.00 |
-| [Hexos 75](/product/hexos-75-driada-medical-trenbolone) | Driada Medical | Hexahydrobenzylcarbonate | 75 mg/mL | $95.00 |
-| [3-Tren 150](/product/3-tren-150-nakon-medical-trenbolone) | Nakon Medical | Acetate, enanthate and hexahydrobenzylcarbonate, 50 mg each | 150 mg/mL | $80.00 |
-| [3-Trenbomed 150](/product/3-trenbomed-150-deus-medical-trenbolone) | Deus Medical | Acetate, enanthate and hexahydrobenzylcarbonate, 50 mg each | 150 mg/mL | $80.00 |
-| [Tremilad 150](/product/tremilad-150-driada-medical) | Driada Medical | "Mixed trenbolone esters" | 150 mg/mL | $80.00 |
-| [3Trenabull 150](/product/3trenabull-150-bull-pharma-trenbolone) | Bull Pharma | Not legible in our photograph | 150 mg/mL | $109.99 |
+| [Tren 100](/product/tren-100-ultima-pharma) | Ultima Pharma | Acetate | 100 mg/mL | $70.00 |
+| [Tren Ace 100](/product/tren-ace-100-intex-pharma) | Intex Pharma | Acetate | 100 mg/mL | $70.00 |
+| [Tren E 200](/product/tren-e-200-intex-pharma) | Intex Pharma | Enanthate | 200 mg/mL | $90.00 |
+| [ParaPLex 76.5](/product/paraplex-76-5-xt-labs) | XT Labs | Hexahydrobenzylcarbonate | 76.5 mg/mL | $70.00 |
+| [Paramed 76.5](/product/paramed-76-5-deus-medical) | Deus Medical | Hexahydrobenzylcarbonate | 76.5 mg/mL | $75.00 |
+| [Hexos 75](/product/hexos-75-driada-medical-trenbolone) | Driada Medical | Hexahydrobenzylcarbonate | 75 mg/mL | $90.00 |
+| [3-Tren 150](/product/3-tren-150-nakon-medical-trenbolone) | Nakon Medical | Acetate, enanthate and hexahydrobenzylcarbonate, 50 mg each | 150 mg/mL | $75.00 |
+| [3-Trenbomed 150](/product/3-trenbomed-150-deus-medical-trenbolone) | Deus Medical | Acetate, enanthate and hexahydrobenzylcarbonate, 50 mg each | 150 mg/mL | $75.00 |
+| [Tremilad 150](/product/tremilad-150-driada-medical) | Driada Medical | "Mixed trenbolone esters" | 150 mg/mL | $75.00 |
+| [3Trenabull 150](/product/3trenabull-150-bull-pharma-trenbolone) | Bull Pharma | Not legible in our photograph | 150 mg/mL | $104.99 |
 
 Two of the mixes state their contents in full: the Nakon Medical and Deus Medical packs each name 50 mg of every ester. The Driada Medical pack says only "mixed trenbolone esters", and the esters on the Bull Pharma pack cannot be read in our photograph. If you need to know them before you order, ask us.
 
@@ -60,8 +60,8 @@ Blends that combine trenbolone with testosterone or another steroid are on our [
 
 | Product | Manufacturer | Active ingredient on the pack | Strength | Price |
 |---|---|---|---|---|
-| [MTren 5](/product/mtren-5-ultima-pharma) | Ultima Pharma | Metribolone (methyltrienolone) | 5 mg/mL | $85.00 |
-| [MTren 5](/product/mtren-5-nakon-medical) | Nakon Medical | Metribolone (methyltrienolone) | 5 mg/mL | $90.00 |
+| [MTren 5](/product/mtren-5-ultima-pharma) | Ultima Pharma | Metribolone (methyltrienolone) | 5 mg/mL | $80.00 |
+| [MTren 5](/product/mtren-5-nakon-medical) | Nakon Medical | Metribolone (methyltrienolone) | 5 mg/mL | $85.00 |
 
 Metribolone, also called methyltrienolone, is a separate steroid. Its chemical name is trenbolone's with a methyl group added at position 17, 17β-hydroxy-17-methylestra-4,9,11-trien-3-one.[^2] US and UK law each list it as a substance in its own right.[^1][^13] It is left out of the comparison above.
 

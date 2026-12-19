@@ -1,5 +1,10 @@
 "Lab tested" is printed on a great many products, and it can mean almost anything. One test can prove a substance is present. Another can measure how much. A third can do neither while still producing a number that looks authoritative on a certificate. This guide explains what the two workhorse techniques, HPLC and mass spectrometry, actually measure, what each can and cannot establish, and why the difference decides whether a certificate is worth reading.
 
+> **In short**
+> - **HPLC testing** separates a sample and measures how much of each compound it holds. On its own it cannot prove what a compound is.[^4]
+> - **Mass spectrometry testing** identifies a compound from the pattern of its ions.[^3]
+> - **HPLC-MS (LC-MS)** pairs the two, and is generally acceptable for proving identity.[^4]
+
 ## Three different questions
 
 A laboratory examining a product is usually answering some combination of three questions, and they are not interchangeable.
@@ -29,6 +34,8 @@ HPLC alone is weak at **what it is**. A peak appearing at the expected retention
 ## Mass spectrometry: identifying what a compound is
 
 A mass spectrometer turns molecules into charged ions and sorts them by their mass-to-charge ratio (m/z). Many molecules break into characteristic fragments, and the pattern of ions and their proportions is reproducible, which is what allows a compound to be identified.[^3]
+
+### HPLC-MS (LC-MS): the two together
 
 Mass spectrometry is commonly coupled to a chromatograph (LC-MS or GC-MS), so that each separated compound is identified as it emerges.[^3] That pairing is what closes the gap HPLC leaves. ICH Q6A names combinations such as HPLC/MS and GC/MS as generally acceptable for identification.[^4]
 

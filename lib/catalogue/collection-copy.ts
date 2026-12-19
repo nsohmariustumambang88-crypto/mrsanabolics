@@ -32,7 +32,9 @@ export type ArticleSlug =
   | 'turinabol-oral-turinabol-guide'
   | 'anadrol-oxymetholone-guide'
   | 'primobolan-methenolone-acetate-enanthate-guide'
-  | 'boldenone-undecylenate-equipoise-guide';
+  | 'boldenone-undecylenate-equipoise-guide'
+  | 'bpc-157-peptides-fda-hhs-wada-2026'
+  | 'testosterone-therapy-fda-label-changes-2026';
 
 export type CategoryCopy = {
   /** The heading and the start of the <title>: the phrase a person would search. */
@@ -130,12 +132,12 @@ export const CATEGORY_COPY: Record<string, CategoryCopy> = {
 export const GROUP_ARTICLES: Record<string, ArticleSlug[]> = {
   'injectables/nandrolone': ['nandrolone-decanoate-deca-npp-guide'],
   'injectables/trenbolone': ['trenbolone-acetate-enanthate-parabolan-guide'],
-  'injectables/testosterone-enanthate': ['testosterone-enanthate-for-sale-buying-guide', 'testosterone-cypionate-vs-enanthate-vs-propionate'],
-  'injectables/testosterone-cypionate': ['testosterone-cypionate-vs-enanthate-vs-propionate'],
-  'injectables/testosterone-propionate': ['testosterone-cypionate-vs-enanthate-vs-propionate'],
-  'injectables/testosterone-undecanoate': ['testosterone-cypionate-vs-enanthate-vs-propionate'],
-  'injectables/testosterone-base': ['testosterone-cypionate-vs-enanthate-vs-propionate'],
-  'injectables/testosterone-blends': ['testosterone-cypionate-vs-enanthate-vs-propionate'],
+  'injectables/testosterone-enanthate': ['testosterone-enanthate-for-sale-buying-guide', 'testosterone-cypionate-vs-enanthate-vs-propionate', 'testosterone-therapy-fda-label-changes-2026'],
+  'injectables/testosterone-cypionate': ['testosterone-cypionate-vs-enanthate-vs-propionate', 'testosterone-therapy-fda-label-changes-2026'],
+  'injectables/testosterone-propionate': ['testosterone-cypionate-vs-enanthate-vs-propionate', 'testosterone-therapy-fda-label-changes-2026'],
+  'injectables/testosterone-undecanoate': ['testosterone-cypionate-vs-enanthate-vs-propionate', 'testosterone-therapy-fda-label-changes-2026'],
+  'injectables/testosterone-base': ['testosterone-cypionate-vs-enanthate-vs-propionate', 'testosterone-therapy-fda-label-changes-2026'],
+  'injectables/testosterone-blends': ['testosterone-cypionate-vs-enanthate-vs-propionate', 'testosterone-therapy-fda-label-changes-2026'],
   'injectables/winstrol-stanozolol': ['winstrol-stanozolol-tablets-injectable-guide'],
   'orals/winstrol-stanozolol': ['winstrol-stanozolol-tablets-injectable-guide'],
   'orals/anavar-oxandrolone': ['anavar-oxandrolone-guide'],
@@ -145,6 +147,7 @@ export const GROUP_ARTICLES: Record<string, ArticleSlug[]> = {
   'injectables/methenolone-primobolan': ['primobolan-methenolone-acetate-enanthate-guide'],
   'injectables/boldenone': ['boldenone-undecylenate-equipoise-guide'],
   'peptides/growth-hormone': ['hgh-kits-vials-pens-iu-explained', 'is-hgh-legal-us-uk-canada'],
+  'peptides/peptides': ['bpc-157-peptides-fda-hhs-wada-2026'],
 };
 
 /** The articles a compound page shows: its own guides, then its category's, four at most. */
