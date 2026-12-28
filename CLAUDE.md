@@ -120,6 +120,11 @@ changed, and what to keep:
   - A Vercel Firewall rule blocks Meta's AI crawlers `meta-webindexer` and
     `meta-externalagent`, at the owner's decision (29 November 2026). `facebookexternalhit`,
     which builds link previews, is still allowed.
+  - A second rule, "Block China (bot traffic)", denies mainland China (`geo_country` CN),
+    except `/api/webhooks` and `/api/cron` (the owner's decision, 26 December 2026). A crawler
+    there walked the site one page per visit: 390 "visitors" in a week, 250 on 25 December,
+    none from a search engine. The admin's Analytics shows country codes, and CN had been read
+    as Canada. Hong Kong (HK) is not affected.
   - DNS is now only on Hostinger's nameservers; the Vercel pair was removed on 29 November 2026.
 
 ## Security limits (7 December 2026)
@@ -152,8 +157,11 @@ What was found, and what was changed (deployed on 11 December 2026):
   packages (sharp, tsx, prisma) from the local node_modules; run `npm install` after it.
 - **Not changed, by the owner's earlier decision:** `/api/review` has no rate limit.
 - **Vercel Firewall:** one rate-limit rule on `/api/` (excluding `/api/webhooks` and
-  `/api/cron`) is the cross-instance defence; Hobby allows 3 custom rules, 1 of them rate
-  limiting. The Vercel CLI token on this machine had expired, so it is added in the dashboard.
+  `/api/cron`) was meant to be the cross-instance defence; Hobby allows 3 custom rules, 1 of
+  them rate limiting. **It was never added**: on 26 December 2026 the project had only the Meta
+  rule, and the China rule was added beside it, leaving one slot. The CLI on this machine is
+  now signed in to the `og-2066` team, so rules can be read and added through the API with its
+  token (scratchpad `firewall.mjs` that day).
 
 ## Architecture
 
@@ -363,8 +371,9 @@ keyed to the nine real slugs; a category added to the taxonomy needs both.
 
 ## Product notes ("From the shop")
 
-**128 product pages carry a note written for that one listing** (50 on 11 November 2026, 50 more
-on 2 December 2026, less the deleted Beltropin 100, and 29 on 8 December 2026), because the
+**171 product pages carry a note written for that one listing** (50 on 11 November 2026, 50 more
+on 2 December 2026, less the deleted Beltropin 100, 29 on 8 December 2026 and 43 on
+28 December 2026), because the
 rest of a product page is template text shared by ~790 products and search engines treat such
 pages as near-duplicates. The notes are in [lib/catalogue/product-notes.ts](lib/catalogue/product-notes.ts),
 keyed by slug, rendered server-side by [components/product/product-note.tsx](components/product/product-note.tsx)
@@ -417,6 +426,37 @@ the product pages Google had sent the most visitors to.
   re-filed to another category or group (Evimed, RIP 400), so it would put "vial" and "capsule"
   back on the other five. The Anavar 25 (Hutech Labs) note says the pouch in the photograph
   expired in April 2024. If any of these rows is changed again, re-read its note.
+- **A fourth batch of 43 was added on 28 December 2026** (`checked: DECEMBER_28`), at the
+  owner's request: every listing without a note on `/shop/injectables/testosterone-enanthate`
+  (17), `/shop/injectables/nandrolone` (19) and `/shop/injectables/trenbolone` (7), so all 61
+  listings on those pages now have one. Google's December 2026 core update (2–18 December) had
+  cut Google visits to exactly these three pages (page_views, 1–23 November against 7–27
+  December: enanthate 23 → 5, trenbolone 18 → 6, nandrolone 13 → 2) while their guides held.
+  None was skipped: no pack says "for laboratory research" or "not for human consumption".
+  `packMg` is set only where the label gives the strength per mL (or the total) and the fill,
+  so the Nakon Medical and Ryzen labels ("250mg" on a "10ml vial") get no price per milligram,
+  though the enanthate guide's table computes one for them, and for Hutech Enantat 250 and
+  British Dragon Testabol 250, whose photographs show no full strength. The photographs showed
+  listing errors that were **not** corrected in the database (they need the owner's word); the
+  notes describe the pack as it is:
+  - Ampoules listed as "Injectable, vial": Testomed E 250, Decamed 250, Decamed PP 100,
+    3-Trenbomed 150 and Paramed 76.5 (Deus, 10 × 1 ml each); Deca Durabolin 200 mg (Gomeisa,
+    10 × 1 ml, and its strength is listed as "200 mg" where the label says 200 mg/ml); ParaPLex
+    76.5 (XT Labs, 5 × 1 ml, so 382.5 mg a box); Testos 250 and Tremilad 150 (Driada, count not
+    shown).
+  - Four Deus ampoule photographs show a 2019 date: "Mfg. 04/2019" on Decamed 250, Decamed PP
+    100 and Paramed 76.5, and "04/2019" with its label cut off on Testomed E 250. The notes say
+    so and tell the buyer to check the expiry on their own ampoules.
+  - Testosterone E 300 (Pharmaqo, $70) and Testosterone E 300 (Pharmaqo US, $60) share one
+    photograph (identical MD5) whose label names no maker: possibly one product listed twice.
+  - Testo Enanthate 500 shares the Roid Plus stock photograph with the 1250 enanthate and
+    cypionate listings; the cartons read "5x5 ml", so what one listing contains is unknown.
+  - Enantat 250 (Hutech Labs): the vial reads "Test® E 25…", not Enantat.
+  - Deca Durabolin 200 (Ryzen): the label says "Nandrolone Injection", no ester.
+  - No strength on the pack, only in the listing: Fortebull 250 and Decabull 300 (Bull Pharma
+    boxes, which also name no compound), Nandecos 200, Nanphenylos 100, Hexos 75, Testos 250
+    and Tremilad 150 (Driada), Testabol 250 (British Dragon).
+  - Tren 100 (Ultima) is labelled trenbolone acetate; its compound row says only "Trenbolone".
 - **The Beltropin duplicate was resolved on 3 December 2026.** Beltropin 100 ($195, from the
   first photo import) and the Beltropin 100iu HGH Injection Kit (added on 6 November 2026 at the
   owner's own price of $99.99, now $94.99) showed the same 10 × 10 IU carton. The owner kept the

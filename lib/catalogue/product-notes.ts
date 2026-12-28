@@ -12,7 +12,8 @@ import { formatPrice } from '@/lib/format';
   Every fact in a note comes from one of three places, and nowhere else:
 
   - the pack in the product's photograph (read on 10 November 2026, see NOTES_CHECKED, on
-    2 December 2026 for the second fifty, or on 8 December 2026 for the third batch);
+    2 December 2026 for the second fifty, on 8 December 2026 for the third batch, or on
+    28 December 2026 for the fourth);
   - the catalogue: manufacturer, group, the strength as listed;
   - arithmetic on those two.
 
@@ -43,6 +44,12 @@ const DECEMBER = '2026-12-02';
 
 /** The date the packs of the third batch were read. */
 const DECEMBER_8 = '2026-12-08';
+
+/**
+  The date the packs of the fourth batch were read: every listing on the testosterone enanthate,
+  nandrolone and trenbolone pages that had no note yet.
+*/
+const DECEMBER_28 = '2026-12-28';
 
 /**
   The date three Bull Pharma notes were re-read against new photographs: Bull Pharma's own
@@ -1420,6 +1427,464 @@ const PRODUCT_NOTES: Record<string, ProductNoteSource> = {
       'Check that the batch number and expiry date on the carton are repeated on both strips. Our {link} lists the other checks.',
     ],
     link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  /*
+    The fourth batch, read on 28 December 2026: every listing on the testosterone enanthate,
+    nandrolone and trenbolone pages that had no note yet. Google's December 2026 core update cut
+    visits to those three pages while the guides they link to held.
+  */
+
+  'enan-250-ultima-pharma': {
+    checked: DECEMBER_28,
+    packMg: 2500,
+    paragraphs: [
+      'Ultima-Enan 250 is Ultima Pharma’s testosterone enanthate. The vial’s panel reads “Each ml contains: Testosterone Enanthate USP 250mg, Oil Base q.s.”, and the carton beside it gives “10 ml”, “Sterile oily solution” and “For intramuscular injection only”, under a blue stripe.',
+      'Ten millilitres at 250 mg is 2,500 mg, so at {price} the vial comes to {perMg} per milligram, from the label.',
+      'Ultima prints its 400 mg/ml enanthate on the same white carton with a red stripe instead of a blue one, so read the strength on yours rather than going by the box. Then compare the batch number and expiry date on carton and vial. Our {link} sets the enanthate listings side by side.',
+    ],
+    link: { href: GUIDE.testE, text: 'testosterone enanthate guide' },
+  },
+
+  'enan-400-ultima-pharma': {
+    checked: DECEMBER_28,
+    packMg: 4000,
+    paragraphs: [
+      'Enan 400 is the stronger of Ultima Pharma’s two enanthate vials: “Ultima-Enan 400” and “Testosterone Enanthate 400mg/ml” on the front, and “Each ml contains: Testosterone Enanthate USP 400mg, Oil Base q.s.” on the panel. The carton, with a red stripe, reads “10 ml” and “Sterile oily solution”.',
+      'That makes 4,000 mg in the vial, which at {price} is {perMg} per milligram on the label’s figures.',
+      'Most of our enanthate listings are 250 or 300 mg/ml, and Ultima’s 250 comes in the same design with a blue stripe, so check that the figure on your vial says 400. Our {link} explains how to compare listings by strength and fill.',
+    ],
+    link: { href: GUIDE.testE, text: 'guide to buying testosterone enanthate' },
+  },
+
+  'enantat-250-hutech-labs': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'We list this Hutech Labs vial as Enantat 250, but the label in our photograph names it “Test® E 25…”, the rest running off the edge of the picture. What we can read is an amber vial with a black and yellow label: “Hutech L…”, “Testosterone En…”, “10ML Sterile Multiple…”, “For Intramuscular Use…” and “Keep out of rea…”.',
+      'The picture is small and shows one side of the label only, so it does not confirm the full strength, and we have not worked out a price per milligram. Our listing gives 250 mg/mL, at {price}.',
+      'Turn the vial you receive and read the whole label: the name, the strength per millilitre, the 10 ml fill, a batch number and an expiry date should all be there. Our {link} lists what an enanthate label should state.',
+    ],
+    link: { href: GUIDE.testE, text: 'testosterone enanthate guide' },
+  },
+
+  'fortebull-250-bull-pharma': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Fortebull is the testosterone enanthate we list from Bull Pharma. Our photograph is the front of the box: “Bull Pharma”, “Fortebull 250mg” and “Cont. Net. 10 ml.”, beside Bull Pharma’s charging bull, with a window showing the top of the vial and part of its label.',
+      'Nothing on that face names the ester, and “250mg” on a 10 ml box does not say whether it is per millilitre or for the whole vial. Testosterone enanthate at 250 mg/mL is what our listing says, not the box, so we have not worked out a price per milligram; we list it at {price}.',
+      'The vial’s own label should name testosterone enanthate and give its strength per millilitre, so read that before anything else. Then check that the batch number and expiry date on the box match the vial. Our {link} covers the other warning signs.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'guide to spotting counterfeits' },
+  },
+
+  'super-test-e-400-ryzen-pharmaceuticals': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Ryzen Pharmaceuticals calls this one “Super Testosterone Enanthate”. Our picture is a rendered image rather than a photograph of a pack: a vial with a dark green band reading “Ryzen Pharmaceuticals”, “Super Testosterone Enanthate”, “400 MG” and “10ML Multiple Dose Vial”, beside a carton with the same name and “400 MG”.',
+      'Neither says whether the 400 mg is per millilitre. Our listing gives 400 mg/mL, at which the vial would hold 4,000 mg, but because the label does not state it we have not put a price per milligram on the {price} it sells for.',
+      'A rendered image carries no batch number or expiry date, so look for both on the vial you receive, along with a strength that says per millilitre. Our {link} explains why strength and fill are the two numbers to compare.',
+    ],
+    link: { href: GUIDE.testE, text: 'enanthate buying guide' },
+  },
+
+  'test-e-250-nakon-medical': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Nakon Medical’s Test-E is labelled “Testosterone Enanthate 250mg”, with “10ml vial”, “Sterile oily solution” and “For intramuscular injection only” in small print beneath, on a teal and red label. The carton repeats “250” and “10ml” and says it holds one vial.',
+      'The label gives 250 mg without saying per millilitre, so we have not worked out a price per milligram. Read with our listing’s 250 mg/mL, the vial would hold 2,500 mg; it is {price}.',
+      'Nakon prints Test-E 400 in the same design with only the number changed, so check the strength on both the vial and the carton, and that their batch numbers and expiry dates match. Our {link} has both Nakon listings in its table.',
+    ],
+    link: { href: GUIDE.testE, text: 'testosterone enanthate guide' },
+  },
+
+  'test-e-400-nakon-medical': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Test-E 400 is the higher-strength Nakon Medical enanthate. The vial reads “Testosterone Enanthate 400mg” and “10ml vial”, and the box “400”, “10ml” and “1 vial”, in the same teal-and-red livery as the brand’s 250.',
+      'As on the 250, the label does not say the 400 mg is per millilitre, so this note gives no price per milligram. Our listing has it at 400 mg/mL, which would be 4,000 mg in the vial, for {price}.',
+      'The two Nakon vials differ by one number, which makes that number worth reading on arrival. Check also that the batch number on the vial matches the carton; our {link} explains how a batch number connects a vial to its test results.',
+    ],
+    link: { href: GUIDE.certificate, text: 'guide to certificates of analysis' },
+  },
+
+  'testabol-250-british-dragon': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Our picture of British Dragon’s Testabol is a rendered image of two red-and-silver vials, one standing and one on its side. The labels read “Testabol Enanthate” and “10 ML – VIAL”, with a QR code, the address www.british-dragon.com and “Store at 20°C – 25°C (68°F – 77°F). Protect from sunlight. Keep away from children.”',
+      'Neither vial shows a strength. The 250 mg/mL is from our listing, not the picture, so we have not worked out a price per milligram. It is listed at {price}.',
+      'On the vial you receive, the name testosterone enanthate and the strength per millilitre should both be printed, with a batch number and an expiry date. Our {link} explains what else to look for.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'testerow-300-crowx-labs': {
+    checked: DECEMBER_28,
+    packMg: 3000,
+    paragraphs: [
+      'TestErow is Crowx Labs’ testosterone enanthate. The front of the vial reads “Testerow”, “300MG / 1ML”, “10 ML” and “10ML Sterile Multidose Vial” above www.crowxlabs.com. A second vial lying behind it shows the side label: “Testosteron Enanthate” (spelled without the final e) and “Each vial contains 3000 mg for intramuscular injection”, beside a holographic “Scrape query” panel.',
+      'The label does the arithmetic itself: 3,000 mg in the vial, which at {price} is {perMg} per milligram.',
+      'Crowx’s Oxarow tablets carry the same scratch panel. Check that it is intact on yours, and that a batch number and expiry date are printed on the vial. Our {link} compares the enanthate listings by strength, fill and price.',
+    ],
+    link: { href: GUIDE.testE, text: 'testosterone enanthate guide' },
+  },
+
+  'testo-enanthate-500-roid-plus': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Testo Enanthate 500 is listed under Roid Plus at 500 mg/mL. Its photograph is the same Roid Plus product shot we use for the 1250 enanthate and the cypionate listings: blue cartons with a silver cross, each holding five vials in a tray. On the nearest carton we can read “Roid Plus” and “5x5 ml”; the vials begin “Testo…”, and the rest of their print is too small to read.',
+      'The picture cannot confirm the ester or the strength, and it does not show what one listing at {price} contains, a single vial or a carton of five. We have left the price per milligram out.',
+      'When yours arrives, each vial should name testosterone enanthate, its strength per millilitre and its fill, with a batch number and expiry date that match the carton. Our {link} shows how that batch number connects a vial to a laboratory result.',
+    ],
+    link: { href: GUIDE.certificate, text: 'guide to reading a certificate of analysis' },
+  },
+
+  'testobol-e-250-aslan-pharma': {
+    checked: DECEMBER_28,
+    packMg: 2500,
+    paragraphs: [
+      'Testobol E is Aslan Pharma’s testosterone enanthate, in black with gold stars and a lion’s head. The vial reads “Testosterone Enanthate 250mg/ml” and “10 ml for Intramuscular Use Only”, and the carton adds “10ml Multi-Dose Sterile Vial”, a QR code marked “Scan me!”, www.be-aslan.com and “Only for sale in U.S.A.”',
+      '2,500 mg in the vial at {price} comes to {perMg} per milligram, from the label.',
+      'The carton also carries a barcode. Neither it nor the QR code proves anything on its own, so compare the batch number and expiry date on the carton with the vial. Our {link} has Testobol E in its table with the other 250 mg/mL listings.',
+    ],
+    link: { href: GUIDE.testE, text: 'testosterone enanthate guide' },
+  },
+
+  'testomed-e-250-deus-medical': {
+    checked: DECEMBER_28,
+    packMg: 2500,
+    paragraphs: [
+      'Testomed E 250 is Deus Medical’s testosterone enanthate, and it comes as ampoules rather than a vial. The carton reads “Testosterone Enanthate 250 mg/ml”, with a panel saying “10 Ampoules / x 1 ml. Sterile Solution. For I.M. injection only. BP”, and one ampoule stands in front of it.',
+      'Ten 1 ml ampoules at 250 mg is 2,500 mg, so at {price} it works out to {perMg} per milligram, from the carton.',
+      'The ampoule in our picture is printed with a batch code and the date 04/2019, the word before the date cut off. That is the ampoule in the photograph, not the stock we send: each of yours carries its own batch number and expiry date, which should match the carton, so check the expiry first. Our {link} puts it beside the other 250 mg/mL listings.',
+    ],
+    link: { href: GUIDE.testE, text: 'testosterone enanthate buying guide' },
+  },
+
+  'testos-250-driada-medical': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Testos is Driada Medical’s testosterone enanthate. The tall carton is mostly a grey pencil drawing of three figures grown into a tree, with “Driada Medical”, “Testos” and “Testosterone Enanthate” in red at the foot. Beside it stand two glass ampoules carrying only Driada’s red mark.',
+      'So the pack in the photograph is ampoules, not the vial our listing describes, and nothing in the picture gives the strength or the number of ampoules. The 250 mg/mL is from our listing, not the pack, so there is no price per milligram here; it is {price}.',
+      'On arrival, look for the strength, the ampoule count, a batch number and an expiry date on the carton, and for the same batch number on each ampoule. Our {link} explains why a missing strength matters.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'guide to spotting counterfeits' },
+  },
+
+  'testosterone-e-300-pharmaqo': {
+    checked: DECEMBER_28,
+    packMg: 3000,
+    paragraphs: [
+      'This listing, under the maker name Pharmaqo, uses the same picture as our Testosterone E 300 from Pharmaqo US: a rendered vial with a purple cap, labelled “10 ml Multiple Dose Vial”, “Testosterone - E 300”, “Testosterone Enanthate” and “3,000 mg/ 10ml - Injectable Solution (300 mg/mL)”.',
+      'The label gives each millilitre as testosterone enanthate 300 mg in benzyl alcohol, benzyl benzoate and carrier oil. On its total of 3,000 mg, {price} is {perMg} per milligram.',
+      'Nothing on the label names the maker, so the picture cannot tell this listing from the Pharmaqo US one, which is priced differently. Look on the vial and box you receive for the maker’s name, a batch number and an expiry date. Our {link} lists both.',
+    ],
+    link: { href: GUIDE.testE, text: 'testosterone enanthate guide' },
+  },
+
+  'testosterone-e-300-saxon-pharmaceuticals': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Saxon Pharmaceuticals labels this “Testosterone-E®”, “testosterone enanthate injection, USP”, “300 mg/mL”, on a dark glass vial with a blue label, a red caduceus, the SXP mark and www.saxonpharma.com. A blue box on the front reads “For intramuscular use only”.',
+      'The side of the label, where the fill and the other details would be, is turned away from the camera, so the picture shows the strength but not how many millilitres the vial holds. We have not worked out a price per milligram; it is {price}.',
+      'When it arrives, read that side panel: the volume, a batch number and an expiry date should be there. Our {link} explains why the fill matters as much as the strength when comparing listings.',
+    ],
+    link: { href: GUIDE.testE, text: 'guide to buying testosterone enanthate' },
+  },
+
+  'testosterone-enanthate-250-hilma-biocare': {
+    checked: DECEMBER_28,
+    packMg: 2500,
+    paragraphs: [
+      'Hilma Biocare’s testosterone enanthate reads “250 MG/ML” and “2,500 mg / 10 mL” on the vial, for intramuscular use only. The carton repeats the strength as a sterile solution for injection and names the maker as Hilma Biocare, India.',
+      'On the label’s own total of 2,500 mg, {price} works out to {perMg} per milligram.',
+      'Two things on the carton are there for checking: a holographic seal across the top, and a QR code beside the line “Find the security code on the label inside the box to check authenticity of the product.” Use both, and check that the batch number on the carton matches the vial. Our {link} covers what else to look for.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'testosterone-enanthate-300-hemi-pharma': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'This is a photograph of a real Hemi Pharma vial, not a rendering. Its green flip-off cap and the metal seal under it are printed “Hemi Pharma”, and the label reads “…sterone Enanthate 300”, with “Hemi Pharma” repeated across it so often that parts of the text are hidden.',
+      'The fill shows only as “…0ml”, and the strength does not say per millilitre, so we have not computed a price per milligram. Our listing gives 300 mg/mL, at {price}.',
+      'Hemi Pharma’s Deca 300 has the same green cap and crowded label, so read the compound as well as the number. Check that the cap seal is unbroken and that a batch number and expiry date are printed. Our {link} has the enanthate listings in one table.',
+    ],
+    link: { href: GUIDE.testE, text: 'testosterone enanthate guide' },
+  },
+
+  'deca-250-nakon-medical': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Nakon Medical’s Deca has an orange-and-red band where the brand’s testosterone vials have teal. It reads “Nandrolone Decanoate 250mg”, “10ml vial”, “Sterile oily solution” and “For intramuscular injection only”, and the carton repeats “250”, “10ml” and “1 vial”.',
+      'Nowhere does it say the 250 mg is per millilitre, so we give no price per milligram for the {price} it sells at. At our listing’s 250 mg/mL the vial would hold 2,500 mg.',
+      'Nakon’s Deca 500 is the same pack with a different number, so read the strength on yours, and match the batch number and expiry date between vial and carton. Our {link} has every nandrolone listing we stock in one table.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone guide' },
+  },
+
+  'deca-250-ultima-pharma': {
+    checked: DECEMBER_28,
+    packMg: 2500,
+    paragraphs: [
+      'Ultima-Deca 250 is nandrolone decanoate, “250mg/ml” on the front and, on the panel, “Each ml contains: Nandrolone Decanoate USP 250mg, Oil Base q.s.”. It is a 10 ml vial of sterile oily solution, in a white carton with a grey stripe.',
+      '2,500 mg in the vial at {price} is {perMg} per milligram, worked out from the label.',
+      'Ultima also sells a 500 mg/ml Deca, so check the figure on yours, and check that the carton and vial carry the same batch number and expiry date. Our {link} sets the decanoate listings beside the phenylpropionate ones.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'guide to nandrolone decanoate and NPP' },
+  },
+
+  'deca-300-beligas-pharmaceuticals': {
+    checked: DECEMBER_28,
+    packMg: 3000,
+    paragraphs: [
+      'Beligas prints this as “Deca® Durabolin”: “nandrolone decanoate injection, USP”, “300 mg/mL”, “One 10 mL vial Multiple-Dose”, for intramuscular use only, in a white carton with a purple top. The side panel reads “Beligas Pharmaceuticals, Division of Frontière Médicale, Formulated in Belgium, Manufactured in India”, above a QR code and www.beligas.org.',
+      'That is 3,000 mg in the vial, so {price} works out to {perMg} per milligram, from the label.',
+      '“Deca Durabolin” is the name Beligas prints, and the side panel says who made it. Check that the batch number and expiry date match between carton and vial. Our {link} explains where the Deca-Durabolin name comes from and what the licensed product contained.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone guide' },
+  },
+
+  'deca-300-hutech-labs': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Hutech Labs’ Deca 300 is a small amber vial with a black and blue label. Our photograph is only 270 pixels wide, and we can read “Hutech L…”, “Deca® 300”, “Nandrolone Deca…”, “Pharmaceutica…” and the start of “10ML Sterile Multi…”; the rest wraps out of view.',
+      'That is enough to see the compound and the number 300, but not the units or the full fill line, so we have not worked out a price per milligram. Our listing has it at 300 mg/mL, for {price}.',
+      'On arrival, the whole label should be legible: strength per millilitre, volume, batch number and expiry date. Hutech’s testosterone enanthate uses the same black label with a yellow band instead of blue, so read the compound too. Our {link} explains how a batch number links a vial to a lab report.',
+    ],
+    link: { href: GUIDE.certificate, text: 'certificate of analysis guide' },
+  },
+
+  'deca-500-beligas-pharmaceuticals': {
+    checked: DECEMBER_28,
+    packMg: 5000,
+    paragraphs: [
+      'This is the 500 mg/mL version of Beligas’s “Deca® Durabolin”, nandrolone decanoate injection USP, in one 10 mL multiple-dose vial. The carton and label swap the 300’s purple for maroon and add a maroon band under the strength; the side panel carries the same Beligas, Belgium and India lines and www.beligas.org.',
+      '10 mL at 500 mg/mL is 5,000 mg, so at {price} it comes to {perMg} per milligram on the label’s figures.',
+      'The 300 and the 500 look alike apart from the colour, so read the strength line on yours. Check also that the batch number and expiry date on the carton match the vial. Our {link} lists both Beligas strengths.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone guide' },
+  },
+
+  'deca-500-nakon-medical': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Deca 500 from Nakon Medical has “Nandrolone Decanoate 500mg” and “10ml vial” on the label, and “500”, “10ml” and “1 vial” on the carton, in the orange band of the brand’s nandrolone.',
+      'The label does not say per millilitre. Our listing reads the 500 as 500 mg/mL, which would mean 5,000 mg in the vial, but without that line on the label we have left the price per milligram out. It is {price}.',
+      'It is twice the strength of Nakon’s Deca 250, which comes in the same pack, so the number is the thing to check, along with a batch number and expiry date that match the carton. Our {link} compares the nandrolone listings by strength and price.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone buying guide' },
+  },
+
+  'deca-durabolin-200-ryzen-pharmaceuticals': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Ryzen Pharmaceuticals’ picture is a rendered image of a vial and carton, both printed “Nandrolone Injection” and “200 MG” under a dark green band; the vial adds “10ML Multiple Dose Vial”.',
+      'The label names nandrolone but not its ester. Our listing calls it Deca Durabolin and files it as nandrolone decanoate at 200 mg/mL, but the picture confirms neither the decanoate nor the strength per millilitre, so we have not worked out a price per milligram. It is {price}.',
+      'Decanoate and phenylpropionate are different products, and Ryzen sells both, so check that the vial you receive names the ester, with a strength per millilitre, a batch number and an expiry date. Our {link} explains how the two esters differ.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone guide' },
+  },
+
+  'deca-durabolin-200-mg-gomeisa-labs': {
+    checked: DECEMBER_28,
+    packMg: 2000,
+    paragraphs: [
+      'Gomeisa Labs prints this as “Decadurabolin”: “Nandrolone Decanoate”, “200mg/ml” and “10 Ampoules of 1 ml”, produced by Gomeisa Labs, under a red top with white maple leaves. Glass ampoules marked with the maple leaf and the maker’s name stand in front of the carton.',
+      'So it is ten 1 ml ampoules, not a vial, holding 2,000 mg between them. At {price} that is {perMg} per milligram, from the label.',
+      'The side panel reads “Store in a cool dry place, where the temperature stays below 25 °C” and “Keep out of reach of children”, beside a QR code. Check that every ampoule carries the carton’s batch number and expiry date. Our {link} has a table of the nandrolone listings.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone guide' },
+  },
+
+  'decabold-200-omega-lab': {
+    checked: DECEMBER_28,
+    packMg: 2000,
+    paragraphs: [
+      'Omega Lab’s Decabold is nandrolone decanoate in a brown glass vial with a red cap and a yellow label: “Decabold”, “Nandrolone Decanoate 200 mg/ml”, “10 ml” and “for intramuscular injection”. The yellow carton behind it shows a row of warning pictograms and, along one edge, an “EXP” line too soft in our photograph to read.',
+      'The label’s 200 mg in each of 10 ml makes 2,000 mg, so at {price} the vial is {perMg} per milligram.',
+      'Omega Lab also sells a Decabold 300 in matching yellow, so check the strength on yours, and read the expiry date on both the carton and the vial. Our {link} lists both Decabold strengths with the other nandrolone listings.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone guide' },
+  },
+
+  'decabold-300-omega-lab': {
+    checked: DECEMBER_28,
+    packMg: 3000,
+    paragraphs: [
+      'Decabold 300 is Omega Lab’s stronger nandrolone decanoate: “300 mg/ml” on both the brown vial and the yellow carton, which also reads “Vial 10ml” under a large red omega. The carton’s side panel, small in our photograph, restates the contents and has a batch field above a QR code.',
+      '3,000 mg in the vial at {price} comes to {perMg} per milligram, from the label.',
+      'The 200 comes in the same yellow, so check that 300 is printed on both vial and carton, and that the batch number on the side of the carton matches the vial. Our {link} lists the other checks.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'decabull-300-bull-pharma': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Our photograph of Decabull is the front of Bull Pharma’s box: “Decabull 300mg” in red and black, “Cont. Net. 10 ml.”, and a window showing the top of the vial inside.',
+      'The box does not name nandrolone or its ester, and “300mg” does not say per millilitre. Both come from our listing (nandrolone decanoate, 300 mg/mL), so this note gives no price per milligram; it is {price}.',
+      'Read the vial’s own label first: it should name nandrolone decanoate and its strength per millilitre. Then match its batch number and expiry date with the box. Our {link} explains the difference between decanoate and phenylpropionate.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone guide' },
+  },
+
+  'decamed-250-deus-medical': {
+    checked: DECEMBER_28,
+    packMg: 2500,
+    paragraphs: [
+      'Decamed 250 is Deus Medical’s nandrolone decanoate, “250 mg/ml”, and the carton’s panel says “10 Ampoules / x 1 ml. Sterile Solution. For I.M. injection only. BP”: ten ampoules, not a vial.',
+      'Ten at 250 mg is 2,500 mg, which at {price} is {perMg} per milligram, worked out from the carton.',
+      'The ampoule standing in front of the carton is printed with a batch number and “Mfg. 04/2019”, and its expiry line is too blurred to read. It is the ampoule in the photograph; yours carry their own batch number and dates, which should match the carton, and the expiry is the first thing to check. Our {link} compares our nandrolone listings.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone guide' },
+  },
+
+  'decamed-pp-100-deus-medical': {
+    checked: DECEMBER_28,
+    packMg: 1000,
+    paragraphs: [
+      'Decamed PP 100 is Deus Medical’s phenylpropionate (NPP): “Nandrolone Phenylpropionate 100 mg/ml” and, like the brand’s decanoate, “10 Ampoules / x 1 ml”, sterile solution, for I.M. injection only.',
+      'Ten 1 ml ampoules at 100 mg is 1,000 mg in the box. At {price}, that works out to {perMg} per milligram.',
+      'Its carton is the same design as Decamed 250, the decanoate, so read the ester and the strength on yours. The ampoule in our picture is dated “Mfg. 04/2019”; yours should carry their own batch number and expiry date, matching the carton. Our {link} explains how NPP differs from the decanoate.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone guide' },
+  },
+
+  'decaplex-300-xt-labs': {
+    checked: DECEMBER_28,
+    packMg: 3000,
+    paragraphs: [
+      'DecaPlex comes from XT Labs as a red-capped 10 mL vial of nandrolone decanoate, “One Multiple Dose Vial” on the carton, which gives the strength as “300mg | mL”. Our photograph shows two cartons as well as the vial, so both sides are in view: one with the contents and warnings, the other with a QR code, a barcode and www.xt-labs.net.',
+      '3,000 mg in the vial at {price} comes to {perMg} per milligram, on the label’s own figures.',
+      'The vial itself says “300mg” without the “mL” the carton adds, so it is the carton that confirms the strength per millilitre. Check that its batch number and expiry date match the vial. Our {link} compares nandrolone listings by strength and pack.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone guide' },
+  },
+
+  'nandecos-200-driada-medical': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Nandecos is Driada Medical’s nandrolone decanoate. The vial’s label reads only “Driada Medical” and “Nandecos”, and the carton, drawn with a Greek helmet, adds “Nandrolone Decanoate” and, beside a QR code, “Please use QR code to learn more about this product.”',
+      'Neither shows a strength or a volume. The 200 mg/mL is from our listing, not the pack, so there is no price per milligram here; the listing is {price}.',
+      'The strength and the fill should be printed somewhere on the pack you receive. If they are not on the vial or carton, use the QR code, as the carton asks, and check that it leads to Driada Medical’s own site. Our {link} explains why a pack with no strength on it deserves a closer look.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'guide to spotting counterfeits' },
+  },
+
+  'nanphenylos-100-driada-medical': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Nanphenylos is the NPP in Driada Medical’s range: “Nandrolone Phenylpropionate” on the carton under the helmet drawing, and just the name and the maker on the vial.',
+      'Like the brand’s Nandecos, the pack in the photograph gives no strength and no fill; the 100 mg/mL comes from our listing. We have not worked out a price per milligram, and it is {price}.',
+      'Driada prints both of its nandrolone esters in the same helmet carton, so the ester is the line to check, followed by a strength per millilitre, a batch number and an expiry date. Our {link} explains how phenylpropionate and decanoate differ.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone guide' },
+  },
+
+  'npp-100-beligas-pharmaceuticals': {
+    checked: DECEMBER_28,
+    packMg: 1000,
+    paragraphs: [
+      'Beligas sells its nandrolone phenylpropionate as “Pheno® NPP”: nandrolone phenylpropionate injection USP, 100 mg/mL, in one 10 mL multiple-dose vial for intramuscular use. Our listing calls it Npp 100.',
+      '10 mL at 100 mg/mL is 1,000 mg, so at {price} it works out to {perMg} per milligram, from the label.',
+      'The carton shares the purple design of Beligas’s Deca Durabolin 300, so check that yours says Pheno NPP and 100 mg/mL, and that the batch number and expiry date match the vial. Our {link} explains the two nandrolone esters.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone guide' },
+  },
+
+  'npp-100-ryzen-pharmaceuticals': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Ryzen Pharmaceuticals’ NPP is shown as a rendered vial and carton, printed “Nandrolone Phenylpropionate Injection” and “100 MG” in pink under a dark green band.',
+      'Unlike the brand’s Deca Durabolin 200, this one names the ester. It does not say whether the 100 mg is per millilitre, and the small print on the vial is too small to read in our picture, so we have not computed a price per milligram. It is listed at {price}.',
+      'A rendered image shows no batch number or expiry date, so look for both on the vial you receive, along with the fill. Our {link} explains how a batch number ties a vial to its test results.',
+    ],
+    link: { href: GUIDE.certificate, text: 'guide to reading a certificate of analysis' },
+  },
+
+  'npp-100-intex-pharma': {
+    checked: DECEMBER_28,
+    packMg: 1000,
+    paragraphs: [
+      'NPP 100 is Intex Pharma’s nandrolone phenylpropionate. The vial and carton read “Intex NPP-100”, the name in a holographic finish, and “Nandrolone Phenylpropionate 100mg/ml”; the carton gives 10 ml.',
+      'That is 1,000 mg in the vial, or {perMg} per milligram at {price}, from the label.',
+      'Intex’s ND 300, its nandrolone decanoate, comes in the same blue design, so read the ester on yours, and match the batch number and expiry date with the carton. Our {link} compares the two esters.',
+    ],
+    link: { href: GUIDE.nandrolone, text: 'nandrolone guide' },
+  },
+
+  '3-tren-150-nakon-medical-trenbolone': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Nakon Medical’s 3-Tren holds three trenbolone esters, and the label names each: “Trenbolone Acetate 50mg, Trenbolone Enanthate 50mg, Trenbolone Hexahydrobenzylcarbonate 50mg”. The vial reads “10ml vial”, and the carton “150”, “Contains”, “1 vial” and “10ml”.',
+      'The three amounts add up to the carton’s 150, but neither says per millilitre, so we have not worked out a price per milligram. Our listing gives 150 mg/mL, at {price}.',
+      'Deus Medical’s 3-Trenbomed 150 names the same three esters, in ampoules; this one is a single vial. Check that the batch number and expiry date match between carton and vial. Our {link} explains each of the three esters.',
+    ],
+    link: { href: GUIDE.trenbolone, text: 'trenbolone guide' },
+  },
+
+  '3-trenbomed-150-deus-medical-trenbolone': {
+    checked: DECEMBER_28,
+    packMg: 1500,
+    paragraphs: [
+      '3-Trenbomed 150 is Deus Medical’s mix of three trenbolone esters, which the carton lists at 50 mg/ml each: hexahydrobenzylcarbonate, enanthate and acetate. Its panel reads “10 Ampoules / x 1 ml”, so the pack is ten ampoules, not the vial our listing describes.',
+      'Ten ampoules at 150 mg/ml come to 1,500 mg, and {price} to {perMg} per milligram of the mix, from the carton.',
+      'The print on the ampoule in our picture is too small to read. On yours, check that each ampoule names the product and carries the carton’s batch number and expiry date. Our {link} sets out what each of the three esters is.',
+    ],
+    link: { href: GUIDE.trenbolone, text: 'trenbolone guide' },
+  },
+
+  'hexos-75-driada-medical-trenbolone': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Hexos is Driada Medical’s trenbolone hexahydrobenzylcarbonate. The carton, under a Spartan helmet in grey wash, reads “Trenbolone Hexahydrobenzylcarbonate” in copper; the vial reads only “Driada Medical” and “Hexos”.',
+      'Neither shows a strength or a fill. The 75 mg/mL is from our listing, so we have not worked out a price per milligram; it is {price}.',
+      'The carton asks buyers to use its QR code to learn more about the product. Do that, check that the strength is printed on the pack, and match the batch number and expiry date between carton and vial. Our {link} lists the hexahydrobenzylcarbonate listings beside the acetate and enanthate.',
+    ],
+    link: { href: GUIDE.trenbolone, text: 'trenbolone guide' },
+  },
+
+  'paramed-76-5-deus-medical': {
+    checked: DECEMBER_28,
+    packMg: 765,
+    paragraphs: [
+      'Paramed 76.5 is trenbolone hexahydrobenzylcarbonate from Deus Medical, “76.5 mg/ml” on the carton, in ten 1 ml ampoules: “10 Ampoules / x 1 ml. Sterile Solution. For I.M. injection only. BP”.',
+      'Ten times 76.5 mg is 765 mg, so at {price} it comes to {perMg} per milligram.',
+      'The ampoule in our photograph is printed “Mfg. 04/2019”, under a batch number and above an expiry line too blurred to read. The ones you receive carry their own; check the expiry first, then that every ampoule matches the carton. Our {link} explains the hexahydrobenzylcarbonate ester.',
+    ],
+    link: { href: GUIDE.trenbolone, text: 'trenbolone guide' },
+  },
+
+  'paraplex-76-5-xt-labs': {
+    checked: DECEMBER_28,
+    packMg: 382.5,
+    paragraphs: [
+      'ParaPLex is XT Labs’ trenbolone hexahydrobenzylcarbonate, and the cartons in our photograph show it in ampoules: “Paraplex 76,5” with, in small print, “5 x 1ml Ampoules” of 76.5 mg each, and “5ml” in a red box. The back gives the content again, the maker, a warning block, www.xt-labs.net and fields for the batch number and expiry date.',
+      'Five ampoules of 76.5 mg is 382.5 mg in the box, so at {price} that is {perMg} per milligram, from the carton. Paramed 76.5 from Deus is the same strength in a box of ten.',
+      'Check that each ampoule carries the batch number and expiry date printed on the carton. Our {link} compares this listing with the other hexahydrobenzylcarbonate products.',
+    ],
+    link: { href: GUIDE.trenbolone, text: 'trenbolone guide' },
+  },
+
+  'tremilad-150-driada-medical': {
+    checked: DECEMBER_28,
+    paragraphs: [
+      'Tremilad is Driada Medical’s “Mixed Trenbolone Esters”. The tall carton carries the same tree drawing as Driada’s Testos, with the name in copper at the foot, and the two glass ampoules beside it show Driada’s mark and nothing else we can read.',
+      'The carton does not say which esters, in what amounts, or how many ampoules it holds, and the pack is ampoules, not the vial in our listing. The 150 mg/mL is our listing’s, not the pack’s, so there is no price per milligram; it is {price}.',
+      'For a mix, the ester list is the first thing to read on arrival: each ester with its amount, adding up to the total. Then check that the ampoules carry the carton’s batch number and expiry date. Our {link} covers the other warning signs on a pack.',
+    ],
+    link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },
+  },
+
+  'tren-100-ultima-pharma': {
+    checked: DECEMBER_28,
+    packMg: 1000,
+    paragraphs: [
+      'We list it as Tren 100, and Ultima Pharma’s label is more specific: “Ultima-Tren A 100”, “Trenbolone Acetate 100mg/ml”, and on the panel “Each ml contains: Trenbolone Acetate USP 100mg”. The carton gives 10 ml of sterile oily solution, for intramuscular injection only.',
+      '1,000 mg in the vial at {price} is {perMg} per milligram, worked out from the label.',
+      'Ultima’s MTren, on the same page, is a different compound from the same maker, so read the panel on yours, and check that the batch number and expiry date match. Our {link} sets out how the acetate differs from the other trenbolone esters.',
+    ],
+    link: { href: GUIDE.trenbolone, text: 'trenbolone guide' },
   },
 };
 
