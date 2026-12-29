@@ -77,7 +77,7 @@ export function InstagramGallery({ samples }: { samples: Record<string, ProductS
                     <ProductPlate
                       product={product}
                       showMarking={false}
-                      sizes="(min-width: 1024px) 15vw, (min-width: 640px) 22vw, 45vw"
+                      sizes="(min-width: 1024px) 15vw, 24vw"
                     />
                   </span>
                 ))}

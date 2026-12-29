@@ -54,7 +54,7 @@ Prices below are as listed on 19 December 2026; the product page always shows th
 |---|---|---|---|
 | [Deca Durabolin 200](/product/deca-durabolin-200-ryzen-pharmaceuticals) | Ryzen Pharmaceuticals | 200 mg/mL | $50.00 |
 | [Nandecos 200](/product/nandecos-200-driada-medical) | Driada Medical | 200 mg/mL | $55.00 |
-| [Deca Durabolin 200 mg](/product/deca-durabolin-200-mg-gomeisa-labs) | Gomeisa Labs | 200 mg | $60.00 |
+| [Deca Durabolin 200 mg](/product/deca-durabolin-200-mg-gomeisa-labs) | Gomeisa Labs | 200 mg/mL | $60.00 |
 | [Decabold 200](/product/decabold-200-omega-lab) | Omega Lab | 200 mg/mL | $70.00 |
 | [Deca 250](/product/deca-250-ultima-pharma) | Ultima Pharma | 250 mg/mL | $50.00 |
 | [Deca 250](/product/deca-250-nakon-medical) | Nakon Medical | 250 mg/mL | $55.00 |

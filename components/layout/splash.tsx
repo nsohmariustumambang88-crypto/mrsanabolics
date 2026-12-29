@@ -8,7 +8,8 @@ import { SITE } from '@/lib/site';
   The splash: once per browser session, the bull and the name rise onto the paper, a pigment rule
   fills beneath them, and the sheet wipes upward off the page. Modelled on the reference store the
   owner chose (19 November 2026), whose splash runs the same sequence with GSAP; here it is CSS
-  keyframes in globals.css, about two seconds in all. A tap anywhere ends it at once.
+  keyframes in globals.css, about one second in all (shortened from two on 28 December 2026, at
+  the owner's request, to show the page sooner). A tap anywhere ends it at once.
 
   No flash for anyone who should not see it. SPLASH_BOOT runs inline, before the splash markup is
   parsed, and marks <html data-splash="seen"> when this session has already had it or the visitor
@@ -17,7 +18,7 @@ import { SITE } from '@/lib/site';
 */
 
 const KEY = 'mra-splash-seen';
-const TOTAL_MS = 2050;
+const TOTAL_MS = 1100;
 
 export const SPLASH_BOOT = `(function(){try{var d=document.documentElement;if(sessionStorage.getItem('${KEY}')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.splash='seen'}}catch(e){}})();`;
 
@@ -63,7 +64,7 @@ export function Splash() {
           <span
             key={i}
             className="splash-letter inline-block"
-            style={{ animationDelay: `${120 + i * 40}ms` }}
+            style={{ animationDelay: `${60 + i * 20}ms` }}
           >
             {letter}
           </span>

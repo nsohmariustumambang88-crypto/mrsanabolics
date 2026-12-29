@@ -1564,7 +1564,7 @@ const PRODUCT_NOTES: Record<string, ProductNoteSource> = {
     checked: DECEMBER_28,
     paragraphs: [
       'Testos is Driada Medical’s testosterone enanthate. The tall carton is mostly a grey pencil drawing of three figures grown into a tree, with “Driada Medical”, “Testos” and “Testosterone Enanthate” in red at the foot. Beside it stand two glass ampoules carrying only Driada’s red mark.',
-      'So the pack in the photograph is ampoules, not the vial our listing describes, and nothing in the picture gives the strength or the number of ampoules. The 250 mg/mL is from our listing, not the pack, so there is no price per milligram here; it is {price}.',
+      'So the pack in the photograph is ampoules, and nothing in the picture gives the strength or the number of ampoules. The 250 mg/mL is from our listing, not the pack, so there is no price per milligram here; it is {price}.',
       'On arrival, look for the strength, the ampoule count, a batch number and an expiry date on the carton, and for the same batch number on each ampoule. Our {link} explains why a missing strength matters.',
     ],
     link: { href: GUIDE.counterfeit, text: 'guide to spotting counterfeits' },
@@ -1827,7 +1827,7 @@ const PRODUCT_NOTES: Record<string, ProductNoteSource> = {
     checked: DECEMBER_28,
     packMg: 1500,
     paragraphs: [
-      '3-Trenbomed 150 is Deus Medical’s mix of three trenbolone esters, which the carton lists at 50 mg/ml each: hexahydrobenzylcarbonate, enanthate and acetate. Its panel reads “10 Ampoules / x 1 ml”, so the pack is ten ampoules, not the vial our listing describes.',
+      '3-Trenbomed 150 is Deus Medical’s mix of three trenbolone esters, which the carton lists at 50 mg/ml each: hexahydrobenzylcarbonate, enanthate and acetate. Its panel reads “10 Ampoules / x 1 ml”, so the pack is ten 1 ml ampoules.',
       'Ten ampoules at 150 mg/ml come to 1,500 mg, and {price} to {perMg} per milligram of the mix, from the carton.',
       'The print on the ampoule in our picture is too small to read. On yours, check that each ampoule names the product and carries the carton’s batch number and expiry date. Our {link} sets out what each of the three esters is.',
     ],
@@ -1870,7 +1870,7 @@ const PRODUCT_NOTES: Record<string, ProductNoteSource> = {
     checked: DECEMBER_28,
     paragraphs: [
       'Tremilad is Driada Medical’s “Mixed Trenbolone Esters”. The tall carton carries the same tree drawing as Driada’s Testos, with the name in copper at the foot, and the two glass ampoules beside it show Driada’s mark and nothing else we can read.',
-      'The carton does not say which esters, in what amounts, or how many ampoules it holds, and the pack is ampoules, not the vial in our listing. The 150 mg/mL is our listing’s, not the pack’s, so there is no price per milligram; it is {price}.',
+      'The carton does not say which esters, in what amounts, or how many ampoules it holds. The 150 mg/mL is our listing’s, not the pack’s, so there is no price per milligram; it is {price}.',
       'For a mix, the ester list is the first thing to read on arrival: each ester with its amount, adding up to the total. Then check that the ampoules carry the carton’s batch number and expiry date. Our {link} covers the other warning signs on a pack.',
     ],
     link: { href: GUIDE.counterfeit, text: 'counterfeit guide' },

@@ -299,7 +299,7 @@ export function HeroOffer({
                 product={product}
                 showMarking={false}
                 priority={index === 0}
-                sizes="(min-width: 1024px) 44vw, 100vw"
+                sizes="(min-width: 1024px) 44vw, calc(100vw - 32px)"
                 className={
                   isPhotograph(product.images[0])
                     ? 'mix-blend-multiply dark:mix-blend-normal'

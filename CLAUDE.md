@@ -437,18 +437,32 @@ the product pages Google had sent the most visitors to.
   so the Nakon Medical and Ryzen labels ("250mg" on a "10ml vial") get no price per milligram,
   though the enanthate guide's table computes one for them, and for Hutech Enantat 250 and
   British Dragon Testabol 250, whose photographs show no full strength. The photographs showed
-  listing errors that were **not** corrected in the database (they need the owner's word); the
-  notes describe the pack as it is:
-  - Ampoules listed as "Injectable, vial": Testomed E 250, Decamed 250, Decamed PP 100,
-    3-Trenbomed 150 and Paramed 76.5 (Deus, 10 × 1 ml each); Deca Durabolin 200 mg (Gomeisa,
-    10 × 1 ml, and its strength is listed as "200 mg" where the label says 200 mg/ml); ParaPLex
-    76.5 (XT Labs, 5 × 1 ml, so 382.5 mg a box); Testos 250 and Tremilad 150 (Driada, count not
-    shown).
+  listing errors. **Corrected in the database the same day, at the owner's word** (the previous
+  rows are in `backups/listing-fixes-2026-12-28*.json`; the notes that had pointed them out were
+  re-worded):
+  - Ampoules listed as "Injectable, vial", now "Injectable, ampoule" with a Contents row where the
+    count shows: Testomed E 250, Decamed 250, Decamed PP 100, 3-Trenbomed 150 and Paramed 76.5
+    (Deus, "10 ampoules × 1 ml"); Deca Durabolin 200 mg (Gomeisa, "10 ampoules × 1 ml", its
+    strength corrected from "200 mg" to 200 mg/mL, in the nandrolone guide's table too); ParaPLex
+    76.5 (XT Labs, "5 ampoules × 1 ml", so 382.5 mg a box); Testos 250 and Tremilad 150 (Driada,
+    count not shown, so no Contents row).
+  - Tren 100 (Ultima) is labelled trenbolone acetate: its Compound row and ingredients now say
+    "Trenbolone acetate".
+  - Decamed PP 100's ingredients said "Nandrolone decanoate" while its Compound row said
+    phenylpropionate; ingredients now say "Nandrolone phenylpropionate".
+
+  `db:seed-catalogue --refresh` would put "vial" back on all nine and undo the Compound and
+  Contents rows; none of them was re-filed, so it does not skip them. Left as they are, because
+  the photograph cannot settle them:
   - Four Deus ampoule photographs show a 2019 date: "Mfg. 04/2019" on Decamed 250, Decamed PP
     100 and Paramed 76.5, and "04/2019" with its label cut off on Testomed E 250. The notes say
     so and tell the buyer to check the expiry on their own ampoules.
   - Testosterone E 300 (Pharmaqo, $70) and Testosterone E 300 (Pharmaqo US, $60) share one
-    photograph (identical MD5) whose label names no maker: possibly one product listed twice.
+    photograph (identical MD5) whose label names no maker. **Not a duplicate, and both are kept:**
+    Pharmaqo and Pharmaqo US are two lines the shop sells (28 and 45 photo files), and 24 of
+    Pharmaqo's photographs are byte-identical to a Pharmaqo US one (Anavar, Winstrol, Clomid,
+    Testosterone P 100…). A shared photograph across those two makers is how the files came,
+    not a sign of one product listed twice.
   - Testo Enanthate 500 shares the Roid Plus stock photograph with the 1250 enanthate and
     cypionate listings; the cartons read "5x5 ml", so what one listing contains is unknown.
   - Enantat 250 (Hutech Labs): the vial reads "Test® E 25…", not Enantat.
@@ -456,7 +470,6 @@ the product pages Google had sent the most visitors to.
   - No strength on the pack, only in the listing: Fortebull 250 and Decabull 300 (Bull Pharma
     boxes, which also name no compound), Nandecos 200, Nanphenylos 100, Hexos 75, Testos 250
     and Tremilad 150 (Driada), Testabol 250 (British Dragon).
-  - Tren 100 (Ultima) is labelled trenbolone acetate; its compound row says only "Trenbolone".
 - **The Beltropin duplicate was resolved on 3 December 2026.** Beltropin 100 ($195, from the
   first photo import) and the Beltropin 100iu HGH Injection Kit (added on 6 November 2026 at the
   owner's own price of $99.99, now $94.99) showed the same 10 × 10 IU carton. The owner kept the
@@ -617,8 +630,9 @@ request ("make it a web app and desktop app").
   Transparency on our colour tokens must be written as `hsl(var(--token)/a)`, because
   `bg-paper/85` paints nothing: the tokens are bare HSL triplets.
 - **Splash** ([splash.tsx](components/layout/splash.tsx)) plays once per session: the bull and
-  the name rise, a pigment rule fills, and the sheet wipes up. It takes about two seconds, and a
-  tap skips it. `SPLASH_BOOT`, inline in the storefront layout, marks `data-splash="seen"` before
+  the name rise, a pigment rule fills, and the sheet wipes up. It takes about one second (it was
+  two until 28 December 2026, when the owner asked for it shorter so the page shows sooner), and
+  a tap skips it. `SPLASH_BOOT`, inline in the storefront layout, marks `data-splash="seen"` before
   the first paint when the session has had it or motion is reduced. A Windows machine with
   animations turned off reports reduced motion, so its user never sees the splash.
 - **The theme switch** moves its knob first and calls `setTheme` two frames later, and
