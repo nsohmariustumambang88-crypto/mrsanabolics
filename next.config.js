@@ -95,6 +95,11 @@ const nextConfig = {
         'multi-ester-test-400-pharmaqo-us-propionate': 'multi-ester-test-400-pharmaqo-us',
         'trt-formula-pharmaqo-us-armidex': 'trt-formula-pharmaqo-us',
         'rip-200-intex-pharma': 'rip-200-intex-pharma-trestolone-acetate',
+        /*
+          Cut-off links Google found elsewhere (30 December 2026, URL Inspection: 404). Nothing on
+          this site links to them; the full address works, so each goes to it.
+        */
+        'stanoil-100-omega-la': 'stanoil-100-omega-lab',
       }).map(([from, to]) => ({ source: `/product/${from}`, destination: `/product/${to}`, permanent: true })),
     ];
   },
