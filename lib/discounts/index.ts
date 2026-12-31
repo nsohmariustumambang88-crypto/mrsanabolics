@@ -267,12 +267,22 @@ export async function expireDiscountsPastEnd(): Promise<number> {
  */
 /**
  * The code to promote: the `hero_promo_code` setting. On a development server only,
- * `PREVIEW_PROMO_CODE` stands in when the setting is blank, so the popup and the checkout
- * checkbox can be previewed locally without advertising the code on the live site.
+ * `PREVIEW_PROMO_CODE` takes its place when set, so the popup, the strip, the home band and the
+ * checkout checkbox can be previewed locally without advertising the code on the live site.
  */
 export function promotedCode(setting: string | undefined): string {
-  if (setting) return setting;
-  return process.env.NODE_ENV === 'development' ? process.env.PREVIEW_PROMO_CODE ?? '' : '';
+  if (process.env.NODE_ENV === 'development' && process.env.PREVIEW_PROMO_CODE) {
+    return process.env.PREVIEW_PROMO_CODE;
+  }
+  return setting ?? '';
+}
+
+/** The promotion's name: the `hero_promo_title` setting, or `PREVIEW_PROMO_TITLE` in development. */
+export function promotionTitle(setting: string | undefined): string {
+  if (process.env.NODE_ENV === 'development' && process.env.PREVIEW_PROMO_TITLE) {
+    return process.env.PREVIEW_PROMO_TITLE;
+  }
+  return (setting ?? '').trim();
 }
 
 export async function advertisedDiscount(raw: string): Promise<AdvertisedDiscount | null> {

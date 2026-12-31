@@ -673,7 +673,9 @@ request ("make it a web app and desktop app").
   - the home page's featured carousel (see "The hero's right-hand column is the promotion");
   - the product card's photo zoom and press feedback, and the scroll reveal (above);
   - the phone tab bar's sliding rule;
-  - the once-per-session splash (below).
+  - the once-per-session splash (below);
+  - the promotion popup's rise as it opens and the countdown digits rolling as they change
+    (31 December 2026; see "The promotion: popup, strip and home band").
 
   Everything else stays still, and `prefers-reduced-motion` stops all of it. Before that the
   build carried a hero reveal, card lifts, arrow slides and dot pops; all of them were removed at
@@ -1006,6 +1008,39 @@ It also distinguishes a broken rule from a server that cannot regenerate the pag
 answers `x-nextjs-cache: STALE` throughout is a server that cannot reach the database, and the suite
 says INCONCLUSIVE rather than blaming the card.
 
+## The promotion: popup, strip and home band
+
+Built 31 December 2026 at the owner's request, after a competitor's Christmas popup ("same
+concept, our own style"), for the NEWYEAR20 sale. Three pieces show the code named in
+`hero_promo_code`, under the name in **`hero_promo_title`** (Settings → Commerce → "Promotion
+name"; blank reads "Special offer"):
+
+- **The popup** ([promo-popup.tsx](components/marketing/promo-popup.tsx)): a night sheet of
+  marbling (`FESTIVE_PIGMENTS`: lamp black ground, saffron, madder) with three pack shots on white
+  tiles, the name, the big figure, a countdown, the code with Copy, "Shop the sale" and every
+  condition. Once a visit, after 1.5 s, never on checkout/auth/account, dismissal kept a day per
+  code, one popup per visit (popup-slot.ts), Escape closes it.
+- **The strip** ([promo-strip.tsx](components/marketing/promo-strip.tsx)) above the header on
+  every storefront page, with the time left. While it shows, the Friday 5% banner does not
+  (the checkout takes one discount per order, so announcing both would promise a stack).
+- **The home band** ([promo-band.tsx](components/home/promo-band.tsx)) under the hero.
+
+The shared pieces are in [promo-pieces.tsx](components/marketing/promo-pieces.tsx); the pack
+shots come from `promoShowcase()` ([lib/catalogue/promo-showcase.ts](lib/catalogue/promo-showcase.ts)):
+best sellers from injectables and orals, one per compound, photographed, in stock, none of the
+marketing exclusions. The layout reads the catalogue for them only while a code is advertised.
+
+**The countdown is honest only because the end is real.** It counts to the code's own `endsAt`,
+which the checkout enforces, and all three pieces vanish in the visitor's browser at that
+second whatever the cached page says. It shows only for a code ending within 14 days
+(`COUNTDOWN_WINDOW_MS`). Never point it at a date nothing enforces (compare the payment page's
+clock, which is worded as a request because nothing happens at zero). The end is stated as
+"Monday 4 January, 11:59pm PT": `formatEnd` names the US zone where the code ends at 11:59pm.
+
+Advertising a code makes it public: until the strip, NEWYEAR20 had gone only to subscribers. On a
+dev server `PREVIEW_PROMO_CODE` / `PREVIEW_PROMO_TITLE` override the two settings, so the pieces
+can be previewed without touching the live settings. Everything is English on /es /fr /de /it too.
+
 ## Measuring a page, and the traps under it
 
 `.impeccable/shoot.mjs` cannot capture the home page — it waits for `networkidle`, which never
@@ -1274,6 +1309,20 @@ marked SENT only when nobody is left. The old `sendNewsletterCampaign`, `sendWel
 one-off campaign is still sent by script, test first, on the owner's word. Two more fixed the same
 week: the welcome sequence no longer counts an email Resend refused as sent, and the
 `email_footer` default no longer says "mranabolics.example.com".
+
+**End-of-year campaign, 29 December 2026** (the owner's request and approval after five tests to
+his Gmail): code **NEWYEAR20**, 20% off, active from 29 December until 07:59:59 UTC on 5 January
+2027 (the end of 4 January, Pacific), no minimum of its own (the $100 shop minimum holds), one
+discount per order, so it beats Friday 5% on 1 January. Sent to all 34 SUBSCRIBED subscribers
+(owner and Jeffrey Watson excluded) through `sendAutomatedEmail`, key `eoy2026:<subscriberId>`, in
+five versions chosen from what each had done: unpaid order (5), basket left at checkout (6), past
+customer (4), enquiry (2), everyone else (17). The product picks were the most-viewed injectables
+and orals of the previous 60 days, with marketing exclusions applied. 33 delivered, 1 suppressed by
+Resend. The owner also asked for non-subscribers who left a basket, did not pay or sent an
+enquiry (12 people); they were **not** mailed, because Resend's Acceptable Use Policy allows
+marketing only to recipients who opted in (stricter than CAN-SPAM, and abandoned-basket mail is
+named) and a suspended Resend account would also stop order confirmations. Script: scratchpad
+`eoy/eoy-campaign.ts` that day (modes plan, code, test, send).
 
 Several sections below ("Customer accounts", the CRM's enquiries, "Campaigns and Messages") still
 say this build sends no email; that was true when they were written.

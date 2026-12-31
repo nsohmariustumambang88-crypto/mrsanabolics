@@ -16,8 +16,10 @@ import { BlogTeaser } from '@/components/home/blog-teaser';
 import { toJournalCard } from '@/lib/journal/fields';
 import { Newsletter } from '@/components/home/newsletter';
 import { InstagramGallery } from '@/components/home/instagram-gallery';
+import { PromoBand } from '@/components/home/promo-band';
+import { promoShowcase } from '@/lib/catalogue/promo-showcase';
 import { getProducts, getCategories, getBlogPosts, getTestimonials, newestFirst, toSummary } from '@/lib/db/catalogue';
-import { advertisedDiscount } from '@/lib/discounts';
+import { advertisedDiscount, promotedCode, promotionTitle } from '@/lib/discounts';
 import { getSettingsSafe } from '@/lib/settings';
 import { SITE } from '@/lib/site';
 import { referencePrice } from '@/lib/pricing';
@@ -125,9 +127,11 @@ export default async function Home() {
 
   /* A code, only if an administrator named one and the checkout would accept it right now. */
   const settings = await getSettingsSafe();
-  const promoCode = settings.hero_promo_code
-    ? await advertisedDiscount(settings.hero_promo_code)
-    : null;
+  const promoName = promotedCode(settings.hero_promo_code);
+  const promoCode = promoName ? await advertisedDiscount(promoName) : null;
+  /* The promotion band under the hero; it shows itself only while the code is counting down. */
+  const promoTitle = promotionTitle(settings.hero_promo_title);
+  const promoShots = promoCode ? promoShowcase(products) : [];
 
   /* Server-rendered so a crawler sees the catalogue on first request, not after hydration. */
   const itemList = {
@@ -150,6 +154,8 @@ export default async function Home() {
       />
 
       <Hero />
+
+      <PromoBand promo={promoCode} title={promoTitle} shots={promoShots} />
 
       {/* Promotional card in separate section with white background */}
       <section className="border-b border-rule bg-paper">

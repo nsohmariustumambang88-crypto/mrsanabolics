@@ -139,6 +139,14 @@ export const SETTINGS: SettingDef[] = [
     group: 'commerce',
   },
   {
+    key: 'hero_promo_title',
+    label: 'Promotion name',
+    type: 'text',
+    default: '',
+    help: 'The heading the promoted code is shown under in the popup, the strip above the header and the home page band, for example "New Year sale". Leave blank for "Special offer". The countdown appears by itself when the code ends within 14 days.',
+    group: 'commerce',
+  },
+  {
     key: 'friday_offer_enabled',
     label: 'Friday 5% off',
     type: 'boolean',

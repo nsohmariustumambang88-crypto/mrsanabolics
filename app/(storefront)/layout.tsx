@@ -8,15 +8,17 @@ import { SearchDialog } from '@/components/search/search-dialog';
 import { ExitCapture } from '@/components/marketing/exit-capture';
 import { RestockAlertsModal } from '@/components/marketing/restock-alerts-modal';
 import { PromoPopup } from '@/components/marketing/promo-popup';
+import { PromoStrip } from '@/components/marketing/promo-strip';
 import { FridayBanner } from '@/components/offers/friday-banner';
-import { advertisedDiscount, promotedCode } from '@/lib/discounts';
+import { advertisedDiscount, promotedCode, promotionTitle } from '@/lib/discounts';
+import { promoShowcase } from '@/lib/catalogue/promo-showcase';
 import { VisitTracker } from '@/components/analytics/visit-tracker';
 import { ChatwootWidget } from '@/components/chat/chatwoot-widget';
 import { WhatsappWidget } from '@/components/chat/whatsapp-widget';
 import { ScrollReveal } from '@/components/motion/scroll-reveal';
 import { TabBar } from '@/components/layout/tab-bar';
 import { Splash, SPLASH_BOOT } from '@/components/layout/splash';
-import { getCategories, getBrands } from '@/lib/db/catalogue';
+import { getCategories, getBrands, getProducts } from '@/lib/db/catalogue';
 import { getSettingsSafe, asBoolean, asNumber } from '@/lib/settings';
 import { CountryProvider } from '@/components/providers/country-provider';
 import { getRates } from '@/lib/currency/rates';
@@ -80,6 +82,9 @@ export default async function StorefrontLayout({
   */
   const promoCode = promotedCode(settings.hero_promo_code);
   const promo = promoCode ? await advertisedDiscount(promoCode) : null;
+  const promoTitle = promotionTitle(settings.hero_promo_title);
+  /* Three pack shots for the popup, read only while there is a promotion to show them in. */
+  const promoShots = promo ? promoShowcase(await getProducts().catch(() => [])) : [];
 
   return (
     <CatalogueProvider value={{ categories, brands }}>
@@ -108,8 +113,13 @@ export default async function StorefrontLayout({
         </a>
 
         <div className="relative z-10 flex min-h-screen flex-col">
-          {/* Friday 5%: decided in the visitor's browser, so a cached page never shows it late. */}
-          <FridayBanner />
+          {/*
+            The promotion's countdown strip while a promoted code is ending; otherwise Friday 5%.
+            Both are decided in the visitor's browser, so a cached page never shows either late.
+          */}
+          <PromoStrip promo={promo} title={promoTitle}>
+            <FridayBanner />
+          </PromoStrip>
           <SiteHeader />
           <main id="main" className="flex-1">
             {children}
@@ -120,7 +130,7 @@ export default async function StorefrontLayout({
         <CartDrawer />
         <SearchDialog />
         {/* Promo first: its effect claims the visit before the other two look. */}
-        <PromoPopup promo={promo} />
+        <PromoPopup promo={promo} title={promoTitle} shots={promoShots} />
         <ExitCapture />
         <RestockAlertsModal />
         {/* Live chat (Chatwoot); the Telegram button until its token is set. */}

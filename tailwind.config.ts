@@ -116,8 +116,14 @@ const config: Config = {
           '60%': { opacity: '1' },
           '100%': { transform: 'scale(1)', opacity: '1' },
         },
+        /* A countdown digit rolling in from above as it changes (components/marketing/promo-pieces.tsx). */
+        'countdown-tick': {
+          '0%': { transform: 'translateY(-55%)', opacity: '0' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
       },
       animation: {
+        'countdown-tick': 'countdown-tick 0.35s cubic-bezier(0.16, 1, 0.3, 1) both',
         'accordion-down': 'accordion-down 0.24s cubic-bezier(0.16, 1, 0.3, 1)',
         'accordion-up': 'accordion-up 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
         spread: 'spread 0.8s cubic-bezier(0.16, 1, 0.3, 1) both',
