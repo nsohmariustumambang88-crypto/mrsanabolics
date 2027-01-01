@@ -1018,8 +1018,13 @@ name"; blank reads "Special offer"):
 - **The popup** ([promo-popup.tsx](components/marketing/promo-popup.tsx)): a night sheet of
   marbling (`FESTIVE_PIGMENTS`: lamp black ground, saffron, madder) with three pack shots on white
   tiles, the name, the big figure, a countdown, the code with Copy, "Shop the sale" and every
-  condition. Once a visit, after 1.5 s, never on checkout/auth/account, dismissal kept a day per
-  code, one popup per visit (popup-slot.ts), Escape closes it.
+  condition. **It comes back** (the owner's rule, 31 December 2026): 1.5 s into a visit, then 2
+  minutes after every close (✕, No thanks, backdrop, Escape), across pages and page loads, and
+  never again on that device after the 3rd close for that code (localStorage
+  `mranabolics-promo-closes:<code>`). "Shop the sale" or Copy is not a close: it stops the popup
+  for the rest of that visit. It waits while another dialog, the live chat or a focused field is
+  in the way, never opens on checkout/auth/account, and takes the popup slot from the restock and
+  exit popups (`takePopupSlot` in popup-slot.ts).
 - **The strip** ([promo-strip.tsx](components/marketing/promo-strip.tsx)) above the header on
   every storefront page, with the time left. While it shows, the Friday 5% banner does not
   (the checkout takes one discount per order, so announcing both would promise a stack).

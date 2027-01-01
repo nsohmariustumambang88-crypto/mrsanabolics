@@ -156,10 +156,11 @@ export function PromoFigure({ promo, className }: { promo: AdvertisedDiscount; c
 }
 
 /** The code, selectable, with a Copy button. */
-export function CodeChip({ code, className }: { code: string; className?: string }) {
+export function CodeChip({ code, className, onCopy }: { code: string; className?: string; onCopy?: () => void }) {
   const [copied, setCopied] = React.useState(false);
 
   const copy = async () => {
+    onCopy?.();
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);

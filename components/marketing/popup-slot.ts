@@ -6,6 +6,10 @@
   nag teaches people to close everything without reading it. So the first one to open claims the
   visit (sessionStorage, so a new visit starts fresh) and the others stand down.
 
+  The promotion is the exception: by the owner's rule of 31 December 2026 it comes back every
+  2 minutes after a close (up to 3 closes), so it TAKES the visit (`takePopupSlot`) while it is
+  still due, and the restock and exit popups stay away for that visit.
+
   Every access is wrapped: private windows throw on storage, and a popup that cannot remember is
   better than a component that throws during render.
 */
@@ -45,6 +49,20 @@ export function chatInTheWay(): boolean {
     return Boolean(gone) && Date.now() - gone < CHAT_CARD_GAP_MS;
   } catch {
     return false;
+  }
+}
+
+/**
+ * Take the visit for `name` even if another popup had it. Only the promotion popup does this,
+ * and only while its code is counting down (the owner's rule of 31 December 2026: it comes back
+ * every 2 minutes until closed 3 times). It still never opens on top of another dialog; taking
+ * the slot makes the restock and exit popups stand down for the rest of the visit.
+ */
+export function takePopupSlot(name: PopupName): void {
+  try {
+    window.sessionStorage.setItem(SLOT_KEY, name);
+  } catch {
+    /* Cannot remember; the in-page checks still keep two from opening at once. */
   }
 }
 

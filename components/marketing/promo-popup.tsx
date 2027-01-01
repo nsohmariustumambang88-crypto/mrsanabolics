@@ -7,7 +7,7 @@ import { X } from 'lucide-react';
 import { MarbleBath } from '@/components/ebru/marble-bath';
 import type { AdvertisedDiscount } from '@/lib/types';
 import type { PromoShot } from '@/lib/catalogue/promo-showcase';
-import { claimPopupSlot } from './popup-slot';
+import { chatInTheWay, takePopupSlot } from './popup-slot';
 import {
   CodeChip,
   CountdownBoxes,
@@ -20,66 +20,75 @@ import {
 } from './promo-pieces';
 
 /*
-  The promotion popup: the code named in the `hero_promo_code` setting, announced once a visit,
-  under the name in `hero_promo_title` ("New Year sale").
+  The promotion popup: the code named in the `hero_promo_code` setting, under the name in
+  `hero_promo_title` ("New Year sale").
 
   Rebuilt on 31 December 2026 at the owner's request, after a competitor's Christmas popup, in
   this shop's own style: a night sheet of marbling with three pack shots floated on it, the
   figure, a countdown to the code's real end, the code with a Copy button, and every condition
   the checkout enforces. It enters with one rise and its countdown digits roll; both stop under
-  `prefers-reduced-motion`. It never opens in the same visit as the restock sign-up or the exit
-  capture (see popup-slot.ts).
+  `prefers-reduced-motion`.
+
+  WHEN IT OPENS (the owner's rule, 31 December 2026: "show multiple times, every 2 minutes, but
+  if cancelled 3 times don't show again"):
+  - 1.5 seconds into a visit;
+  - again 2 minutes after each time it is closed (the close button, No thanks, the backdrop or
+    Escape), on whatever page the visitor is on, across page loads;
+  - never again on this device once it has been closed 3 times for this code;
+  - not again this visit once the visitor presses "Shop the sale" or copies the code: they have
+    it, and that is not a close;
+  - never on top of another dialog (cart, search), the live chat, or a field being typed in: it
+    waits and tries again every few seconds;
+  - never on checkout, sign-in, account or unsubscribe pages.
+  It takes the popup slot from the restock and exit popups (popup-slot.ts), which then stand down.
+  Counts are per code, so a later promotion starts fresh.
 
   WHAT DECIDES IT IS SHOWN. The storefront layout passes `advertisedDiscount()`, which is null
   unless the code is active, inside its dates and not used up, so a paused or finished code is
   never announced. The layout is cached for a week, so the end date is ALSO checked here against
   the visitor's clock: the popup disappears the moment the sale ends, not when the page is next
   rebuilt.
-
-  Dismissing it is remembered per code for a day, so closing it is respected, and a later
-  promotion with a different code is still shown.
 */
 
-const DISMISS_PREFIX = 'mranabolics-promo-dismissed:';
-const DISMISS_FOR_MS = 24 * 60 * 60 * 1000;
 const DELAY_MS = 1500;
+const REOPEN_AFTER_MS = 2 * 60 * 1000;
+const MAX_CLOSES = 3;
+const RETRY_MS = 5000;
+
+/* localStorage, per code: how many times it was closed, and when it last was. */
+const CLOSES_PREFIX = 'mranabolics-promo-closes:';
+const CLOSED_AT_PREFIX = 'mranabolics-promo-closed-at:';
+/* sessionStorage, per code: the visitor pressed Shop the sale or copied the code this visit. */
+const ENGAGED_PREFIX = 'mranabolics-promo-engaged:';
 
 /* Never interrupt a purchase, an account action, or leaving the list. */
 const SILENT_PATHS = ['/checkout', '/auth', '/account', '/unsubscribe'];
 
-function dismissedRecently(code: string): boolean {
+function readNumber(storage: 'local' | 'session', key: string): number {
   try {
-    const at = Number(window.localStorage.getItem(DISMISS_PREFIX + code));
-    return Number.isFinite(at) && at > 0 && Date.now() - at < DISMISS_FOR_MS;
+    const store = storage === 'local' ? window.localStorage : window.sessionStorage;
+    const value = Number(store.getItem(key));
+    return Number.isFinite(value) ? value : 0;
   } catch {
-    return false;
+    return 0;
   }
 }
 
-function rememberDismissal(code: string): void {
+function write(storage: 'local' | 'session', key: string, value: string): void {
   try {
-    window.localStorage.setItem(DISMISS_PREFIX + code, String(Date.now()));
+    (storage === 'local' ? window.localStorage : window.sessionStorage).setItem(key, value);
   } catch {
-    /* It may show once more on a later visit. */
+    /* Private mode: the popup may come back sooner or once more than the rule says. */
   }
 }
 
-const SHOWN_KEY = 'mranabolics-promo-shown';
-
-function shownThisVisit(): boolean {
-  try {
-    return window.sessionStorage.getItem(SHOWN_KEY) !== null;
-  } catch {
-    return false;
-  }
-}
-
-function markShown(): void {
-  try {
-    window.sessionStorage.setItem(SHOWN_KEY, '1');
-  } catch {
-    /* It may show once more this visit. */
-  }
+/* Somebody is busy: another dialog is open, the live chat is in the way, or a field has focus. */
+function busy(): boolean {
+  if (document.visibilityState !== 'visible') return true;
+  if (document.querySelector('[role="dialog"]:not([aria-labelledby="promo-popup-title"])')) return true;
+  if (chatInTheWay()) return true;
+  const el = document.activeElement as HTMLElement | null;
+  return Boolean(el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)));
 }
 
 function isLive(promo: AdvertisedDiscount): boolean {
@@ -104,20 +113,26 @@ export function PromoPopup({
   const code = promo?.code ?? '';
 
   React.useEffect(() => {
-    if (!promo || silent || !isLive(promo) || dismissedRecently(promo.code)) return;
-    /* Once a visit. Marked when it actually opens, not when the slot is claimed: an effect that
-       runs twice (React's dev mode, or a dependency change) must not count as a showing. */
-    if (shownThisVisit()) return;
-    /* Claimed now, before the restock popup's own timer fires, so the two never stack. */
-    if (!claimPopupSlot('promo')) return;
+    if (!promo || open || silent || !isLive(promo)) return;
+    if (readNumber('local', CLOSES_PREFIX + promo.code) >= MAX_CLOSES) return;
+    if (readNumber('session', ENGAGED_PREFIX + promo.code)) return;
+    /* Taken now, before the restock and exit popups' own timers fire, so they stand down. */
+    takePopupSlot('promo');
 
-    const timer = window.setTimeout(() => {
+    const closedAt = readNumber('local', CLOSED_AT_PREFIX + promo.code);
+    const dueAt = Math.max(Date.now() + DELAY_MS, closedAt ? closedAt + REOPEN_AFTER_MS : 0);
+    let timer = 0;
+    const attempt = () => {
       if (!isLive(promo)) return;
-      markShown();
+      if (busy()) {
+        timer = window.setTimeout(attempt, RETRY_MS);
+        return;
+      }
       setOpen(true);
-    }, DELAY_MS);
+    };
+    timer = window.setTimeout(attempt, Math.max(0, dueAt - Date.now()));
     return () => window.clearTimeout(timer);
-  }, [promo, silent]);
+  }, [promo, open, silent]);
 
   /* Close it if the sale ends while the page is open. */
   React.useEffect(() => {
@@ -133,9 +148,19 @@ export function PromoPopup({
     return () => window.clearTimeout(timer);
   }, [open, promo]);
 
+  /* A close: counted, and the next showing is 2 minutes from now (the effect above). */
   const close = React.useCallback(() => {
-    rememberDismissal(code);
+    /* Closing after copying the code is not a refusal, so it does not count towards the 3. */
+    if (!readNumber('session', ENGAGED_PREFIX + code)) {
+      write('local', CLOSES_PREFIX + code, String(readNumber('local', CLOSES_PREFIX + code) + 1));
+      write('local', CLOSED_AT_PREFIX + code, String(Date.now()));
+    }
     setOpen(false);
+  }, [code]);
+
+  /* They took the offer (Shop the sale, or copied the code): no more popups this visit. */
+  const engage = React.useCallback(() => {
+    write('session', ENGAGED_PREFIX + code, '1');
   }, [code]);
 
   /* Escape closes it, as every dialog should. */
@@ -191,11 +216,14 @@ export function PromoPopup({
 
           {countingDown(promo, left) && left && <CountdownBoxes left={left} className="mt-5" />}
 
-          <CodeChip code={promo.code} className="mt-5" />
+          <CodeChip code={promo.code} className="mt-5" onCopy={engage} />
 
           <Link
             href="/shop"
-            onClick={close}
+            onClick={() => {
+              engage();
+              setOpen(false);
+            }}
             className="mt-4 flex h-12 w-full items-center justify-center rounded-lg bg-ink px-6 text-sm font-bold text-paper transition-colors hover:bg-pigment-indigo"
           >
             Shop the sale
