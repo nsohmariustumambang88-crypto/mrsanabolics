@@ -37,8 +37,10 @@ import {
   - never again on this device once it has been closed 3 times for this code;
   - not again this visit once the visitor presses "Shop the sale" or copies the code: they have
     it, and that is not a close;
-  - never on top of another dialog (cart, search), the live chat, or a field being typed in: it
-    waits and tries again every few seconds;
+  - never on top of another dialog (cart, search), an open chat window, or a field being typed
+    in, nor within 20 seconds of the chat card closing: it waits and tries again every few
+    seconds. It does open over the chat card itself, which stays up until closed and would
+    otherwise block it for the whole visit;
   - never on checkout, sign-in, account or unsubscribe pages.
   It takes the popup slot from the restock and exit popups (popup-slot.ts), which then stand down.
   Counts are per code, so a later promotion starts fresh.
@@ -86,7 +88,7 @@ function write(storage: 'local' | 'session', key: string, value: string): void {
 function busy(): boolean {
   if (document.visibilityState !== 'visible') return true;
   if (document.querySelector('[role="dialog"]:not([aria-labelledby="promo-popup-title"])')) return true;
-  if (chatInTheWay()) return true;
+  if (chatInTheWay(true)) return true;
   const el = document.activeElement as HTMLElement | null;
   return Boolean(el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)));
 }

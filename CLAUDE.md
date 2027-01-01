@@ -1022,8 +1022,8 @@ name"; blank reads "Special offer"):
   minutes after every close (✕, No thanks, backdrop, Escape), across pages and page loads, and
   never again on that device after the 3rd close for that code (localStorage
   `mranabolics-promo-closes:<code>`). "Shop the sale" or Copy is not a close: it stops the popup
-  for the rest of that visit. It waits while another dialog, the live chat or a focused field is
-  in the way, never opens on checkout/auth/account, and takes the popup slot from the restock and
+  for the rest of that visit. It waits while another dialog, an open chat window or a focused
+  field is in the way (it does open over the chat card, which would otherwise block it all visit), never opens on checkout/auth/account, and takes the popup slot from the restock and
   exit popups (`takePopupSlot` in popup-slot.ts).
 - **The strip** ([promo-strip.tsx](components/marketing/promo-strip.tsx)) above the header on
   every storefront page, with the time left. While it shows, the Friday 5% banner does not
@@ -1034,6 +1034,13 @@ The shared pieces are in [promo-pieces.tsx](components/marketing/promo-pieces.ts
 shots come from `promoShowcase()` ([lib/catalogue/promo-showcase.ts](lib/catalogue/promo-showcase.ts)):
 best sellers from injectables and orals, one per compound, photographed, in stock, none of the
 marketing exclusions. The layout reads the catalogue for them only while a code is advertised.
+
+**The Christmas hat** (1 January 2027, the owner's request): the big figure ("20%") in the popup
+and the home band wears a Santa hat tipped to one side, drawn as SVG in
+[santa-hat.tsx](components/marketing/santa-hat.tsx) (madder body, white fur, still). It shows
+only for a code that ENDS between 1 December and 10 January (`festiveEnd` in promo-pieces.tsx),
+judged from the code's end date rather than today's, so a later sale never inherits it and the
+server and browser always agree.
 
 **The countdown is honest only because the end is real.** It counts to the code's own `endsAt`,
 which the checkout enforces, and all three pieces vanish in the visitor's browser at that

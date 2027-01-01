@@ -8,6 +8,7 @@ import type { PromoShot } from '@/lib/catalogue/promo-showcase';
 import { formatPrice } from '@/lib/format';
 import { MINIMUM_ORDER } from '@/lib/orders/minimum';
 import { cn } from '@/lib/utils';
+import { SantaHat } from './santa-hat';
 
 /*
   The pieces the promotion is built from, shared by the popup (promo-popup.tsx), the strip above
@@ -131,16 +132,33 @@ export function splitHeadline(headline: string): { figure: string; rest: string 
   return match ? { figure: match[1], rest: match[2] } : null;
 }
 
-/** The big figure: "20%" beside "off everything". */
+/**
+ * The Christmas hat is worn only by a promotion that ENDS between 1 December and 10 January, so
+ * the New Year sale has it and a spring sale does not, with nobody having to remember to take it
+ * off. Decided from the code's own end date rather than today's date, so the server and the
+ * browser always agree and the home page never shifts as the hat appears.
+ */
+export function festiveEnd(promo: AdvertisedDiscount): boolean {
+  if (!promo.endsAt) return false;
+  const end = new Date(promo.endsAt);
+  const month = end.getUTCMonth();
+  return month === 11 || (month === 0 && end.getUTCDate() <= 10);
+}
+
+/** The big figure: "20%" beside "off everything", in its Christmas hat while the season lasts. */
 export function PromoFigure({ promo, className }: { promo: AdvertisedDiscount; className?: string }) {
   const split = splitHeadline(promo.headline);
   if (!split) {
     return <p className={cn('font-display text-4xl font-semibold tracking-[-0.04em]', className)}>{promo.headline}</p>;
   }
+  const hat = festiveEnd(promo);
   return (
-    <p className={cn('flex items-center gap-3', className)}>
-      <span className="font-display text-[5rem] font-semibold leading-[0.85] tracking-[-0.06em] text-pigment-madder tabular">
+    <p className={cn('flex items-center gap-3', hat && 'pt-12', className)}>
+      <span className="relative font-display text-[5rem] font-semibold leading-[0.85] tracking-[-0.06em] text-pigment-madder tabular">
         {split.figure}
+        {hat && (
+          <SantaHat className="pointer-events-none absolute -left-[0.2em] -top-[0.56em] w-[1em] origin-bottom -rotate-[15deg]" />
+        )}
       </span>
       <span className="text-left font-display text-2xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
         {split.rest}

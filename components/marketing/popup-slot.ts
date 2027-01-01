@@ -41,9 +41,16 @@ const CHAT_CARD_GAP_MS = 20_000;
  * The live chat (components/chat/chatwoot-widget.tsx) is in the way: its message card is on
  * screen or left it under 20 seconds ago, or the chat window is open. The popups wait rather than
  * land on top of someone reading the card or typing to us, or straight after they closed it.
+ *
+ * `ignoreCard`: the promotion popup passes it, because it comes back every 2 minutes and the
+ * card stays up until somebody closes it, so a visitor who ignores the card would never see the
+ * promotion again. The popup (z-50, dimmed backdrop) covers the card (z-40) cleanly.
  */
-export function chatInTheWay(): boolean {
-  if (document.querySelector('[data-chat-teaser], .woot-widget-holder:not(.woot--hide)')) return true;
+export function chatInTheWay(ignoreCard = false): boolean {
+  const selector = ignoreCard
+    ? '.woot-widget-holder:not(.woot--hide)'
+    : '[data-chat-teaser], .woot-widget-holder:not(.woot--hide)';
+  if (document.querySelector(selector)) return true;
   try {
     const gone = Number(window.sessionStorage.getItem(CHAT_CARD_GONE_KEY));
     return Boolean(gone) && Date.now() - gone < CHAT_CARD_GAP_MS;
